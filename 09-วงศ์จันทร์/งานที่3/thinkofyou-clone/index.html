@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ThinkOfYou – Share the love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#">
+      <span class="logo-heart" aria-hidden="true">♥</span>
+      <span class="logo-text">ThinkOfYou</span>
+    </a>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <span class="deco deco-heart d1" aria-hidden="true">♥</span>
+      <span class="deco deco-heart d2" aria-hidden="true">♥</span>
+      <span class="deco deco-heart d3" aria-hidden="true">♥</span>
+      <span class="deco deco-star d4" aria-hidden="true">✦</span>
+      <span class="deco deco-star d5" aria-hidden="true">✦</span>
+
+      <h1 class="hero-title">
+        <span class="line-main">Share the love</span>
+        <span class="line-sub">with someone special</span>
+      </h1>
+    </section>
+
+    <!-- Postcard -->
+    <section class="postcard-section" aria-label="Postcard preview">
+      <article class="postcard" id="postcard" tabindex="0">
+        <div class="postcard-left">
+          <div class="photo-frame">
+            <div class="photo-scene" role="img" aria-label="Illustration of trees and a sunset">
+              <div class="sun"></div>
+              <div class="hill hill-back"></div>
+              <div class="hill hill-front"></div>
+              <span class="tree t1"></span>
+              <span class="tree t2"></span>
+              <span class="tree t3"></span>
+            </div>
+            <p class="photo-caption">Thank You for Everything!</p>
+          </div>
+        </div>
+
+        <div class="postcard-right">
+          <div class="postcard-top">
+            <span class="postcard-label">POSTCARD</span>
+            <div class="stamp" aria-hidden="true">
+              <span class="stamp-inner">♥</span>
+            </div>
+          </div>
+
+          <div class="address">
+            <div class="address-row">
+              <span class="field-label">to</span>
+              <span class="line"></span>
+            </div>
+            <div class="address-row">
+              <span class="line"></span>
+            </div>
+            <div class="address-row">
+              <span class="line"></span>
+            </div>
+          </div>
+
+          <div class="from-row">
+            <span class="field-label">from:</span>
+            <span class="line line-short"></span>
+            <span class="flower" aria-hidden="true">✿</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="cta-wrap">
+        <button class="cta" id="createBtn" type="button">Create a postcard</button>
+        <p class="cta-message" id="ctaMessage" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Designed &amp; built with <span aria-hidden="true">♥</span> by <span class="credit">Your Name</span></p>
+  </footer>
+
+  <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
