@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinterest Clone — หน้าแรก</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="index.html"><span>P</span></a>
+  <nav class="nav"><a class="active" href="index.html">หน้าแรก</a><a href="index.html">สำรวจ</a><a href="index.html">สร้าง</a></nav>
+  <label class="search">🔍<input id="q" placeholder="ค้นหา"></label>
+  <div class="actions"><a class="btn btn-gray" href="login.html">เข้าสู่ระบบ</a><a class="btn btn-red" href="signup.html">สมัครสมาชิก</a></div>
+</header>
+<section class="hero">
+  <h1>ค้นหาไอเดียใหม่ ๆ ที่ใช่สำหรับคุณ</h1>
+  <p>เลือกหมวดที่สนใจ แล้วบันทึกพินที่ชอบไว้ดูภายหลัง</p>
+</section>
+<div class="chips">
+  <button class="chip on" data-k="">ทั้งหมด</button>
+  <button class="chip" data-k="ห้อง">ตกแต่งห้อง</button>
+  <button class="chip" data-k="เค้ก">อาหาร</button>
+  <button class="chip" data-k="สวน">สวน</button>
+  <button class="chip" data-k="เที่ยว">ท่องเที่ยว</button>
+</div>
+<main id="grid" class="grid"></main>
+<script src="js/pins.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

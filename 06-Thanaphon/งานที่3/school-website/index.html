@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน้าแรก – โรงเรียนวิทยาปัญญา</title>
+<meta name="description" content="โรงเรียนมัธยมศึกษาห้องเรียนขนาดเล็ก ม.1–ม.6 รับสมัครนักเรียนใหม่ปีการศึกษา 2570">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>(function(){try{var t=localStorage.getItem('school-theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';document.documentElement.setAttribute('data-theme',t||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body data-page="index">
+<div class="promo"><div class="wrap">
+  <span>รับสมัครนักเรียนใหม่ ม.1 และ ม.4 ปีการศึกษา 2570 เริ่ม <b>15 ม.ค. 2570</b></span>
+  <b data-countdown="2027-01-15T09:00:00+07:00"></b>
+  <a href="pages/admissions.html">ดูขั้นตอนการสมัคร</a>
+</div></div>
+<a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#14213d"/><path d="M8 27V13c4-1 8-.5 12 2 4-2.500 8-3 12-2v14c-4-1-8-.5-12 2-4-2.500-8-3-12-2z" fill="#fff"/><path d="M20 15v14" stroke="#14213d" stroke-width="1.500"/><circle cx="20" cy="9" r="2.200" fill="#ffdf5d"/></svg><span><b>โรงเรียนวิทยาปัญญา</b><small>โรงเรียนมัธยมศึกษา ม.1–ม.6</small></span></a>
+    <nav id="nav" class="nav" aria-label="เมนูหลัก"><a href="pages/about.html" data-page="about">เกี่ยวกับโรงเรียน</a><a href="pages/academics.html" data-page="academics">หลักสูตร</a><a href="pages/news.html" data-page="news">ข่าวและกิจกรรม</a><a href="pages/admissions.html" data-page="admissions">รับสมัครนักเรียน</a><a href="pages/calendar.html" data-page="calendar">ปฏิทิน</a><a href="pages/contact.html" data-page="contact">ติดต่อเรา</a></nav>
+    <div class="tools">
+      <button class="theme-btn" type="button" aria-label="สลับธีมสว่าง/มืด"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg></button>
+      <a class="btn btn-mark" href="pages/admissions.html">สมัครเรียน</a>
+      <button class="burger" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>เรียนรู้ให้ลึก<br>เติบโตอย่างมั่นใจ</h1>
+      <p class="lead">โรงเรียนมัธยมที่ครูรู้จักนักเรียนทุกคน ห้องเรียนขนาดเล็ก และแผนการเรียนที่เลือกตามความถนัด ตั้งแต่ ม.1 ถึง ม.6</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="pages/admissions.html">สมัครเรียนปีการศึกษา 2570</a>
+        <a class="btn btn-ghost" href="pages/academics.html">ดูแผนการเรียน</a>
+      </div>
+    </div>
+    <aside class="notebook" aria-labelledby="tt-title">
+      <h2 id="tt-title">ตารางเรียนวันนี้</h2>
+      <p class="sub" id="tt-day">ม.2/1</p>
+      <p class="nb-status" id="tt-status" aria-live="polite"></p>
+      <ol class="timetable" id="timetable"></ol>
+      <noscript><p class="muted">เปิด JavaScript เพื่อดูตารางเรียนของวันนี้</p></noscript>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap" aria-label="ข้อมูลโรงเรียนโดยสังเขป">
+  <dl class="glance">
+    <div><dt>ก่อตั้ง</dt><dd>พ.ศ. 2510</dd></div>
+    <div><dt>นักเรียน</dt><dd>1,240 คน</dd></div>
+    <div><dt>ครูและบุคลากร</dt><dd>86 คน</dd></div>
+    <div><dt>นักเรียนต่อห้อง</dt><dd>ไม่เกิน 30 คน</dd></div>
+    <div><dt>ระดับชั้น</dt><dd>ม.1–ม.6</dd></div>
+  </dl>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>ข่าวและประกาศล่าสุด</h2><a href="pages/news.html">ดูข่าวทั้งหมด</a></div>
+    <div class="tabs" role="tablist" aria-label="หมวดข่าว" data-tabs="#home-news">
+  <button type="button" role="tab" aria-selected="true" data-filter="all">ทั้งหมด</button>
+  <button type="button" role="tab" aria-selected="false" data-filter="ประกาศ">ประกาศ</button>
+  <button type="button" role="tab" aria-selected="false" data-filter="กิจกรรม">กิจกรรม</button>
+  <button type="button" role="tab" aria-selected="false" data-filter="วิชาการ">วิชาการ</button>
+</div>
+    <div class="news-grid" id="home-news"><article class="card featured" data-cat="ประกาศ">
+  <div class="thumb tone-1" role="img" aria-label="ภาพประกอบข่าว"></div>
+  <div class="body">
+    <span class="tag">ประกาศ</span>
+    <h3><a href="#">ตารางสอบกลางภาค ภาคเรียนที่ 2 ปีการศึกษา 2569</a></h3>
+    <p>สอบวันที่ 7–11 ธันวาคม นักเรียนตรวจสอบห้องสอบและตารางได้ที่บอร์ดหน้าอาคารเรียน และฝ่ายวิชาการจะแจกใบแจ้งให้ทุกห้อง</p>
+    <time>28 พ.ย. 2569</time>
+  </div>
+</article><article class="card" data-cat="กิจกรรม">
+  <div class="thumb tone-2" role="img" aria-label="ภาพประกอบข่าว"></div>
+  <div class="body">
+    <span class="tag">กิจกรรม</span>
+    <h3><a href="#">กีฬาสีวิทยาปัญญา 18 ธันวาคมนี้</a></h3>
+    <p>สีเขียว สีส้ม สีฟ้า และสีม่วง เตรียมประกวดขบวนพาเหรดและแข่งขันกีฬาตลอดทั้งวัน ผู้ปกครองเข้าชมได้</p>
+    <time>26 พ.ย. 2569</time>
+  </div>
+</article><article class="card" data-cat="วิชาการ">
+  <div class="thumb tone-3" role="img" aria-label="ภาพประกอบข่าว"></div>
+  <div class="body">
+    <span class="tag">วิชาการ</span>
+    <h3><a href="#">นักเรียน ม.5 ได้รางวัลเหรียญทองโครงงานวิทยาศาสตร์ระดับภาค</a></h3>
+    <p>โครงงานการกรองน้ำด้วยเปลือกมะพร้าวของทีม ม.5/2 ได้รับเหรียญทองจากการประกวดระดับภาค</p>
+    <time>21 พ.ย. 2569</time>
+  </div>
+</article><article class="card" data-cat="กิจกรรม">
+  <div class="thumb tone-4" role="img" aria-label="ภาพประกอบข่าว"></div>
+  <div class="body">
+    <span class="tag">กิจกรรม</span>
+    <h3><a href="#">ค่ายภาษาอังกฤษ ม.1–ม.3 ภาคเรียนที่ 2</a></h3>
+    <p>กิจกรรมกลุ่มกับครูชาวต่างชาติ เปิดรับสมัครนักเรียนที่สนใจจนถึงสิ้นเดือนนี้</p>
+    <time>18 พ.ย. 2569</time>
+  </div>
+</article><article class="card" data-cat="ประกาศ">
+  <div class="thumb tone-1" role="img" aria-label="ภาพประกอบข่าว"></div>
+  <div class="body">
+    <span class="tag">ประกาศ</span>
+    <h3><a href="#">ปรับเวลาเปิด-ปิดโรงเรียนช่วงสอบ</a></h3>
+    <p>ตลอดสัปดาห์สอบ ประตูโรงเรียนเปิดเวลา 07:00 และปิดเวลา 16:30 ขอให้ผู้ปกครองรับนักเรียนตามเวลา</p>
+    <time>15 พ.ย. 2569</time>
+  </div>
+</article></div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head"><h2>แผนการเรียน ม.ปลาย</h2><a href="pages/academics.html">ดูรายละเอียด</a></div>
+    <ul class="rows">
+      <li><h3>วิทยาศาสตร์–คณิตศาสตร์</h3><p>เน้นฟิสิกส์ เคมี ชีววิทยา และคณิตศาสตร์เพิ่มเติม สำหรับเตรียมเข้าคณะวิทยาศาสตร์ วิศวกรรม และแพทย์</p><span class="level">ม.4–ม.6</span></li>
+      <li><h3>ศิลป์–ภาษา</h3><p>อังกฤษ จีน และญี่ปุ่น พร้อมวิชาการแปลและการสื่อสาร เหมาะกับนักเรียนที่สนใจภาษาและวัฒนธรรม</p><span class="level">ม.4–ม.6</span></li>
+      <li><h3>ศิลป์–คำนวณ</h3><p>คณิตศาสตร์ ธุรกิจ และเศรษฐศาสตร์เบื้องต้น สำหรับเส้นทางบริหาร บัญชี และนิเทศศาสตร์</p><span class="level">ม.4–ม.6</span></li>
+      <li><h3>ดนตรีและกีฬา</h3><p>ฝึกซ้อมสัปดาห์ละ 6 ชั่วโมงกับโค้ชและครูดนตรี มีโควตาต่อยอดมหาวิทยาลัยบางแห่ง</p><span class="level">ม.4–ม.6</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <div class="section-head"><h2>กำหนดการที่จะถึง</h2><a href="pages/calendar.html">เปิดปฏิทิน</a></div>
+      <ul class="events">
+        <li><div class="date"><b>7</b><small>ธ.ค.</small></div><div><h3>สอบกลางภาค ภาคเรียนที่ 2</h3><p>7–11 ธันวาคม</p></div></li>
+        <li><div class="date"><b>18</b><small>ธ.ค.</small></div><div><h3>กีฬาสีโรงเรียน</h3><p>ผู้ปกครองเข้าชมได้ตั้งแต่ 08:30</p></div></li>
+        <li><div class="date"><b>9</b><small>ม.ค.</small></div><div><h3>วันเด็กแห่งชาติ เปิดบ้านกิจกรรม</h3><p>ครอบครัวนักเรียนและผู้สนใจเข้าร่วมได้</p></div></li>
+        <li><div class="date"><b>15</b><small>ม.ค.</small></div><div><h3>เปิดรับสมัครนักเรียนใหม่</h3><p>ม.1 และ ม.4 ปีการศึกษา 2570</p></div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="section-head"><h2>ข่าวด่วนสำหรับผู้ปกครอง</h2></div>
+      <p>ผู้ปกครองรับแจ้งผลสอบและใบแจ้งหนี้ผ่านระบบออนไลน์ได้ตั้งแต่ภาคเรียนนี้ ติดต่อฝ่ายทะเบียนเพื่อขอรหัสเข้าใช้งาน</p>
+      <p>หากนักเรียนต้องลาล่วงหน้า ส่งใบลาให้ครูที่ปรึกษาก่อนเวลา 08:00 ของวันที่ลา</p>
+      <a class="btn btn-ghost" href="pages/contact.html">ติดต่อฝ่ายทะเบียน</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>สมัครเรียนได้ใน 4 ขั้นตอน</h2>
+    <p>เริ่มรับสมัคร 15 มกราคม 2570 เอกสารและรายละเอียดทั้งหมดอยู่ในหน้ารับสมัครนักเรียน</p>
+    <ol class="steps">
+      <li><b>กรอกใบสมัคร</b><span>ออนไลน์หรือที่ฝ่ายทะเบียน</span></li>
+      <li><b>ส่งเอกสาร</b><span>ทะเบียนบ้าน ใบ ปพ.1 รูปถ่าย</span></li>
+      <li><b>สอบคัดเลือก</b><span>20 กุมภาพันธ์ 2570</span></li>
+      <li><b>รายงานตัว</b><span>หลังประกาศผล 5 มีนาคม</span></li>
+    </ol>
+    <div class="actions"><a class="btn btn-mark" href="pages/admissions.html">ดูรายละเอียดการสมัคร</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>โรงเรียนวิทยาปัญญา</h3>
+        <p>123 ถนนตัวอย่าง ตำบลตัวอย่าง<br>อำเภอตัวอย่าง จังหวัดตัวอย่าง 00000</p>
+        <p>โทร 0X-XXXX-XXXX<br>info@example-school.ac.th</p>
+      </div>
+      <div>
+        <h3>เกี่ยวกับโรงเรียน</h3>
+        <ul><li><a href="pages/about.html">ประวัติและวิสัยทัศน์</a></li><li><a href="pages/about.html">ผู้บริหาร</a></li><li><a href="pages/contact.html">ติดต่อเรา</a></li></ul>
+      </div>
+      <div>
+        <h3>การเรียนการสอน</h3>
+        <ul><li><a href="pages/academics.html">แผนการเรียน</a></li><li><a href="pages/academics.html">กิจกรรมพัฒนาผู้เรียน</a></li><li><a href="pages/admissions.html">รับสมัครนักเรียน</a></li></ul>
+      </div>
+      <div>
+        <h3>ข่าวสาร</h3>
+        <ul><li><a href="pages/news.html">ข่าวประชาสัมพันธ์</a></li><li><a href="pages/news.html">ประกาศ</a></li><li><a href="pages/calendar.html">ปฏิทินโรงเรียน</a></li></ul>
+      </div>
+    </div>
+    <p class="copy">© 2569 โรงเรียนวิทยาปัญญา สงวนลิขสิทธิ์</p>
+  </div>
+</footer>
+</body>
+</html>
