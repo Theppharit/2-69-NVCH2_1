@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>วงล้อสุ่มรายชื่อ | โรงเรียนตัวอย่างวิทยา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css"><link rel="stylesheet" href="../assets/css/layout.css"><link rel="stylesheet" href="../assets/css/wheel.css"></head><body>
+<header class="site-header"><div class="container">
+<a class="brand" href="../index.html"><span class="brand-mark">ว</span>โรงเรียนตัวอย่างวิทยา</a>
+<button class="menu-btn" aria-expanded="false" aria-label="เมนู">เมนู</button>
+<nav class="nav"><a href="../index.html">หน้าแรก</a><a href="about.html">เกี่ยวกับเรา</a><a href="courses.html">หลักสูตร</a><a href="news.html">ข่าวสาร</a><a href="wheel.html" aria-current="page">วงล้อสุ่ม</a><a href="contact.html">ติดต่อ</a></nav></div></header>
+<main><section class="page-title"><div class="container"><h1>วงล้อสุ่มรายชื่อ</h1><p>ใช้เลือกนักเรียนตอบคำถาม จับฉลากกลุ่ม หรือสุ่มลำดับนำเสนอ</p></div></section>
+<div class="container"><div class="wheel-app">
+<div class="wheel-stage"><div class="pointer"></div><canvas id="wheel" width="800" height="800" aria-label="วงล้อสุ่ม"></canvas><button id="spin" class="spin-btn">หมุน</button></div>
+<aside class="panel"><h3>รายชื่อ (1 บรรทัด = 1 ช่อง)</h3>
+<textarea id="entries">สมชาย
+สมหญิง
+นภา
+ธีรพงษ์
+มานี
+ปิติ
+วีระ
+ชูใจ</textarea>
+<div class="panel-row"><button id="shuffle" class="btn">สลับลำดับ</button></div>
+<label class="check"><input type="checkbox" id="remove"> ลบชื่อที่ได้ออกจากวงล้อ</label>
+<h3 style="margin-top:18px">ผลที่ผ่านมา</h3><ol id="history" class="history"></ol>
+<button id="clear-history" class="btn btn-ghost" style="padding:.3em .9em;font-size:.9rem">ล้างผล</button></aside></div></div>
+<dialog id="result"><p class="meta">ผลการสุ่ม</p><h2 id="winner"></h2><button id="close" class="btn">ปิด</button></dialog></main>
+<footer class="site-footer"><div class="container"><div><strong>โรงเรียนตัวอย่างวิทยา</strong><br>123 ถ.ตัวอย่าง ต.ตัวอย่าง จ.สุรินทร์ 32000</div><div>โทร 044-000-000<br><a href="mailto:info@school.example">info@school.example</a></div></div></footer>
+<script src="../assets/js/main.js"></script><script src="../assets/js/wheel.js"></script></body></html>
