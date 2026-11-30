@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน้าแรก | วิทยาลัยอาชีวศึกษานครราชสีมา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">อช</span><span>วิทยาลัยอาชีวศึกษานครราชสีมา</span></a>
+    <button class="menu-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+    <nav class="nav"><a href="index.html" class=active>หน้าแรก</a><a href="about.html">เกี่ยวกับเรา</a><a href="programs.html">สาขาวิชา</a><a href="news.html">ข่าวสาร</a><a href="contact.html">ติดต่อ</a><a class="btn btn-sm" href="contact.html#apply">สมัครเรียน</a></nav>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>เรียนสายอาชีพ<br>พร้อมทำงานจริง</h1>
+    <p>ค้นหาสาขาวิชา ระดับ ปวช. และ ปวส. กิจกรรม และข่าวสารของวิทยาลัยได้ในที่เดียว</p>
+    <form class="search" role="search" onsubmit="return false">
+      <input type="search" id="q" placeholder="ค้นหาสาขา เช่น ช่างยนต์ คอมพิวเตอร์ การบัญชี" aria-label="ค้นหาสาขาวิชา">
+      <button class="btn" type="submit">ค้นหา</button>
+    </form>
+    <div class="chips" id="chips">
+      <button data-f="all" class="on">ทั้งหมด</button><button data-f="ind">ช่างอุตสาหกรรม</button><button data-f="biz">พาณิชยกรรม</button><button data-f="it">เทคโนโลยี</button><button data-f="svc">บริการ</button>
+    </div>
+  </div>
+</section>
+<section class="section"><div class="wrap">
+  <h2>เลือกสาขาที่ใช่สำหรับคุณ</h2>
+  <div class="grid" id="list">
+    <article class="card" data-t="ind"><div class="ico" style="--c:#0B5FFF">🔧</div><h3>ช่างยนต์</h3><p>ซ่อมบำรุงรถยนต์ ระบบเครื่องยนต์ และเทคโนโลยียานยนต์ไฟฟ้า</p></article>
+    <article class="card" data-t="ind"><div class="ico" style="--c:#FFB400">⚡</div><h3>ช่างไฟฟ้ากำลัง</h3><p>ติดตั้งระบบไฟฟ้า ควบคุมมอเตอร์ และงานอัตโนมัติในโรงงาน</p></article>
+    <article class="card" data-t="it"><div class="ico" style="--c:#00B2FF">💻</div><h3>เทคโนโลยีสารสนเทศ</h3><p>เขียนโปรแกรม ออกแบบเว็บไซต์ และดูแลระบบเครือข่าย</p></article>
+    <article class="card" data-t="biz"><div class="ico" style="--c:#2F7BFF">📊</div><h3>การบัญชี</h3><p>ทำบัญชี ภาษี และใช้โปรแกรมบัญชีสำเร็จรูป</p></article>
+    <article class="card" data-t="biz"><div class="ico" style="--c:#0B5FFF">🛒</div><h3>การตลาด</h3><p>วางแผนขาย ทำการตลาดออนไลน์ และบริหารร้านค้า</p></article>
+    <article class="card" data-t="svc"><div class="ico" style="--c:#00B2FF">🍳</div><h3>อาหารและโภชนาการ</h3><p>ปรุงอาหาร ขนม และบริหารงานครัวอย่างมืออาชีพ</p></article>
+  </div>
+  <p id="empty" hidden>ไม่พบสาขาที่ตรงกับคำค้นหา ลองใช้คำอื่นดู</p>
+</div></section>
+<section class="section alt"><div class="wrap split">
+  <div><h2>เรียนในวิทยาลัยและในสถานประกอบการ</h2><p>ระบบทวิภาคีให้นักศึกษาฝึกงานจริงกับสถานประกอบการ ได้ประสบการณ์ก่อนจบ และเตรียมตัวเข้าสู่ตลาดแรงงานได้ทันที</p><a class="btn" href="programs.html">ดูสาขาวิชาทั้งหมด</a></div>
+  <div class="visual" aria-hidden="true"><span></span><span></span><span></span></div>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2>เส้นทางการเรียนของเรา</h2>
+  <div class="stats"><div><b data-n="3">0</b>ปี หลักสูตร ปวช.</div><div><b data-n="2">0</b>ปี หลักสูตร ปวส.</div><div><b>ทวิภาคี</b>เรียนควบคู่การฝึกงาน</div></div>
+</div></section>
+<section class="cta"><div class="wrap"><h2>เปิดรับสมัครนักศึกษาใหม่</h2><a class="btn btn-light" href="contact.html#apply">สมัครเรียนวันนี้</a></div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div><div class="brand"><span class="logo">อช</span>วิทยาลัยอาชีวศึกษานครราชสีมา</div><p>เรียนจริง ปฏิบัติจริง พร้อมทำงานและต่อยอดอาชีพ</p></div>
+    <div><h4>เมนู</h4><a href="index.html" class=active>หน้าแรก</a><a href="about.html">เกี่ยวกับเรา</a><a href="programs.html">สาขาวิชา</a><a href="news.html">ข่าวสาร</a><a href="contact.html">ติดต่อ</a></div>
+    <div><h4>ติดต่อ</h4><p>จังหวัดนครราชสีมา<br>โทร 044-000-000 (ตัวอย่าง)<br>info@example.ac.th</p></div>
+  </div>
+  <div class="copy">© 2026 วิทยาลัยอาชีวศึกษานครราชสีมา · ต้นแบบเว็บไซต์</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
