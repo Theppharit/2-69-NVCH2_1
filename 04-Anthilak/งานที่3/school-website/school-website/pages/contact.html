@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ติดต่อเรา | โรงเรียนตัวอย่างวิทยา</title>
+  <meta name="description" content="ช่องทางติดต่อ ที่อยู่ เวลาทำการ และแผนที่โรงเรียนตัวอย่างวิทยา">
+  <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <script src="../assets/js/theme.js"></script>
+</head>
+<body data-root="../" data-page="contact">
+  <a class="skip-link" href="#content">ข้ามไปยังเนื้อหา</a>
+  <header id="site-header"></header>
+  <nav id="site-sidebar" aria-label="เมนูหลัก"></nav>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="breadcrumb"><a href="../index.html">หน้าแรก</a> / ติดต่อเรา</nav>
+      <h1 class="page-title">ติดต่อเรา</h1>
+      <p class="lead">ยินดีให้ข้อมูลและรับฟังข้อเสนอแนะจากผู้ปกครอง นักเรียน และผู้สนใจทุกท่าน</p>
+
+      <section class="section cols" aria-label="ช่องทางติดต่อ">
+        <div class="panel"><div class="ico">📍</div><h3>ที่อยู่</h3><p class="meta">123 หมู่ 1 ต.ตัวอย่าง อ.เมือง จ.ตัวอย่าง 00000</p></div>
+        <div class="panel"><div class="ico">📞</div><h3>โทรศัพท์</h3><p class="meta">00-0000-0000</p></div>
+        <div class="panel"><div class="ico">✉️</div><h3>อีเมล</h3><p class="meta">info@school.example</p></div>
+        <div class="panel"><div class="ico">🕗</div><h3>เวลาทำการ</h3><p class="meta">จันทร์–ศุกร์ 08:00–16:30 น.</p></div>
+      </section>
+
+      <section class="section split" aria-labelledby="form-h">
+        <div>
+          <h2 id="form-h">ส่งข้อความถึงโรงเรียน</h2>
+          <form class="form" data-demo-form>
+            <div class="field"><label for="f-name">ชื่อ-นามสกุล</label><input id="f-name" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="f-email">อีเมล</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+            <div class="field">
+              <label for="f-topic">เรื่อง</label>
+              <select id="f-topic" name="topic">
+                <option>สอบถามการรับสมัคร</option>
+                <option>สอบถามเรื่องการเรียนการสอน</option>
+                <option>ข้อเสนอแนะ / ร้องเรียน</option>
+                <option>อื่น ๆ</option>
+              </select>
+            </div>
+            <div class="field"><label for="f-msg">ข้อความ</label><textarea id="f-msg" name="message" required></textarea></div>
+            <button class="btn btn-primary" type="submit" style="justify-self:start">ส่งข้อความ</button>
+            <p class="form-note" hidden role="status">ขอบคุณค่ะ/ครับ — นี่คือฟอร์มตัวอย่าง ยังไม่ได้เชื่อมต่อระบบส่งข้อความจริง</p>
+          </form>
+        </div>
+
+        <div id="map">
+          <h2>แผนที่โรงเรียน</h2>
+          <!-- เมื่อพร้อมใช้งานจริง ให้วางโค้ด <iframe> จาก Google Maps (แชร์ > ฝังแผนที่) แทน .map-box ด้านล่าง -->
+          <div class="map-box"><div><div style="font-size:2.4rem">🗺️</div>พื้นที่สำหรับฝังแผนที่ Google Maps</div></div>
+        </div>
+      </section>
+    </div>
+
+    <footer id="site-footer"></footer>
+  </main>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
