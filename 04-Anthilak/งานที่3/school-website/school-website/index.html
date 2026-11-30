@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>หน้าแรก | โรงเรียนตัวอย่างวิทยา</title>
+  <meta name="description" content="เว็บไซต์โรงเรียนตัวอย่างวิทยา ข่าวประชาสัมพันธ์ กิจกรรม หลักสูตร และการรับสมัครนักเรียน">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-root="" data-page="home">
+  <a class="skip-link" href="#content">ข้ามไปยังเนื้อหา</a>
+  <header id="site-header"></header>
+  <nav id="site-sidebar" aria-label="เมนูหลัก"></nav>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="content">
+    <div class="container">
+
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <span class="eyebrow">เปิดรับสมัครนักเรียนใหม่ ปีการศึกษา 2570</span>
+        <h1 id="hero-title">โรงเรียนตัวอย่างวิทยา</h1>
+        <p>รู้คู่คุณธรรม นำสู่อนาคต — สภาพแวดล้อมที่อบอุ่น ครูที่ใส่ใจ และการเรียนรู้ที่ต่อยอดสู่โลกจริง</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="pages/admissions.html">สมัครเรียนวันนี้</a>
+          <a class="btn btn-ghost" href="pages/about.html">รู้จักโรงเรียนของเรา</a>
+        </div>
+      </section>
+
+      <!-- ตัวกรอง + กริดข่าว (แบบหน้าแรก YouTube) -->
+      <div class="chips" data-chips aria-label="กรองตามหมวดหมู่">
+        <button class="chip is-active" type="button" data-cat="all">ทั้งหมด</button>
+        <button class="chip" type="button" data-cat="news">ข่าวประชาสัมพันธ์</button>
+        <button class="chip" type="button" data-cat="academic">วิชาการ</button>
+        <button class="chip" type="button" data-cat="activity">กิจกรรม</button>
+        <button class="chip" type="button" data-cat="sport">กีฬา</button>
+      </div>
+
+      <section aria-label="ข่าวและกิจกรรมล่าสุด">
+        <div class="grid" data-render="news" data-limit="8"></div>
+        <p class="empty" id="empty" hidden>ไม่พบรายการที่ตรงกับคำค้นหา</p>
+        <p style="text-align:center;margin-top:24px">
+          <a class="btn btn-outline" href="pages/news.html">ดูข่าวและกิจกรรมทั้งหมด</a>
+        </p>
+      </section>
+
+      <!-- ตัวเลขสำคัญ -->
+      <section class="section" aria-label="โรงเรียนโดยสังเขป">
+        <div class="stats">
+          <div class="stat"><b>1,200+</b><span>นักเรียน</span></div>
+          <div class="stat"><b>80+</b><span>ครูและบุคลากร</span></div>
+          <div class="stat"><b>3 ระดับ</b><span>ประถม · ม.ต้น · ม.ปลาย</span></div>
+          <div class="stat"><b>40+</b><span>ชมรมและกิจกรรม</span></div>
+        </div>
+      </section>
+
+      <!-- จุดเด่น -->
+      <section class="section" aria-labelledby="why">
+        <div class="section-head"><h2 id="why">ทำไมต้องโรงเรียนของเรา</h2></div>
+        <div class="cols">
+          <div class="panel"><div class="ico">📘</div><h3>หลักสูตรเข้มแข็ง</h3><p class="meta">เรียนรู้ตามหลักสูตรแกนกลาง เสริมทักษะแห่งอนาคต ทั้งภาษา เทคโนโลยี และการคิดวิเคราะห์</p></div>
+          <div class="panel"><div class="ico">🧑‍🏫</div><h3>ครูใส่ใจ</h3><p class="meta">ระบบดูแลช่วยเหลือนักเรียน ติดตามพัฒนาการรายบุคคล ใกล้ชิดกับผู้ปกครอง</p></div>
+          <div class="panel"><div class="ico">🌳</div><h3>สิ่งแวดล้อมปลอดภัย</h3><p class="meta">อาคารสถานที่ร่มรื่น ห้องปฏิบัติการ ห้องสมุด และสนามกีฬาที่พร้อมสำหรับทุกกิจกรรม</p></div>
+        </div>
+      </section>
+
+      <!-- เชิญชวน -->
+      <section class="cta" aria-label="สมัครเรียน">
+        <div>
+          <h2>พร้อมเป็นส่วนหนึ่งของครอบครัวเราแล้วหรือยัง</h2>
+          <p>ดูขั้นตอน กำหนดการ และเอกสารที่ต้องใช้ในการสมัคร</p>
+        </div>
+        <a class="btn btn-accent" href="pages/admissions.html">ดูรายละเอียดการสมัคร</a>
+      </section>
+    </div>
+
+    <footer id="site-footer"></footer>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

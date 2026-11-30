@@ -1,0 +1,80 @@
+/* ==========================================================
+   base.css — ตัวแปรสี (Design Tokens), รีเซ็ต, ตัวอักษร
+   แก้สีประจำโรงเรียนได้ที่ --primary และ --accent
+   ========================================================== */
+:root {
+  --primary: #1e40af;
+  --primary-hover: #1d3a9a;
+  --link: #1e40af;
+  --accent: #f5b50a;
+
+  --bg: #ffffff;
+  --bg-soft: #f3f5fa;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-soft: #52607a;
+  --line: #e3e8f2;
+
+  --radius: 14px;
+  --header-h: 60px;
+  --sidebar-w: 240px;
+  --sidebar-w-mini: 76px;
+  --maxw: 1320px;
+  --pad: 24px;
+
+  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 10px 28px rgba(15, 23, 42, .08);
+  --font: "Noto Sans Thai", "Sarabun", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --primary: #3b5bdb;
+  --primary-hover: #4c6ef5;
+  --link: #8fb0ff;
+
+  --bg: #0b1020;
+  --bg-soft: #141a2e;
+  --surface: #121933;
+  --text: #e9edf9;
+  --text-soft: #a1acc8;
+  --line: #232c4a;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4 { line-height: 1.3; margin: 0 0 .5em; }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+[hidden] { display: none !important; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 8px; z-index: 100;
+  background: var(--primary); color: #fff; padding: 8px 14px; border-radius: 8px;
+}
+.skip-link:focus { left: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
