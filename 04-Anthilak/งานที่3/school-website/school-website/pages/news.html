@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ข่าวและกิจกรรม | โรงเรียนตัวอย่างวิทยา</title>
+  <meta name="description" content="ข่าวประชาสัมพันธ์ กิจกรรมวิชาการ กีฬา และกิจกรรมนักเรียนของโรงเรียนตัวอย่างวิทยา">
+  <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <script src="../assets/js/theme.js"></script>
+</head>
+<body data-root="../" data-page="news">
+  <a class="skip-link" href="#content">ข้ามไปยังเนื้อหา</a>
+  <header id="site-header"></header>
+  <nav id="site-sidebar" aria-label="เมนูหลัก"></nav>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="breadcrumb"><a href="../index.html">หน้าแรก</a> / ข่าวและกิจกรรม</nav>
+      <h1 class="page-title">ข่าวและกิจกรรม</h1>
+      <p class="lead">ติดตามข่าวสาร ประกาศ และภาพกิจกรรมล่าสุดของโรงเรียน ใช้ช่องค้นหาด้านบนเพื่อค้นหาได้ทันที</p>
+
+      <div class="chips" data-chips aria-label="กรองตามหมวดหมู่">
+        <button class="chip is-active" type="button" data-cat="all">ทั้งหมด</button>
+        <button class="chip" type="button" data-cat="news">ข่าวประชาสัมพันธ์</button>
+        <button class="chip" type="button" data-cat="academic">วิชาการ</button>
+        <button class="chip" type="button" data-cat="activity">กิจกรรม</button>
+        <button class="chip" type="button" data-cat="sport">กีฬา</button>
+      </div>
+
+      <section aria-label="รายการข่าวและกิจกรรม">
+        <div class="grid" data-render="news"></div>
+        <p class="empty" id="empty" hidden>ไม่พบรายการที่ตรงกับคำค้นหา ลองใช้คำอื่นหรือเลือกหมวด “ทั้งหมด”</p>
+      </section>
+    </div>
+
+    <footer id="site-footer"></footer>
+  </main>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
