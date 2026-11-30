@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน้าแรก | NOVA STRIKE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body data-root="">
+<header id="site-header"></header>
+<section class="hero" id="download">
+  <div class="container">
+    <h1>NOVA STRIKE</h1>
+    <p>BATTLE IN STYLE — เกมยิงเอาตัวรอดบนมือถือ เล่นฟรี จบไวใน 10 นาที</p>
+    <div class="dl-box">
+      <a class="btn" href="#">App Store</a>
+      <a class="btn btn-ghost" href="#">Google Play</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <h2>เกี่ยวกับเกม</h2>
+      <p class="lead">ใส่คำอธิบายเกมของคุณที่นี่ — โหมดการเล่น จุดเด่น และความรู้สึกของเกม</p>
+      <a class="btn btn-ghost" href="pages/maps.html">ดูแผนที่</a>
+    </div>
+    <div class="media">▶ วิดีโอตัวอย่าง</div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2>ข่าวสารล่าสุด</h2><p class="lead">อัปเดตและประกาศจากทีมงาน</p>
+    <div class="grid" id="news-list" data-limit="3"></div>
+    <p style="margin-top:24px"><a class="btn btn-ghost btn-sm" href="pages/news.html">ดูทั้งหมด</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>เวอร์ชันของเกม</h2>
+    <div class="tabs"><button class="active" data-tab="t1">เกมหลัก</button><button data-tab="t2">MAX</button></div>
+    <div id="t1" class="tab-pane active"><div class="split"><div class="media">ภาพเกมหลัก</div><p>อธิบายเวอร์ชันมาตรฐาน เล่นได้เกือบทุกเครื่อง</p></div></div>
+    <div id="t2" class="tab-pane"><div class="split"><div class="media">ภาพ MAX</div><p>อธิบายเวอร์ชันกราฟิกสูง เอฟเฟกต์จัดเต็ม</p></div></div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2>เลือกตัวละครของคุณ</h2><p class="lead">พร้อมลุยไปกับตัวละครที่คุณชอบ</p>
+    <div class="grid" id="card-grid" data-key="chars"></div>
+    <p style="margin-top:24px"><a class="btn btn-ghost btn-sm" href="pages/chars.html">ดูตัวละครทั้งหมด</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container"><div class="banner">
+    <h2>กิจกรรมพิเศษ</h2><p class="lead">แนะนำโหมดหรืออีเวนต์ที่กำลังจัดอยู่</p><a class="btn" href="#">ดูรายละเอียด</a>
+  </div></div>
+</section>
+
+<section class="section alt">
+  <div class="container split">
+    <div class="media">ภาพ ESPORTS</div>
+    <div><h2>ESPORTS</h2><p class="lead">แนะนำการแข่งขันระดับโลกของเกมคุณ</p><a class="btn btn-ghost" href="#">ดูเพิ่มเติม</a></div>
+  </div>
+</section>
+<footer id="site-footer"></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
