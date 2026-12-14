@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GREEN PLATE CAFÉ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav class="navbar">
+    <a href="#home" class="logo">🌿 GREEN PLATE</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">หน้าแรก</a></li>
+      <li><a href="#about">เกี่ยวกับเรา</a></li>
+      <li><a href="#menu">เมนูอาหาร</a></li>
+      <li><a href="#impact">ผลกระทบต่อโลก</a></li>
+      <li><a href="#contact">ติดต่อเรา</a></li>
+      <li><a href="#booking" class="nav-btn">จองอาหาร</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="tagline">GOOD FOOD, LESS WASTE</p>
+      <h1>อร่อยทุกคำ<br>ลดขยะทุกมื้อ</h1>
+      <p>คาเฟ่รักษ์โลกที่ใส่ใจทุกวัตถุดิบ เปลี่ยนวัตถุดิบส่วนเกินที่ยังมีคุณภาพและปลอดภัยให้เป็นเมนูแสนอร่อย เพื่อโลกที่ดีกว่า</p>
+      <a href="#menu" class="btn">เลือกเมนูอาหาร</a>
+    </div>
+  </section>
+
+  <section class="about section" id="about">
+    <h2>เกี่ยวกับ GREEN PLATE</h2>
+    <p>เราคือคาเฟ่ที่มุ่งเน้นการลดขยะอาหาร ด้วยการวางแผนวัตถุดิบและใช้วัตถุดิบอย่างคุ้มค่า คัดสรรวัตถุดิบที่ยังมีคุณภาพและปลอดภัยมาสร้างสรรค์เป็นอาหารที่อร่อยและราคาเข้าถึงง่าย</p>
+  </section>
+
+  <section class="menu section" id="menu">
+    <h2>เมนูแนะนำของเรา</h2>
+    <p>อร่อย คุ้มค่า และใส่ใจสิ่งแวดล้อม</p>
+    <div class="menu-container">
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="ข้าวและผักสด">
+        <h3>Green Rice Bowl</h3><p>ข้าวหน้าผักและโปรตีนสดใหม่</p><strong>59 บาท</strong>
+        <button type="button" onclick="selectMenu('Green Rice Bowl')">จองเมนูนี้</button>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?w=600" alt="สมูทตี้ผลไม้">
+        <h3>Fresh Fruit Smoothie</h3><p>สมูทตี้จากผลไม้คุณภาพดี</p><strong>45 บาท</strong>
+        <button type="button" onclick="selectMenu('Fresh Fruit Smoothie')">จองเมนูนี้</button>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600" alt="เบเกอรี่">
+        <h3>Zero Waste Bakery</h3><p>เบเกอรี่จากวัตถุดิบที่ใช้คุ้มค่า</p><strong>39 บาท</strong>
+        <button type="button" onclick="selectMenu('Zero Waste Bakery')">จองเมนูนี้</button>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="เมนูพิเศษประจำวัน">
+        <h3>Daily Special</h3><p>เมนูพิเศษจากวัตถุดิบประจำวัน</p><strong>49 บาท</strong>
+        <button type="button" onclick="selectMenu('Daily Special')">จองเมนูนี้</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="impact section" id="impact">
+    <h2>เราช่วยโลกได้อย่างไร?</h2>
+    <p>ทุกมื้อของคุณช่วยสร้างความเปลี่ยนแปลง</p>
+    <div class="impact-box">
+      <div><h3>100 KG</h3><p>เป้าหมายลดขยะอาหาร</p></div>
+      <div><h3>100%</h3><p>ตั้งใจใช้วัตถุดิบให้คุ้มค่า</p></div>
+      <div><h3>1 โลก</h3><p>ร่วมกันดูแลสิ่งแวดล้อม</p></div>
+    </div>
+    <small>*ตัวเลขเป็นเป้าหมายตัวอย่างของโครงการ ไม่ใช่ผลการดำเนินงานจริง</small>
+  </section>
+
+  <section class="booking section" id="booking">
+    <h2>จองอาหารออนไลน์</h2><p>กรอกข้อมูลเพื่อจองอาหารกับเรา</p>
+    <form id="bookingForm">
+      <label for="name">ชื่อ-นามสกุล</label>
+      <input type="text" id="name" name="name" required minlength="2" placeholder="กรอกชื่อของคุณ">
+      <label for="phone">เบอร์โทรศัพท์</label>
+      <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="กรอกเบอร์โทร 10 หลัก">
+      <label for="email">อีเมล</label>
+      <input type="email" id="email" name="email" required placeholder="example@email.com">
+      <label for="food">เลือกเมนูอาหาร</label>
+      <select id="food" name="food" required>
+        <option value="">-- เลือกเมนู --</option>
+        <option>Green Rice Bowl</option><option>Fresh Fruit Smoothie</option>
+        <option>Zero Waste Bakery</option><option>Daily Special</option>
+      </select>
+      <label for="quantity">จำนวน</label>
+      <input type="number" id="quantity" name="quantity" min="1" max="20" value="1" required>
+      <button type="submit" class="submit-btn">ยืนยันการจอง</button>
+    </form>
+    <div id="result" role="status" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="contact">
+  <h2>🌿 GREEN PLATE CAFÉ</h2>
+  <p>อร่อยทุกคำ ลดขยะทุกมื้อ</p>
+  <p>Facebook: Green Plate Café | LINE: @greenplate</p>
+  <p>โทร: 080-000-0000</p>
+  <p>© 2026 GREEN PLATE CAFÉ</p>
+  <p>ร่วมกันลดขยะอาหาร เพื่อโลกที่ยั่งยืน</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
