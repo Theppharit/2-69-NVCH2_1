@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แลกพอยต์เป็นสินค้า | GreenPoint (กรีนพอยต์)</title>
+    
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        offwhite: '#f8faf8'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8faf8;
+            color: #1f2937;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-modal {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- ==========================================
+         1. NAVBAR (แถบเมนูนำทาง)
+    =========================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- ด้านซ้าย: โลโก้ SVG + ชื่อแบรนด์ -->
+                <a href="index.html#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white shadow-md group-hover:bg-emerald-700 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-bold text-emerald-900 leading-none tracking-tight">GreenPoint</span>
+                        <span class="text-[11px] font-medium text-emerald-600 tracking-wide">กรีนพอยต์</span>
+                    </div>
+                </a>
+
+                <!-- ตรงกลาง: เมนูหลัก -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="index.html#home" class="text-gray-600 hover:text-emerald-600 font-medium transition-colors">หน้าแรก</a>
+                    <a href="index.html#services" class="text-gray-600 hover:text-emerald-600 font-medium transition-colors">บริการของเรา</a>
+                    <a href="index.html#impact" class="text-gray-600 hover:text-emerald-600 font-medium transition-colors">ผลกระทบสิ่งแวดล้อม</a>
+                    <a href="rewards.html" class="text-emerald-600 font-semibold border-b-2 border-emerald-600 py-1 transition-colors">แลกพอยต์</a>
+                    <a href="index.html#contact" class="text-gray-600 hover:text-emerald-600 font-medium transition-colors">ติดต่อเรา/เรียกรับขยะ</a>
+                </nav>
+
+                <!-- ด้านขวา: ปุ่ม Call to Action -->
+                <div class="hidden md:flex items-center">
+                    <a href="index.html#contact" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                        เรียกรถรับขยะ
+                    </a>
+                </div>
+
+                <!-- ปุ่ม Hamburger Menu บนมือถือ -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" type="button" class="text-gray-600 hover:text-emerald-700 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="เปิดเมนู">
+                        <svg id="menu-icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-emerald-50 px-4 pt-2 pb-6 shadow-lg">
+            <nav class="flex flex-col space-y-2 mt-2">
+                <a href="index.html#home" class="mobile-link px-4 py-3 rounded-lg text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 font-medium">หน้าแรก</a>
+                <a href="index.html#services" class="mobile-link px-4 py-3 rounded-lg text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 font-medium">บริการของเรา</a>
+                <a href="index.html#impact" class="mobile-link px-4 py-3 rounded-lg text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 font-medium">ผลกระทบสิ่งแวดล้อม</a>
+                <a href="rewards.html" class="mobile-link px-4 py-3 rounded-lg text-emerald-700 bg-emerald-50 font-semibold">แลกพอยต์</a>
+                <a href="index.html#contact" class="mobile-link px-4 py-3 rounded-lg text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 font-medium">ติดต่อเรา/เรียกรับขยะ</a>
+                <a href="index.html#contact" class="mobile-link mt-3 text-center bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-full shadow-md">
+                    เรียกรถรับขยะ
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="rewards" class="pt-28 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- หัวข้อหน้า -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-emerald-600 font-semibold tracking-wider uppercase text-sm">Rewards & Point Redemption</span>
+                <h1 class="text-3xl sm:text-4xl font-bold text-emerald-950 mt-2 mb-3">แลกพอยต์เป็นของรางวัลรักษ์โลก</h1>
+                <p class="text-gray-600 font-light text-lg">นำแต้มสะสมจากการส่งขยะรีไซเคิลมาแลกสินค้าอีโค คูปองส่วนลด หรือร่วมบริจาคปลูกต้นไม้ได้ทันที</p>
+            </div>
+
+            <!-- ==========================================
+                 2. USER POINT BALANCE BANNER
+            =========================================== -->
+            <div class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-10 relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-44 h-44 bg-amber-400/20 rounded-full blur-2xl"></div>
+                <div class="absolute -left-10 -bottom-10 w-44 h-44 bg-emerald-400/20 rounded-full blur-2xl"></div>
+
+                <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center gap-4 text-center sm:text-left">
+                        <div class="w-16 h-16 rounded-2xl bg-amber-400 text-emerald-950 flex items-center justify-center shadow-lg shrink-0">
+                            <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-emerald-100 text-sm font-light">ยอดแต้มสะสมของคุณ (บัญชีจำลอง)</p>
+                            <div class="flex items-baseline justify-center sm:justify-start gap-2 mt-1">
+                                <span id="user-points" class="text-4xl sm:text-5xl font-bold text-amber-400 tracking-tight">1,250</span>
+                                <span class="text-lg font-medium text-emerald-50">พอยต์</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button type="button" onclick="resetPoints()" class="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-sm font-medium transition-colors">
+                            รีเซ็ตแต้ม (1,250)
+                        </button>
+                        <a href="index.html#contact" class="px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold shadow-md transition-colors">
+                            + สะสมแต้มเพิ่ม
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- กล่องแจ้งเตือนเมื่อแต้มไม่พอ -->
+            <div id="error-alert" class="hidden mb-8 bg-red-50 border border-red-200 text-red-700 px-5 py-4 rounded-2xl flex items-center justify-between gap-4 shadow-sm" role="alert">
+                <div class="flex items-center gap-3">
+                    <svg class="w-6 h-6 text-red-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    <p id="error-alert-text" class="font-medium text-sm sm:text-base">แต้มสะสมของคุณไม่เพียงพอ กรุณาส่งขยะรีไซเคิลเพิ่ม</p>
+                </div>
+                <button type="button" onclick="hideErrorAlert()" class="text-red-500 hover:text-red-700 font-bold text-lg px-2" aria-label="ปิดการแจ้งเตือน">&times;</button>
+            </div>
+
+            <!-- ==========================================
+                 3. CATEGORY FILTER (ตัวกรองหมวดหมู่)
+            =========================================== -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+                <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-emerald-600 text-white shadow-sm transition-all">
+                    ทั้งหมด
+                </button>
+                <button type="button" data-filter="eco" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-gray-700 border border-emerald-200 hover:bg-emerald-50 transition-all">
+                    สินค้าอีโค (Eco-Products)
+                </button>
+                <button type="button" data-filter="coupon" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-gray-700 border border-emerald-200 hover:bg-emerald-50 transition-all">
+                    คูปองส่วนลด
+                </button>
+                <button type="button" data-filter="donation" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-gray-700 border border-emerald-200 hover:bg-emerald-50 transition-all">
+                    บริจาคต้นไม้/เพื่อสิ่งแวดล้อม
+                </button>
+            </div>
+
+            <!-- ==========================================
+                 4. REWARD CARDS (รายการสินค้าแลกพอยต์ 6 รายการ)
+            =========================================== -->
+            <div id="rewards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- การ์ดจะถูกสร้างด้วย JavaScript จากข้อมูลด้านล่าง -->
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="bg-emerald-950 text-emerald-100 py-10 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center gap-2 mb-3">
+                <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                    </svg>
+                </div>
+                <span class="text-xl font-bold text-white tracking-tight">GreenPoint</span>
+            </div>
+            <p class="text-sm text-emerald-300/80 font-light">© 2026 GreenPoint. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         SUCCESS MODAL (หน้าต่างยืนยันการแลกพอยต์)
+    =========================================== -->
+    <div id="redeem-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl animate-modal relative text-center">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            
+            <h3 class="text-2xl font-bold text-emerald-950 mb-1">แลกของรางวัลสำเร็จ!</h3>
+            <p id="modal-item-name" class="text-gray-600 font-medium mb-5"></p>
+            
+            <div class="bg-emerald-50 border border-dashed border-emerald-300 rounded-2xl p-4 mb-5">
+                <p class="text-xs text-emerald-700 mb-1">รหัสคูปอง / รหัสรับของของคุณ</p>
+                <p id="modal-code" class="text-3xl font-bold tracking-widest text-emerald-900">GP-0000</p>
+            </div>
+
+            <div class="flex justify-between text-sm text-gray-600 bg-[#f8faf8] rounded-xl p-3.5 mb-6 border border-emerald-100">
+                <span>แต้มที่ใช้ไป: <strong id="modal-used-points" class="text-amber-600">0</strong> พอยต์</span>
+                <span>คงเหลือ: <strong id="modal-remaining-points" class="text-emerald-700">0</strong> พอยต์</span>
+            </div>
+
+            <button id="close-modal-btn" type="button" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition-colors">
+                ตกลง
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT LOGIC
+    =========================================== -->
+    <script>
+        // 1. Mobile Hamburger Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden');
+            menuIconClose.classList.toggle('hidden');
+        }
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        // 2. ข้อมูลของรางวัล 6 รายการ
+        const rewardsData = [
+            {
+                id: 1,
+                name: 'กระเป๋าผ้าแคนวาสรีไซเคิล GreenPoint',
+                category: 'eco',
+                categoryLabel: 'สินค้าอีโค',
+                points: 300,
+                stock: 25,
+                bgClass: 'bg-emerald-100 text-emerald-700',
+                icon: `<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l1 12H5L6 8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 8V6a3 3 0 016 0v2"/></svg>`
+            },
+            {
+                id: 2,
+                name: 'แก้วเก็บความเย็นรักษ์โลก (สแตนเลส)',
+                category: 'eco',
+                categoryLabel: 'สินค้าอีโค',
+                points: 650,
+                stock: 12,
+                bgClass: 'bg-teal-100 text-teal-700',
+                icon: `<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 6h10l-1 14H8L7 6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h12M10 3h4v3h-4z"/></svg>`
+            },
+            {
+                id: 3,
+                name: 'คูปองส่วนลดร้านกาแฟ/ชานม 50 บาท',
+                category: 'coupon',
+                categoryLabel: 'คูปองส่วนลด',
+                points: 200,
+                stock: 50,
+                bgClass: 'bg-amber-100 text-amber-700',
+                icon: `<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V7a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 6v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M9 12h6"/></svg>`
+            },
+            {
+                id: 4,
+                name: 'ชุดหลอดสแตนเลสและช้อนส้อมพกพา',
+                category: 'eco',
+                categoryLabel: 'สินค้าอีโค',
+                points: 250,
+                stock: 30,
+                bgClass: 'bg-emerald-100 text-emerald-700',
+                icon: `<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v7a2 2 0 002 2v7M11 4v7a2 2 0 01-2 2M17 4v16M15 4c2 0 4 2 4 5s-2 4-2 4"/></svg>`
+            },
+            {
+                id: 5,
+                name: 'คูปองส่วนลดซูเปอร์มาร์เก็ต 100 บาท',
+                category: 'coupon',
+                categoryLabel: 'คูปองส่วนลด',
+                points: 450,
+                stock: 18,
+                bgClass: 'bg-amber-100 text-amber-700',
+                icon: `<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18v10H3V7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 10a2 2 0 100 4 2 2 0 000-4zM7 7v10M17 7v10"/></svg>`
+            },
+            {
+                id: 6,
+                name: 'ร่วมปลูกต้นไม้ในชื่อของคุณ 1 ต้น',
+                category: 'donation',
+                categoryLabel: 'บริจาคต้นไม้',
+                points: 150,
+                stock: 99,
+                bgClass: 'bg-green-100 text-green-700',
+                icon: `<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22v-9M12 13C8 13 5 10 5 6c3.5 0 6.5 2.5 7 7zM12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/></svg>`
+            }
+        ];
+
+        let userPoints = 1250;
+        let currentFilter = 'all';
+
+        const userPointsEl = document.getElementById('user-points');
+        const rewardsGrid = document.getElementById('rewards-grid');
+        const errorAlert = document.getElementById('error-alert');
+        const redeemModal = document.getElementById('redeem-modal');
+
+        // แสดงผลการ์ดตามหมวดหมู่ที่เลือก
+        function renderRewards(filter = 'all') {
+            rewardsGrid.innerHTML = '';
+            const filtered = filter === 'all'
+                ? rewardsData
+                : rewardsData.filter(item => item.category === filter);
+
+            filtered.forEach(item => {
+                const isOutOfStock = item.stock <= 0;
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl p-6 border border-emerald-100 hover:border-emerald-300 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="relative rounded-2xl ${item.bgClass} h-40 flex items-center justify-center mb-5">
+                            <span class="absolute top-3 left-3 text-xs font-semibold bg-white/90 text-emerald-900 px-3 py-1 rounded-full shadow-sm">
+                                ${item.categoryLabel}
+                            </span>
+                            ${item.icon}
+                        </div>
+                        <h3 class="text-xl font-bold text-emerald-950 mb-2 leading-snug">${item.name}</h3>
+                        <p class="text-sm text-gray-500 mb-5">คงเหลือ <span class="font-semibold text-gray-700">${item.stock}</span> สิทธิ์</p>
+                    </div>
+                    <div class="pt-4 border-t border-emerald-50 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs text-gray-400">ใช้พอยต์แลก</p>
+                            <p class="text-2xl font-bold text-emerald-700">${item.points.toLocaleString()} <span class="text-xs font-normal text-gray-500">พอยต์</span></p>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="redeemReward(${item.id})"
+                            ${isOutOfStock ? 'disabled' : ''}
+                            class="px-5 py-3 rounded-xl font-semibold text-sm transition-colors shadow-sm ${
+                                isOutOfStock
+                                    ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
+                                    : 'bg-amber-500 hover:bg-amber-600 text-white'
+                            }">
+                            ${isOutOfStock ? 'สินค้าหมด' : 'แลกเลย'}
+                        </button>
+                    </div>
+                `;
+                rewardsGrid.appendChild(card);
+            });
+        }
+
+        // 3. ระบบกรองหมวดหมู่
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-emerald-600', 'text-white', 'font-semibold', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-gray-700', 'border', 'border-emerald-200', 'font-medium');
+                });
+                btn.classList.remove('bg-white', 'text-gray-700', 'border', 'border-emerald-200', 'font-medium');
+                btn.classList.add('bg-emerald-600', 'text-white', 'font-semibold', 'shadow-sm');
+
+                currentFilter = btn.dataset.filter;
+                renderRewards(currentFilter);
+            });
+        });
+
+        // 4. ระบบแลกพอยต์และสุ่มรหัสคูปอง
+        function generateCode() {
+            const num = Math.floor(1000 + Math.random() * 9000);
+            return `GP-${num}`;
+        }
+
+        function showErrorAlert(message) {
+            document.getElementById('error-alert-text').textContent = message;
+            errorAlert.classList.remove('hidden');
+            errorAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideErrorAlert() {
+            errorAlert.classList.add('hidden');
+        }
+
+        function redeemReward(id) {
+            const item = rewardsData.find(r => r.id === id);
+            if (!item || item.stock <= 0) return;
+
+            hideErrorAlert();
+
+            if (userPoints < item.points) {
+                showErrorAlert('แต้มสะสมของคุณไม่เพียงพอ กรุณาส่งขยะรีไซเคิลเพิ่ม');
+                return;
+            }
+
+            // หักแต้มและลดจำนวนสินค้าคงเหลือ
+            userPoints -= item.points;
+            item.stock -= 1;
+            userPointsEl.textContent = userPoints.toLocaleString();
+
+            // อัปเดตการ์ด
+            renderRewards(currentFilter);
+
+            // แสดง Modal ยืนยันพร้อมรหัสสุ่ม
+            document.getElementById('modal-item-name').textContent = item.name;
+            document.getElementById('modal-code').textContent = generateCode();
+            document.getElementById('modal-used-points').textContent = item.points.toLocaleString();
+            document.getElementById('modal-remaining-points').textContent = userPoints.toLocaleString();
+
+            redeemModal.classList.remove('hidden');
+            redeemModal.classList.add('flex');
+        }
+
+        function resetPoints() {
+            userPoints = 1250;
+            userPointsEl.textContent = userPoints.toLocaleString();
+            hideErrorAlert();
+        }
+
+        // ปิด Modal
+        document.getElementById('close-modal-btn').addEventListener('click', () => {
+            redeemModal.classList.add('hidden');
+            redeemModal.classList.remove('flex');
+        });
+
+        redeemModal.addEventListener('click', (e) => {
+            if (e.target === redeemModal) {
+                redeemModal.classList.add('hidden');
+                redeemModal.classList.remove('flex');
+            }
+        });
+
+        // เริ่มต้นแสดงรายการทั้งหมด
+        renderRewards('all');
+    </script>
+</body>
+</html>
