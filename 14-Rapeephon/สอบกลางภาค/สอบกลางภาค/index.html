@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>วนผ้า (WonPha) | ร้านเสื้อผ้ามือสองรักษ์โลก</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- คอมโพเนนต์ที่ 1: Navbar -->
+  <header>
+    <nav class="nav-container" aria-label="เมนูหลัก">
+      <a href="#top" class="brand">วนผ้า Second-Hand</a>
+      <button class="hamburger" id="menuToggle" aria-label="เปิดปิดเมนู" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#top">หน้าแรก</a></li>
+        <li><a href="#items">เสื้อผ้าคัดเกรด</a></li>
+        <li><a href="#order-form">สั่งซื้อ / จองชุด</a></li>
+        <li><a href="#footer">ติดต่อเรา</a></li>
+      </ul>
+      <a href="#order-form" class="btn">จองชุดเลย</a>
+    </nav>
+  </header>
+
+  <!-- คอมโพเนนต์ที่ 2: Hero Section -->
+  <section class="hero" id="top">
+    <div>
+      <span class="hero-badge">Sustainable Fashion • ซักฆ่าเชื้อพร้อมใส่</span>
+      <h1>แต่งตัวมีสไตล์ได้ไม่ซ้ำ พร้อมลดขยะสิ่งทอไปกับเรา</h1>
+      <p>
+        รวมเสื้อผ้ามือสองคัดเกรดสภาพดี ตรวจสอบขนาดและรายละเอียดจริงทุกตัว ช่วยยืดอายุการใช้งานเสื้อผ้าและลดภาระสิ่งแวดล้อม
+      </p>
+      <div class="hero-actions">
+        <a href="#items" class="btn">เลือกดูเสื้อผ้า</a>
+        <a href="#order-form" class="btn btn-outline">สั่งซื้อหรือสอบถาม</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-emoji" aria-hidden="true">👕♻️</div>
+      <div class="stat-big">หมุนเวียนแล้ว 820 ตัว</div>
+      <p class="hero-stat-desc">
+        ช่วยลดขยะสิ่งทอและประหยัดทรัพยากรน้ำจากการผลิตเสื้อผ้าใหม่
+      </p>
+    </div>
+  </section>
+
+  <!-- คอมโพเนนต์ที่ 3: Product / Service / Impact Section -->
+  <section class="section" id="items">
+    <div class="section-header">
+      <h2>เสื้อผ้ามือสองแนะนำและผลกระทบสิ่งแวดล้อม</h2>
+      <p>คัดสภาพสวย ระบุสัดส่วนชัดเจน พร้อมข้อมูลการลดผลกระทบจากอุตสาหกรรมสิ่งทอ</p>
+    </div>
+
+    <div class="impact-banner">
+      🌿 ผลกระทบสิ่งแวดล้อม: การนำเสื้อผ้ามือสองกลับมาใช้ซ้ำ 1 ตัว ช่วยลดขยะสิ่งทอได้เฉลี่ย 0.3–0.5 กิโลกรัม และลดการใช้น้ำในกระบวนการผลิตใหม่
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <div>
+          <div class="card-img" aria-hidden="true">🧥</div>
+          <div class="card-body">
+            <span class="card-tag">ช่วยลดขยะสิ่งทอ ~0.5 กก.</span>
+            <h3>แจ็กเก็ตผ้าฝ้ายสีเอิร์ธโทน (สภาพ 95%)</h3>
+            <p>รอบอก 42 นิ้ว ยาว 25 นิ้ว ผ้าหนาอยู่ทรง ซักอบฆ่าเชื้อเรียบร้อย เหมาะใส่คลุมทำงานหรือเดินทาง</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="price">฿240</span>
+          <button type="button" class="btn select-item" data-item="แจ็กเก็ตผ้าฝ้ายสีเอิร์ธโทน (฿240)">เลือกชุดนี้</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-img" aria-hidden="true">👔</div>
+          <div class="card-body">
+            <span class="card-tag">ช่วยลดขยะสิ่งทอ ~0.3 กก.</span>
+            <h3>เชิ้ตลินินแขนยาวสีครีม (สภาพ 92%)</h3>
+            <p>รอบอก 38 นิ้ว ยาว 26 นิ้ว เนื้อผ้าลินินระบายอากาศดี ไม่บาง ใส่แมตช์ได้ทั้งลุคสุภาพและลำลอง</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="price">฿150</span>
+          <button type="button" class="btn select-item" data-item="เชิ้ตลินินแขนยาวสีครีม (฿150)">เลือกชุดนี้</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-img" aria-hidden="true">👖</div>
+          <div class="card-body">
+            <span class="card-tag">ช่วยลดขยะสิ่งทอ ~0.6 กก.</span>
+            <h3>กางเกงสแล็คทรงตรงสีกรมท่า (สภาพ 95%)</h3>
+            <p>เอว 30 นิ้ว สะโพก 38 นิ้ว ยาว 38 นิ้ว ซิปและตะขอแข็งแรง พร้อมใช้งานทันทีโดยไม่ต้องแก้ทรง</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="price">฿190</span>
+          <button type="button" class="btn select-item" data-item="กางเกงสแล็คทรงตรงสีกรมท่า (฿190)">เลือกชุดนี้</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- คอมโพเนนต์ที่ 4: Action Form -->
+  <section class="section" id="order-form">
+    <div class="section-header">
+      <h2>แบบฟอร์มสั่งซื้อ / จองสินค้า</h2>
+      <p>กรอกข้อมูลเพื่อจองเสื้อผ้าหรือสอบถามรายละเอียดเพิ่มเติม</p>
+    </div>
+
+    <div class="form-box">
+      <form id="thriftForm" novalidate>
+        <div class="form-group">
+          <label for="customerName">ชื่อ - นามสกุล *</label>
+          <input type="text" id="customerName" name="customerName" placeholder="เช่น พิมพ์ชนก ใจดี" required />
+          <div class="error-msg" id="nameErr"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="customerEmail">อีเมล *</label>
+          <input type="email" id="customerEmail" name="customerEmail" placeholder="name@example.com" required />
+          <div class="error-msg" id="emailErr"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone">เบอร์โทรศัพท์ *</label>
+          <input type="tel" id="customerPhone" name="customerPhone" placeholder="0812345678" required />
+          <div class="error-msg" id="phoneErr"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="itemSelect">เลือกรายการเสื้อผ้า *</label>
+          <select id="itemSelect" name="itemSelect" required>
+            <option value="">-- กรุณาเลือกรายการ --</option>
+            <option value="แจ็กเก็ตผ้าฝ้ายสีเอิร์ธโทน (฿240)">แจ็กเก็ตผ้าฝ้ายสีเอิร์ธโทน (฿240)</option>
+            <option value="เชิ้ตลินินแขนยาวสีครีม (฿150)">เชิ้ตลินินแขนยาวสีครีม (฿150)</option>
+            <option value="กางเกงสแล็คทรงตรงสีกรมท่า (฿190)">กางเกงสแล็คทรงตรงสีกรมท่า (฿190)</option>
+            <option value="สอบถามไซซ์ / ฝากขายเสื้อผ้า">สอบถามไซซ์ / ฝากขายเสื้อผ้า</option>
+          </select>
+          <div class="error-msg" id="itemErr"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="customerNote">หมายเหตุ / ที่อยู่จัดส่ง (ถ้ามี)</label>
+          <textarea id="customerNote" name="customerNote" rows="3" placeholder="ระบุขนาดที่ต้องการ หรือคำถามเพิ่มเติม"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-full">ยืนยันการส่งข้อมูล</button>
+      </form>
+
+      <div class="result-box" id="thriftResult" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- คอมโพเนนต์ที่ 5: Footer -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>วนผ้า (WonPha Second-Hand)</h4>
+        <p class="footer-mission">
+          พันธกิจของเราคือส่งเสริมการหมุนเวียนเสื้อผ้าสภาพดี เพื่อลดขยะสิ่งทอและสร้างแฟชั่นที่ยั่งยืน
+        </p>
+      </div>
+      <div>
+        <h4>เมนูสำคัญ</h4>
+        <a href="#top">หน้าแรก</a>
+        <a href="#items">เสื้อผ้าคัดเกรด</a>
+        <a href="#order-form">สั่งซื้อ / จองชุด</a>
+      </div>
+      <div>
+        <h4>ช่องทางติดต่อ & โซเชียลมีเดีย</h4>
+        <p class="footer-contact">อีเมล: contact@wonpha-thrift.example</p>
+        <p class="footer-contact">โทร: 02-000-5678</p>
+        <div class="social-links">
+          <a href="#footer">Instagram</a>
+          <a href="#footer">TikTok</a>
+          <a href="#footer">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 WonPha Second-Hand. สงวนลิขสิทธิ์ทั้งหมด</span>
+      <span>หมุนเวียนเสื้อผ้า ลดขยะสิ่งทออย่างยั่งยืน</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
