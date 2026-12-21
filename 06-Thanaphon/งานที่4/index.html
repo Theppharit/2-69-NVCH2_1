@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MACRO-X | Cyber-Fitness Calorie & Protein Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'sans-serif'],
+            mono: ['Space Grotesk', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              bg: '#090b10',
+              card: '#11151f',
+              lime: '#a3e635',
+              cyan: '#22d3ee',
+              pink: '#f43f5e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090b10;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(163, 230, 53, 0.08) 0px, transparent 40%),
+        radial-gradient(at 90% 20%, rgba(34, 211, 238, 0.08) 0px, transparent 40%);
+      color: #f8fafc;
+    }
+    .glass {
+      background: rgba(17, 21, 31, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ring-circle {
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    input[type="range"] {
+      accent-color: #a3e635;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090b10; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased pb-24">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 glass border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyber-lime to-cyber-cyan flex items-center justify-center text-slate-950 font-mono font-bold text-lg shadow-lg shadow-lime-500/20">
+          M
+        </div>
+        <div>
+          <h1 class="font-mono font-bold tracking-wider text-base leading-none">MACRO<span class="text-cyber-lime">-X</span></h1>
+          <p class="text-[11px] text-slate-400">คำนวณแคลอรี่ &amp; โปรตีนเมนูคุ้นเคย</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openGoalModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 transition">
+          ตั้งเป้า
+        </button>
+        <button onclick="resetToday()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition">
+          รีเซ็ตวันนี้
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- Progress Rings Dashboard -->
+    <section class="glass rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+      <!-- Calories Ring -->
+      <div class="flex items-center gap-4">
+        <div class="relative w-24 h-24 shrink-0">
+          <svg class="w-full h-full" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.08)" stroke-width="8" fill="none"/>
+            <circle id="cal-ring" class="ring-circle" cx="50" cy="50" r="42" stroke="#a3e635" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="263.89" stroke-dashoffset="263.89"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="cal-pct" class="font-mono font-bold text-lg">0%</span>
+            <span class="text-[10px] text-slate-400">KCAL</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 uppercase tracking-wider font-mono">Calories</p>
+          <p class="font-mono text-2xl font-bold"><span id="cal-current">0</span> <span class="text-sm text-slate-500 font-normal">/ <span id="cal-goal">2000</span></span></p>
+          <p id="cal-remain" class="text-xs text-cyber-lime mt-0.5">เหลือ 2,000 kcal</p>
+        </div>
+      </div>
+
+      <!-- Protein Ring -->
+      <div class="flex items-center gap-4">
+        <div class="relative w-24 h-24 shrink-0">
+          <svg class="w-full h-full" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.08)" stroke-width="8" fill="none"/>
+            <circle id="pro-ring" class="ring-circle" cx="50" cy="50" r="42" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="263.89" stroke-dashoffset="263.89"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="pro-pct" class="font-mono font-bold text-lg">0%</span>
+            <span class="text-[10px] text-slate-400">GRAM</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 uppercase tracking-wider font-mono">Protein</p>
+          <p class="font-mono text-2xl font-bold"><span id="pro-current">0</span> <span class="text-sm text-slate-500 font-normal">/ <span id="pro-goal">130</span> g</span></p>
+          <p id="pro-remain" class="text-xs text-cyber-cyan mt-0.5">เหลือ 130 g</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="flex gap-2 p-1 glass rounded-xl">
+      <button onclick="switchTab('menu')" id="tab-menu" class="flex-1 py-2 rounded-lg text-sm font-medium bg-cyber-lime text-slate-950 transition">
+        เลือกเมนู
+      </button>
+      <button onclick="switchTab('log')" id="tab-log" class="flex-1 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition">
+        มื้อวันนี้ (<span id="log-count">0</span>)
+      </button>
+      <button onclick="switchTab('custom')" id="tab-custom" class="flex-1 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition">
+        + เพิ่มเมนูเอง
+      </button>
+    </div>
+
+    <!-- Menu View -->
+    <section id="view-menu" class="space-y-4">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="search-input" type="text" placeholder="ค้นหาเมนู เช่น กะเพรา, อกไก่, ไข่ต้ม..." oninput="renderMenu()"
+          class="flex-1 px-4 py-2.5 rounded-xl glass text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyber-lime/50" />
+        <div class="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+          <button onclick="setCategory('all')" data-cat="all" class="cat-btn px-3 py-2 rounded-xl text-xs font-medium bg-white text-slate-950 shrink-0">ทั้งหมด</button>
+          <button onclick="setCategory('order')" data-cat="order" class="cat-btn px-3 py-2 rounded-xl text-xs font-medium glass text-slate-300 shrink-0">ตามสั่ง</button>
+          <button onclick="setCategory('7eleven')" data-cat="7eleven" class="cat-btn px-3 py-2 rounded-xl text-xs font-medium glass text-slate-300 shrink-0">เซเว่น</button>
+          <button onclick="setCategory('drink')" data-cat="drink" class="cat-btn px-3 py-2 rounded-xl text-xs font-medium glass text-slate-300 shrink-0">เครื่องดื่ม</button>
+          <button onclick="setCategory('custom')" data-cat="custom" class="cat-btn px-3 py-2 rounded-xl text-xs font-medium glass text-slate-300 shrink-0">ของฉัน</button>
+        </div>
+      </div>
+
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- Daily Log View -->
+    <section id="view-log" class="hidden space-y-4">
+      <div id="log-container" class="space-y-4"></div>
+    </section>
+
+    <!-- Custom Food View -->
+    <section id="view-custom" class="hidden">
+      <form onsubmit="addCustomFood(event)" class="glass rounded-2xl p-5 space-y-4">
+        <h2 class="text-base font-semibold text-cyber-lime">เพิ่มเมนูประจำของคุณ</h2>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">ชื่อเมนู</label>
+          <input id="cf-name" required type="text" placeholder="เช่น ข้าวต้มหมูสับสูตรแม่"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-cyber-lime/50" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">แคลอรี่ (kcal)</label>
+            <input id="cf-cal" required type="number" min="0" placeholder="350"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-cyber-lime/50" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">โปรตีน (g)</label>
+            <input id="cf-pro" required type="number" min="0" step="0.1" placeholder="25"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-cyber-cyan/50" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">หน่วย (เช่น จาน, ชิ้น, แก้ว)</label>
+            <input id="cf-unit" type="text" value="เสิร์ฟ"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-cyber-lime/50" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">น้ำหนักต่อเสิร์ฟ (กรัม)</label>
+            <input id="cf-grams" type="number" min="1" value="250"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-cyber-lime/50" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyber-lime to-cyber-cyan text-slate-950 font-semibold text-sm hover:opacity-90 transition">
+          บันทึกเมนูเข้าฐานข้อมูล
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Smart Portion Modal -->
+  <div id="portion-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass w-full max-w-md rounded-2xl p-5 space-y-4 border border-white/15">
+      <div class="flex items-start justify-between">
+        <div>
+          <span id="pm-cat" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white/10 text-slate-300"></span>
+          <h3 id="pm-name" class="text-lg font-semibold mt-1"></h3>
+        </div>
+        <button onclick="closePortionModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <!-- Mode Toggle -->
+      <div class="flex gap-2 p-1 bg-black/40 rounded-xl text-xs">
+        <button id="mode-serve" onclick="setPortionMode('serve')" class="flex-1 py-1.5 rounded-lg bg-white/15 text-white font-medium">ตามเสิร์ฟ / ชิ้น</button>
+        <button id="mode-gram" onclick="setPortionMode('gram')" class="flex-1 py-1.5 rounded-lg text-slate-400">ชั่งน้ำหนัก (กรัม)</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-slate-400" id="pm-qty-label">จำนวน</span>
+          <div class="flex items-center gap-3">
+            <button onclick="adjustQty(-1)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 font-mono text-lg">-</button>
+            <span id="pm-qty-display" class="font-mono font-bold text-lg w-16 text-center">1</span>
+            <button onclick="adjustQty(1)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 font-mono text-lg">+</button>
+          </div>
+        </div>
+        <input id="pm-slider" type="range" min="0.5" max="3" step="0.5" value="1" oninput="onSliderChange()" class="w-full" />
+      </div>
+
+      <!-- Addons for Thai Order Food -->
+      <div id="pm-addons" class="hidden space-y-2 pt-2 border-t border-white/10">
+        <p class="text-xs text-slate-400">ตัวเลือกเสริม</p>
+        <label class="flex items-center justify-between text-sm cursor-pointer">
+          <span><input type="checkbox" id="opt-egg" onchange="updateModalTotals()" class="mr-2 accent-lime-400">ไข่ดาว (+1 ฟอง)</span>
+          <span class="font-mono text-xs text-slate-400">+120 kcal / +6g P</span>
+        </label>
+        <label class="flex items-center justify-between text-sm cursor-pointer">
+          <span><input type="checkbox" id="opt-lessrice" onchange="updateModalTotals()" class="mr-2 accent-lime-400">ลดข้าวครึ่งหนึ่ง</span>
+          <span class="font-mono text-xs text-slate-400">-120 kcal / -2g P</span>
+        </label>
+        <label class="flex items-center justify-between text-sm cursor-pointer">
+          <span><input type="checkbox" id="opt-extrameat" onchange="updateModalTotals()" class="mr-2 accent-lime-400">เพิ่มเนื้อสัตว์พิเศษ</span>
+          <span class="font-mono text-xs text-slate-400">+110 kcal / +15g P</span>
+        </label>
+      </div>
+
+      <!-- Meal Select -->
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">บันทึกเข้ามื้อ</label>
+        <div class="grid grid-cols-4 gap-1.5 text-xs">
+          <button type="button" onclick="selectMeal('breakfast')" data-meal="breakfast" class="meal-btn py-2 rounded-lg bg-cyber-lime text-slate-950 font-medium">เช้า</button>
+          <button type="button" onclick="selectMeal('lunch')" data-meal="lunch" class="meal-btn py-2 rounded-lg bg-white/5 text-slate-300">กลางวัน</button>
+          <button type="button" onclick="selectMeal('dinner')" data-meal="dinner" class="meal-btn py-2 rounded-lg bg-white/5 text-slate-300">เย็น</button>
+          <button type="button" onclick="selectMeal('snack')" data-meal="snack" class="meal-btn py-2 rounded-lg bg-white/5 text-slate-300">ของว่าง</button>
+        </div>
+      </div>
+
+      <!-- Summary & Confirm -->
+      <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+        <div>
+          <p class="font-mono text-xl font-bold text-cyber-lime"><span id="pm-cal-total">0</span> <span class="text-xs font-normal text-slate-400">kcal</span></p>
+          <p class="font-mono text-sm font-semibold text-cyber-cyan">โปรตีน <span id="pm-pro-total">0</span> g</p>
+        </div>
+        <button onclick="confirmAddLog()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyber-lime to-cyber-cyan text-slate-950 font-semibold text-sm hover:opacity-90 transition">
+          + เพิ่มลงวันนี้
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Goal Modal -->
+  <div id="goal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass w-full max-w-sm rounded-2xl p-5 space-y-4 border border-white/15">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold">ตั้งเป้าหมายรายวัน</h3>
+        <button onclick="closeGoalModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">แคลอรี่เป้าหมาย (kcal)</label>
+          <input id="goal-cal-input" type="number" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 font-mono text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">โปรตีนเป้าหมาย (g)</label>
+          <input id="goal-pro-input" type="number" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 font-mono text-sm" />
+        </div>
+      </div>
+      <button onclick="saveGoals()" class="w-full py-2.5 rounded-xl bg-cyber-lime text-slate-950 font-semibold text-sm">บันทึกเป้าหมาย</button>
+    </div>
+  </div>
+
+  <script>
+    const PRESET_MENU = [
+      // อาหารตามสั่ง
+      { id: 'o1', cat: 'order', name: 'ข้าวกะเพราอกไก่', cal: 460, pro: 32, unit: 'จาน', grams: 300 },
+      { id: 'o2', cat: 'order', name: 'ข้าวกะเพราหมูสับ', cal: 580, pro: 22, unit: 'จาน', grams: 300 },
+      { id: 'o3', cat: 'order', name: 'ข้าวไก่กระเทียมพริกไทย', cal: 520, pro: 30, unit: 'จาน', grams: 300 },
+      { id: 'o4', cat: 'order', name: 'ข้าวผัดหมู', cal: 560, pro: 19, unit: 'จาน', grams: 300 },
+      { id: 'o5', cat: 'order', name: 'ข้าวไข่เจียวหมูสับ', cal: 610, pro: 20, unit: 'จาน', grams: 280 },
+      { id: 'o6', cat: 'order', name: 'สุกี้น้ำอกไก่', cal: 330, pro: 28, unit: 'ชาม', grams: 400 },
+      { id: 'o7', cat: 'order', name: 'สุกี้แห้งหมู', cal: 430, pro: 24, unit: 'จาน', grams: 320 },
+      { id: 'o8', cat: 'order', name: 'ข้าวคะน้าหมูกรอบ', cal: 680, pro: 21, unit: 'จาน', grams: 320 },
+      { id: 'o9', cat: 'order', name: 'ข้าวหมูทอดกระเทียม', cal: 620, pro: 24, unit: 'จาน', grams: 300 },
+      { id: 'o10', cat: 'order', name: 'ก๋วยเตี๋ยวน้ำตกหมู', cal: 380, pro: 22, unit: 'ชาม', grams: 380 },
+
+      // เซเว่น (7-Eleven)
+      { id: 's1', cat: '7eleven', name: 'อกไก่นุ่ม CP (พริกไทยดำ/กระเทียม)', cal: 90, pro: 18, unit: 'ซอง', grams: 90 },
+      { id: 's2', cat: '7eleven', name: 'ไข่ต้มยางมะตูม (แพ็ก 2 ฟอง)', cal: 150, pro: 13, unit: 'แพ็ก', grams: 100 },
+      { id: 's3', cat: '7eleven', name: 'ไข่ตุ๋นคัพ CP', cal: 110, pro: 9, unit: 'ถ้วย', grams: 120 },
+      { id: 's4', cat: '7eleven', name: 'นมโปรตีนสูง Hooray / Meiji 28g', cal: 210, pro: 28, unit: 'ขวด', grams: 340 },
+      { id: 's5', cat: '7eleven', name: 'แซนด์วิชแฮมชีส', cal: 270, pro: 11, unit: 'ชิ้น', grams: 100 },
+      { id: 's6', cat: '7eleven', name: 'โยเกิร์ตบัลแกเรียรสธรรมชาติ', cal: 90, pro: 4, unit: 'ถ้วย', grams: 110 },
+      { id: 's7', cat: '7eleven', name: 'เต้าหู้ไข่หลอด (ปรุงสุก)', cal: 95, pro: 8, unit: 'หลอด', grams: 120 },
+      { id: 's8', cat: '7eleven', name: 'ข้าวกล้องอกไก่ย่าง (แช่แข็ง)', cal: 360, pro: 26, unit: 'กล่อง', grams: 250 },
+      { id: 's9', cat: '7eleven', name: 'ทูน่าในน้ำแร่ (ครึ่งกระป๋อง)', cal: 80, pro: 18, unit: 'เสิร์ฟ', grams: 75 },
+      { id: 's10', cat: '7eleven', name: 'กล้วยหอมทอง 1 ลูก', cal: 105, pro: 1.3, unit: 'ลูก', grams: 120 },
+
+      // เครื่องดื่ม / ของว่าง
+      { id: 'd1', cat: 'drink', name: 'อเมริกาโน่เย็นไม่หวาน', cal: 15, pro: 0.5, unit: 'แก้ว', grams: 300 },
+      { id: 'd2', cat: 'drink', name: 'เวย์โปรตีน 1 สกู๊ป (ผสมน้ำเปล่า)', cal: 120, pro: 24, unit: 'แก้ว', grams: 30 },
+      { id: 'd3', cat: 'drink', name: 'ชานมเย็น / ชาไทย (หวานปกติ)', cal: 280, pro: 3, unit: 'แก้ว', grams: 350 },
+      { id: 'd4', cat: 'drink', name: 'นมถั่วเหลืองสูตรน้ำตาลน้อย', cal: 140, pro: 9, unit: 'กล่อง', grams: 250 },
+      { id: 'd5', cat: 'drink', name: 'โค้กซีโร่ / เป๊ปซี่แมกซ์', cal: 0, pro: 0, unit: 'กระป๋อง', grams: 325 },
+    ];
+
+    const CAT_LABELS = { order: 'ตามสั่ง', '7eleven': '7-Eleven', drink: 'เครื่องดื่ม', custom: 'ของฉัน' };
+    const MEAL_LABELS = { breakfast: 'มื้อเช้า', lunch: 'มื้อกลางวัน', dinner: 'มื้อเย็น', snack: 'ของว่าง' };
+    const RING_CIRC = 263.89;
+
+    let state = {
+      goals: JSON.parse(localStorage.getItem('mx_goals')) || { cal: 2000, pro: 130 },
+      customMenu: JSON.parse(localStorage.getItem('mx_custom')) || [],
+      logs: JSON.parse(localStorage.getItem('mx_logs')) || [],
+      activeCategory: 'all',
+      selectedFood: null,
+      portionMode: 'serve',
+      qty: 1,
+      selectedMeal: 'breakfast'
+    };
+
+    function saveState() {
+      localStorage.setItem('mx_goals', JSON.stringify(state.goals));
+      localStorage.setItem('mx_custom', JSON.stringify(state.customMenu));
+      localStorage.setItem('mx_logs', JSON.stringify(state.logs));
+    }
+
+    function updateDashboard() {
+      const totalCal = state.logs.reduce((s, item) => s + item.cal, 0);
+      const totalPro = state.logs.reduce((s, item) => s + item.pro, 0);
+
+      document.getElementById('cal-current').textContent = Math.round(totalCal).toLocaleString();
+      document.getElementById('cal-goal').textContent = state.goals.cal.toLocaleString();
+      document.getElementById('pro-current').textContent = totalPro.toFixed(1).replace(/\.0$/, '');
+      document.getElementById('pro-goal').textContent = state.goals.pro;
+      document.getElementById('log-count').textContent = state.logs.length;
+
+      const calPct = Math.round((totalCal / state.goals.cal) * 100) || 0;
+      const proPct = Math.round((totalPro / state.goals.pro) * 100) || 0;
+
+      document.getElementById('cal-pct').textContent = `${calPct}%`;
+      document.getElementById('pro-pct').textContent = `${proPct}%`;
+
+      const calRing = document.getElementById('cal-ring');
+      const proRing = document.getElementById('pro-ring');
+      calRing.style.strokeDashoffset = RING_CIRC * (1 - Math.min(totalCal / state.goals.cal, 1));
+      proRing.style.strokeDashoffset = RING_CIRC * (1 - Math.min(totalPro / state.goals.pro, 1));
+
+      calRing.style.stroke = totalCal > state.goals.cal ? '#f43f5e' : '#a3e635';
+      const calDiff = state.goals.cal - Math.round(totalCal);
+      const calRemainEl = document.getElementById('cal-remain');
+      calRemainEl.textContent = calDiff >= 0 ? `เหลือ ${calDiff.toLocaleString()} kcal` : `เกินเป้า ${Math.abs(calDiff).toLocaleString()} kcal`;
+      calRemainEl.className = `text-xs mt-0.5 ${calDiff >= 0 ? 'text-cyber-lime' : 'text-rose-400'}`;
+
+      const proDiff = state.goals.pro - totalPro;
+      document.getElementById('pro-remain').textContent = proDiff > 0 ? `เหลือ ${proDiff.toFixed(1).replace(/\.0$/, '')} g` : `ครบเป้าแล้ว!`;
+    }
+
+    function switchTab(tab) {
+      ['menu', 'log', 'custom'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          btn.className = 'flex-1 py-2 rounded-lg text-sm font-medium bg-cyber-lime text-slate-950 transition';
+        } else {
+          btn.className = 'flex-1 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition';
+        }
+      });
+      if (tab === 'log') renderLogs();
+    }
+
+    function setCategory(cat) {
+      state.activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn px-3 py-2 rounded-xl text-xs font-medium bg-white text-slate-950 shrink-0';
+        } else {
+          btn.className = 'cat-btn px-3 py-2 rounded-xl text-xs font-medium glass text-slate-300 shrink-0';
+        }
+      });
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const allFoods = [...PRESET_MENU, ...state.customMenu];
+      const filtered = allFoods.filter(f => {
+        const matchCat = state.activeCategory === 'all' || f.cat === state.activeCategory;
+        const matchQ = f.name.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('menu-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm">ไม่พบเมนูที่ค้นหา</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(f => `
+        <button onclick='openPortionModal(${JSON.stringify(f).replace(/'/g, "&#39;")})'
+          class="glass rounded-xl p-4 text-left hover:border-cyber-lime/50 transition group flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-white/10 text-slate-300">${CAT_LABELS[f.cat] || 'เมนู'}</span>
+              <span class="text-[11px] text-slate-500">1 ${f.unit} (${f.grams}g)</span>
+            </div>
+            <h3 class="font-medium text-sm group-hover:text-cyber-lime transition">${f.name}</h3>
+          </div>
+          <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/5 font-mono text-xs">
+            <span class="text-slate-200 font-semibold">${f.cal} <span class="text-slate-500 font-normal">kcal</span></span>
+            <span class="text-cyber-cyan font-semibold">P ${f.pro}g</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openPortionModal(food) {
+      state.selectedFood = food;
+      state.portionMode = 'serve';
+      state.qty = 1;
+
+      document.getElementById('pm-cat').textContent = CAT_LABELS[food.cat] || 'เมนู';
+      document.getElementById('pm-name').textContent = food.name;
+      document.getElementById('opt-egg').checked = false;
+      document.getElementById('opt-lessrice').checked = false;
+      document.getElementById('opt-extrameat').checked = false;
+      document.getElementById('pm-addons').classList.toggle('hidden', food.cat !== 'order');
+
+      setPortionMode('serve');
+      document.getElementById('portion-modal').classList.remove('hidden');
+      document.getElementById('portion-modal').classList.add('flex');
+    }
+
+    function closePortionModal() {
+      document.getElementById('portion-modal').classList.add('hidden');
+      document.getElementById('portion-modal').classList.remove('flex');
+    }
+
+    function setPortionMode(mode) {
+      state.portionMode = mode;
+      const slider = document.getElementById('pm-slider');
+      const serveBtn = document.getElementById('mode-serve');
+      const gramBtn = document.getElementById('mode-gram');
+
+      if (mode === 'serve') {
+        serveBtn.className = 'flex-1 py-1.5 rounded-lg bg-white/15 text-white font-medium';
+        gramBtn.className = 'flex-1 py-1.5 rounded-lg text-slate-400';
+        state.qty = 1;
+        slider.min = 0.5;
+        slider.max = 4;
+        slider.step = 0.5;
+        slider.value = 1;
+        document.getElementById('pm-qty-label').textContent = `จำนวน (${state.selectedFood.unit})`;
+      } else {
+        gramBtn.className = 'flex-1 py-1.5 rounded-lg bg-white/15 text-white font-medium';
+        serveBtn.className = 'flex-1 py-1.5 rounded-lg text-slate-400';
+        state.qty = state.selectedFood.grams;
+        slider.min = 10;
+        slider.max = Math.max(500, state.selectedFood.grams * 2);
+        slider.step = 10;
+        slider.value = state.qty;
+        document.getElementById('pm-qty-label').textContent = 'น้ำหนัก (กรัม)';
+      }
+      updateModalTotals();
+    }
+
+    function adjustQty(dir) {
+      if (state.portionMode === 'serve') {
+        state.qty = Math.max(0.5, state.qty + dir * 0.5);
+      } else {
+        state.qty = Math.max(10, state.qty + dir * 10);
+      }
+      document.getElementById('pm-slider').value = state.qty;
+      updateModalTotals();
+    }
+
+    function onSliderChange() {
+      state.qty = parseFloat(document.getElementById('pm-slider').value);
+      updateModalTotals();
+    }
+
+    function selectMeal(meal) {
+      state.selectedMeal = meal;
+      document.querySelectorAll('.meal-btn').forEach(btn => {
+        if (btn.dataset.meal === meal) {
+          btn.className = 'meal-btn py-2 rounded-lg bg-cyber-lime text-slate-950 font-medium';
+        } else {
+          btn.className = 'meal-btn py-2 rounded-lg bg-white/5 text-slate-300';
+        }
+      });
+    }
+
+    function updateModalTotals() {
+      const f = state.selectedFood;
+      const ratio = state.portionMode === 'serve' ? state.qty : (state.qty / f.grams);
+      let cal = f.cal * ratio;
+      let pro = f.pro * ratio;
+
+      if (f.cat === 'order') {
+        if (document.getElementById('opt-egg').checked) { cal += 120; pro += 6; }
+        if (document.getElementById('opt-lessrice').checked) { cal = Math.max(0, cal - 120); pro = Math.max(0, pro - 2); }
+        if (document.getElementById('opt-extrameat').checked) { cal += 110; pro += 15; }
+      }
+
+      document.getElementById('pm-qty-display').textContent = state.portionMode === 'serve' ? `${state.qty} ${f.unit}` : `${state.qty} g`;
+      document.getElementById('pm-cal-total').textContent = Math.round(cal);
+      document.getElementById('pm-pro-total').textContent = pro.toFixed(1).replace(/\.0$/, '');
+    }
+
+    function confirmAddLog() {
+      const f = state.selectedFood;
+      const ratio = state.portionMode === 'serve' ? state.qty : (state.qty / f.grams);
+      let cal = f.cal * ratio;
+      let pro = f.pro * ratio;
+      let notes = [];
+
+      if (f.cat === 'order') {
+        if (document.getElementById('opt-egg').checked) { cal += 120; pro += 6; notes.push('ไข่ดาว'); }
+        if (document.getElementById('opt-lessrice').checked) { cal = Math.max(0, cal - 120); pro = Math.max(0, pro - 2); notes.push('ลดข้าว'); }
+        if (document.getElementById('opt-extrameat').checked) { cal += 110; pro += 15; notes.push('พิเศษเนื้อ'); }
+      }
+
+      const detail = state.portionMode === 'serve' ? `${state.qty} ${f.unit}` : `${state.qty} g`;
+      state.logs.push({
+        uid: Date.now(),
+        meal: state.selectedMeal,
+        name: f.name,
+        detail: notes.length ? `${detail} (${notes.join(', ')})` : detail,
+        cal: Math.round(cal),
+        pro: parseFloat(pro.toFixed(1))
+      });
+
+      saveState();
+      updateDashboard();
+      closePortionModal();
+      switchTab('log');
+    }
+
+    function renderLogs() {
+      const container = document.getElementById('log-container');
+      const meals = ['breakfast', 'lunch', 'dinner', 'snack'];
+      container.innerHTML = meals.map(m => {
+        const items = state.logs.filter(l => l.meal === m);
+        const sumCal = items.reduce((s, i) => s + i.cal, 0);
+        const sumPro = items.reduce((s, i) => s + i.pro, 0);
+
+        return `
+          <div class="glass rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2">
+              <h3 class="text-sm font-semibold">${MEAL_LABELS[m]}</h3>
+              <span class="font-mono text-xs text-slate-400">${sumCal} kcal · <span class="text-cyber-cyan">${sumPro.toFixed(1).replace(/\.0$/, '')}g P</span></span>
+            </div>
+            ${items.length === 0 ? `<p class="text-xs text-slate-500 py-1">ยังไม่มีรายการ</p>` : items.map(item => `
+              <div class="flex items-center justify-between gap-2 text-sm">
+                <div>
+                  <p class="font-medium">${item.name}</p>
+                  <p class="text-[11px] text-slate-400">${item.detail}</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="text-right font-mono text-xs">
+                    <p class="text-cyber-lime font-semibold">${item.cal} kcal</p>
+                    <p class="text-cyber-cyan">${item.pro}g P</p>
+                  </div>
+                  <button onclick="deleteLog(${item.uid})" class="text-slate-500 hover:text-rose-400 text-lg leading-none">&times;</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteLog(uid) {
+      state.logs = state.logs.filter(l => l.uid !== uid);
+      saveState();
+      updateDashboard();
+      renderLogs();
+    }
+
+    function resetToday() {
+      if (!confirm('ต้องการล้างรายการอาหารทั้งหมดของวันนี้ใช่ไหม?')) return;
+      state.logs = [];
+      saveState();
+      updateDashboard();
+      renderLogs();
+    }
+
+    function addCustomFood(e) {
+      e.preventDefault();
+      const name = document.getElementById('cf-name').value.trim();
+      const cal = parseFloat(document.getElementById('cf-cal').value) || 0;
+      const pro = parseFloat(document.getElementById('cf-pro').value) || 0;
+      const unit = document.getElementById('cf-unit').value.trim() || 'เสิร์ฟ';
+      const grams = parseFloat(document.getElementById('cf-grams').value) || 100;
+
+      state.customMenu.push({ id: 'c' + Date.now(), cat: 'custom', name, cal, pro, unit, grams });
+      saveState();
+      e.target.reset();
+      document.getElementById('cf-unit').value = 'เสิร์ฟ';
+      document.getElementById('cf-grams').value = '250';
+      setCategory('custom');
+      switchTab('menu');
+    }
+
+    function openGoalModal() {
+      document.getElementById('goal-cal-input').value = state.goals.cal;
+      document.getElementById('goal-pro-input').value = state.goals.pro;
+      document.getElementById('goal-modal').classList.remove('hidden');
+      document.getElementById('goal-modal').classList.add('flex');
+    }
+
+    function closeGoalModal() {
+      document.getElementById('goal-modal').classList.add('hidden');
+      document.getElementById('goal-modal').classList.remove('flex');
+    }
+
+    function saveGoals() {
+      const cal = parseInt(document.getElementById('goal-cal-input').value) || 2000;
+      const pro = parseInt(document.getElementById('goal-pro-input').value) || 130;
+      state.goals = { cal, pro };
+      saveState();
+      updateDashboard();
+      closeGoalModal();
+    }
+
+    // Init
+    updateDashboard();
+    renderMenu();
+  </script>
+</body>
+</html>
