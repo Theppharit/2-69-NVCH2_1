@@ -1,0 +1,45 @@
+/* ===== โทเคนสี/ฟอนต์/ระยะ ใช้ร่วมทุกหน้า ===== */
+:root {
+  --ink: #16213a;
+  --ink-2: #4a5470;
+  --paper: #ffffff;
+  --surface: #f2f0ec;
+  --line: #e4e1db;
+  --indigo: #2c4a8f;
+  --indigo-dark: #1f3568;
+  --sale: #c2412d;
+
+  --radius: 12px;
+  --header-h: 60px;
+  --sidebar-w: 232px;
+  --sidebar-mini: 72px;
+
+  font-family: "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 15px;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+
+:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+
+.ic {
+  width: 24px; height: 24px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
