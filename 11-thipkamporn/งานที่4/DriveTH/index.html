@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveTH | สมัครพาร์ทเนอร์คนขับรถยนต์ ขับรถสร้างรายได้ อิสระที่คุณกำหนดเองได้</title>
+    <meta name="description" content="สมัครเป็นพาร์ทเนอร์คนขับ DriveTH เลือกเวลาขับได้เอง คำนวณรายได้เบื้องต้น และเช็กเอกสารที่ต้องใช้ก่อนสมัคร (เว็บไซต์ต้นแบบเพื่อการสาธิต)">
+    <meta name="theme-color" content="#00B14F">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2300B14F'/%3E%3Cpath d='M7 20l2.2-6.2h13.6L25 20v4.5H7z' fill='white'/%3E%3C/svg%3E">
+
+    <!-- ใช้ class "js" เพื่อให้แอนิเมชันซ่อน/แสดงทำงานเฉพาะเมื่อ JavaScript พร้อมใช้งาน -->
+    <script>document.documentElement.classList.add('js');</script>
+    <noscript><style>#loader{display:none!important}</style></noscript>
+
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Prompt', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#00B14F',
+                            dark: '#009442',
+                            deep: '#006B30',
+                            light: '#E6F7ED',
+                            hover: '#008c3e'
+                        },
+                        dark: { 900: '#0B1220', 800: '#1F2937', 700: '#374151' }
+                    },
+                    boxShadow: {
+                        soft: '0 10px 30px -12px rgba(15, 23, 42, 0.12)',
+                        glow: '0 18px 40px -12px rgba(0, 177, 79, 0.45)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons (ล็อกเวอร์ชันเพื่อความเสถียร) -->
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+    <style type="text/tailwindcss">
+        @layer components {
+            .btn-primary {
+                @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand/30 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-glow focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/30;
+            }
+            .btn-ghost {
+                @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-base font-semibold text-white backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30;
+            }
+            .section-eyebrow {
+                @apply inline-flex items-center gap-2 rounded-full bg-brand-light px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-dark;
+            }
+            .field-input {
+                @apply w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20;
+            }
+        }
+    </style>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        section[id] { scroll-margin-top: 84px; }
+        body { font-family: 'Prompt', sans-serif; }
+        h1, h2, h3 { text-wrap: balance; }
+        p { text-wrap: pretty; }
+
+        /* ---------- Loading screen ---------- */
+        #loader {
+            position: fixed; inset: 0; z-index: 100; background: #fff;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+            transition: opacity .5s ease, visibility .5s ease;
+        }
+        #loader.done { opacity: 0; visibility: hidden; }
+        .loader-car { animation: drive 1.2s ease-in-out infinite; }
+        @keyframes drive { 0%, 100% { transform: translateX(-16px); } 50% { transform: translateX(16px); } }
+        .loader-bar { width: 140px; height: 4px; border-radius: 9999px; background: #E5E7EB; overflow: hidden; }
+        .loader-bar::after {
+            content: ''; display: block; height: 100%; width: 40%; background: #00B14F; border-radius: inherit;
+            animation: bar 1s ease-in-out infinite;
+        }
+        @keyframes bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+
+        /* ---------- Scroll reveal ---------- */
+        .js .reveal { opacity: 0; translate: 0 26px; transition: opacity .7s ease, translate .7s ease; transition-delay: var(--d, 0ms); }
+        .js .reveal.is-visible { opacity: 1; translate: 0 0; }
+
+        /* ---------- Floating animations ---------- */
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .floaty { animation: floaty 5s ease-in-out infinite; }
+        .floaty-slow { animation: floaty 7s ease-in-out infinite; animation-delay: -2s; }
+        @keyframes roadmove { to { stroke-dashoffset: -60; } }
+        .road-dash { animation: roadmove 1.4s linear infinite; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+        .shake { animation: shake .4s ease; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+
+        /* ---------- Nav ---------- */
+        .nav-link { position: relative; padding: 6px 0; }
+        .nav-link::after {
+            content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: #00B14F;
+            transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+        }
+        .nav-link:hover, .nav-link.active { color: #00B14F; }
+        .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+        #site-header.scrolled { box-shadow: 0 8px 24px -14px rgba(15, 23, 42, .25); }
+
+        /* ---------- Range slider ---------- */
+        input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; background: transparent; cursor: pointer; }
+        input[type=range]::-webkit-slider-runnable-track {
+            height: 8px; border-radius: 9999px;
+            background: linear-gradient(to right, #00B14F var(--pct, 50%), #E5E7EB var(--pct, 50%));
+        }
+        input[type=range]::-moz-range-track { height: 8px; border-radius: 9999px; background: #E5E7EB; }
+        input[type=range]::-moz-range-progress { height: 8px; border-radius: 9999px; background: #00B14F; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 26px; width: 26px; border-radius: 50%; background: #00B14F; margin-top: -9px;
+            box-shadow: 0 2px 8px rgba(0, 177, 79, .45); border: 4px solid #fff; transition: transform .15s ease;
+        }
+        input[type=range]::-moz-range-thumb {
+            height: 20px; width: 20px; border-radius: 50%; background: #00B14F; box-shadow: 0 2px 8px rgba(0, 177, 79, .45); border: 3px solid #fff;
+        }
+        input[type=range]:hover::-webkit-slider-thumb { transform: scale(1.1); }
+        input[type=range]:focus-visible { outline: none; }
+        input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgba(0, 177, 79, .25); }
+
+        /* ---------- Custom checkbox ---------- */
+        .custom-checkbox:checked + div { background-color: #00B14F; border-color: #00B14F; }
+        .custom-checkbox:checked + div svg { display: block; }
+        .custom-checkbox:focus-visible + div { box-shadow: 0 0 0 4px rgba(0, 177, 79, .25); }
+        .check-row:has(.custom-checkbox:checked) { background: #E6F7ED; border-color: #A7E3C0; }
+
+        /* ---------- FAQ accordion (animate ด้วย grid-rows รองรับเนื้อหาทุกความยาว) ---------- */
+        .faq-content { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s ease, opacity .3s ease; }
+        .faq-content > div { overflow: hidden; min-height: 0; padding: 0 !important; }
+        .faq-content p { padding: 0 1.5rem 1.25rem; }
+        .faq-item.active .faq-content { grid-template-rows: 1fr; opacity: 1; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+        .faq-item.active { background: #fff; border-color: rgba(0, 177, 79, .35); box-shadow: 0 10px 30px -14px rgba(0, 177, 79, .35); }
+
+        /* ---------- Form validation ---------- */
+        .field-error { display: none; }
+        .has-error .field-error { display: flex; }
+        .has-error .field-input,
+        .has-error .field-input:focus { border-color: #EF4444; background: #FEF2F2; box-shadow: 0 0 0 3px rgba(239, 68, 68, .15); }
+        .has-error .field-error::before { content: '!'; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 14px; height: 14px; margin-right: 4px; border-radius: 9999px; background: #EF4444; color: #fff; font-size: 10px; font-weight: 700; }
+
+        /* ---------- Tabs ---------- */
+        .req-panel { animation: panelin .35s ease; }
+        @keyframes panelin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+        /* ---------- Toast ---------- */
+        #toast { transition: opacity .3s ease, transform .3s ease; }
+        #toast.hidden-toast { opacity: 0; transform: translate(-50%, -12px); pointer-events: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+            .js .reveal { opacity: 1; translate: 0 0; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-dark-800 antialiased selection:bg-brand selection:text-white">
+
+    <!-- Loading Screen -->
+    <div id="loader" aria-hidden="true">
+        <svg class="loader-car" width="96" height="48" viewBox="0 0 96 48" fill="none">
+            <path d="M6 32c0-5 3-8 8-9l10-2c4-6 9-10 18-10h12c8 0 13 4 18 10l8 2c5 1 8 4 8 9v5H6z" fill="#00B14F"/>
+            <path d="M28 21c3-5 7-8 14-8h6v8zM54 13h3c6 0 10 3 14 8H54z" fill="#E6F7ED"/>
+            <circle cx="26" cy="38" r="8" fill="#111827"/><circle cx="26" cy="38" r="3" fill="#9CA3AF"/>
+            <circle cx="72" cy="38" r="8" fill="#111827"/><circle cx="72" cy="38" r="3" fill="#9CA3AF"/>
+        </svg>
+        <div class="loader-bar"></div>
+        <span class="text-sm font-medium text-gray-400">กำลังเตรียมพร้อมออกเดินทาง...</span>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" role="status" aria-live="polite" class="hidden-toast fixed left-1/2 top-24 z-[90] max-w-[90vw] -translate-x-1/2 rounded-2xl bg-dark-900 px-5 py-3 text-sm font-medium text-white shadow-2xl"></div>
+
+    <!-- Demo notice bar -->
+    <div class="bg-amber-50 border-b border-amber-200 text-amber-900 text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-center gap-2 text-center">
+            <i data-lucide="info" class="w-4 h-4 flex-shrink-0"></i>
+            <span><strong>เว็บไซต์ต้นแบบเพื่อการสาธิต</strong> — ตัวเลข ที่อยู่ เบอร์โทร และแบบฟอร์มเป็นข้อมูลตัวอย่าง ไม่ใช่การรับสมัครจริง</span>
+        </div>
+    </div>
+
+    <!-- 1. Header / Navigation Bar -->
+    <header id="site-header" class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 transition-shadow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group" aria-label="DriveTH หน้าแรก">
+                    <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-brand to-brand-deep flex items-center justify-center text-white shadow-lg shadow-brand/30 group-hover:rotate-[-6deg] group-hover:scale-105 transition duration-300">
+                        <i data-lucide="car-front" class="w-6 h-6"></i>
+                        <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-amber-300 border-2 border-white"></span>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight text-dark-900">Drive<span class="text-brand">TH</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8" aria-label="เมนูหลัก">
+                    <a href="#benefits" data-nav class="nav-link text-sm font-medium text-gray-600 transition">สิทธิประโยชน์</a>
+                    <a href="#calculator" data-nav class="nav-link text-sm font-medium text-gray-600 transition">คำนวณรายได้</a>
+                    <a href="#requirements" data-nav class="nav-link text-sm font-medium text-gray-600 transition">คุณสมบัติและเอกสาร</a>
+                    <a href="#steps" data-nav class="nav-link text-sm font-medium text-gray-600 transition">ขั้นตอนสมัคร</a>
+                    <a href="#faq" data-nav class="nav-link text-sm font-medium text-gray-600 transition">คำถามที่พบบ่อย</a>
+                </nav>
+
+                <!-- CTA + Mobile trigger -->
+                <div class="flex items-center gap-3">
+                    <a href="#register" class="hidden sm:inline-flex items-center justify-center gap-1.5 px-6 py-2.5 text-sm font-semibold text-white bg-brand hover:bg-brand-dark rounded-full shadow-md shadow-brand/25 transition hover:-translate-y-0.5 hover:shadow-glow">
+                        สมัครเลย <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2.5 rounded-xl text-gray-700 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-6 space-y-1 shadow-lg">
+            <a href="#benefits" class="block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:bg-brand-light hover:text-brand">สิทธิประโยชน์</a>
+            <a href="#calculator" class="block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:bg-brand-light hover:text-brand">คำนวณรายได้</a>
+            <a href="#requirements" class="block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:bg-brand-light hover:text-brand">คุณสมบัติและเอกสาร</a>
+            <a href="#steps" class="block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:bg-brand-light hover:text-brand">ขั้นตอนสมัคร</a>
+            <a href="#faq" class="block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:bg-brand-light hover:text-brand">คำถามที่พบบ่อย</a>
+            <a href="#register" class="block w-full text-center mt-4 px-6 py-3 text-base font-semibold text-white bg-brand hover:bg-brand-dark rounded-xl shadow-md">สมัครเลย</a>
+        </div>
+    </header>
+
+    <main>
+    <!-- 2. Hero Section -->
+    <section id="home" class="relative bg-dark-900 overflow-hidden">
+        <div class="absolute inset-0" aria-hidden="true">
+            <div class="absolute -top-32 -left-32 w-[28rem] h-[28rem] rounded-full bg-brand/30 blur-3xl"></div>
+            <div class="absolute bottom-[-8rem] right-[-6rem] w-[34rem] h-[34rem] rounded-full bg-emerald-600/25 blur-3xl"></div>
+            <div class="absolute inset-0 opacity-[0.07]" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 44px 44px;"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Left Copy -->
+                <div class="lg:col-span-6 text-white space-y-7">
+                    <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-sm font-medium text-emerald-300">
+                        <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
+                        เปิดรับสมัครพาร์ทเนอร์คนขับทั่วประเทศ 2026
+                    </div>
+
+                    <h1 class="reveal text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.15] tracking-tight" style="--d:80ms">
+                        ขับรถสร้างรายได้ <br>
+                        <span class="bg-gradient-to-r from-brand via-emerald-400 to-lime-300 bg-clip-text text-transparent">อิสระที่คุณกำหนดเองได้</span>
+                    </h1>
+
+                    <p class="reveal text-lg sm:text-xl text-gray-300 max-w-xl font-light leading-relaxed" style="--d:160ms">
+                        เปลี่ยนเวลาว่างและรถยนต์ของคุณให้เป็นรายได้มั่นคงกับ DriveTH เลือกเวลาขับได้เอง รับเงินไว พร้อมสิทธิประโยชน์และอินเซนทีฟสุดคุ้มทุกสัปดาห์
+                    </p>
+
+                    <div class="reveal flex flex-col sm:flex-row gap-3 sm:gap-4" style="--d:240ms">
+                        <a href="#register" class="btn-primary">
+                            สมัครเป็นพาร์ทเนอร์ <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#calculator" class="btn-ghost">
+                            <i data-lucide="calculator" class="w-5 h-5"></i> คำนวณรายได้
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="reveal pt-6 max-w-lg border-t border-white/10" style="--d:320ms">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-bold text-white">50,000+</div>
+                                <div class="text-xs sm:text-sm text-gray-400">พาร์ทเนอร์คนขับ</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-bold text-brand">฿25,000+</div>
+                                <div class="text-xs sm:text-sm text-gray-400">รายได้เฉลี่ย/เดือน</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-bold text-white">24 ชม.</div>
+                                <div class="text-xs sm:text-sm text-gray-400">ศูนย์ช่วยเหลือคนขับ</div>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-[11px] text-gray-500">* ตัวเลขข้างต้นเป็นข้อมูลตัวอย่างเพื่อการสาธิต ยังไม่ใช่สถิติจริงของบริษัท</p>
+                    </div>
+                </div>
+
+                <!-- Right: Illustration -->
+                <div class="lg:col-span-6 reveal" style="--d:200ms">
+                    <div class="relative mx-auto max-w-xl">
+                        <div class="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-brand/30 to-transparent blur-2xl" aria-hidden="true"></div>
+                        <svg viewBox="0 0 560 420" class="relative w-full h-auto rounded-[2rem] shadow-2xl ring-1 ring-white/10" role="img" aria-label="ภาพประกอบรถยนต์ของพาร์ทเนอร์คนขับ DriveTH กำลังวิ่งบนถนนในเมือง">
+                            <defs>
+                                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#0E5A38"/><stop offset="1" stop-color="#0B1220"/>
+                                </linearGradient>
+                                <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#1FD472"/><stop offset="1" stop-color="#008A3E"/>
+                                </linearGradient>
+                                <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#E6F7ED"/><stop offset="1" stop-color="#8FD9B1"/>
+                                </linearGradient>
+                                <radialGradient id="beam" cx="0" cy="0.5" r="1">
+                                    <stop offset="0" stop-color="#FFF7B0" stop-opacity=".55"/><stop offset="1" stop-color="#FFF7B0" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <rect width="560" height="420" rx="32" fill="url(#sky)"/>
+                            <circle cx="448" cy="86" r="62" fill="#00B14F" opacity=".18"/>
+                            <circle cx="448" cy="86" r="34" fill="#B7F0CE" opacity=".85"/>
+                            <!-- skyline -->
+                            <g fill="#fff" opacity=".08">
+                                <rect x="24" y="190" width="52" height="130"/><rect x="82" y="150" width="44" height="170"/>
+                                <rect x="132" y="210" width="60" height="110"/><rect x="198" y="170" width="40" height="150"/>
+                                <rect x="330" y="200" width="56" height="120"/><rect x="392" y="160" width="46" height="160"/>
+                                <rect x="444" y="215" width="58" height="105"/><rect x="508" y="185" width="34" height="135"/>
+                            </g>
+                            <g fill="#FFE98A" opacity=".55">
+                                <rect x="36" y="206" width="8" height="8"/><rect x="54" y="206" width="8" height="8"/><rect x="36" y="232" width="8" height="8"/>
+                                <rect x="94" y="170" width="8" height="8"/><rect x="108" y="196" width="8" height="8"/><rect x="94" y="222" width="8" height="8"/>
+                                <rect x="206" y="190" width="8" height="8"/><rect x="220" y="216" width="8" height="8"/>
+                                <rect x="344" y="218" width="8" height="8"/><rect x="404" y="180" width="8" height="8"/><rect x="420" y="206" width="8" height="8"/>
+                                <rect x="458" y="236" width="8" height="8"/><rect x="518" y="204" width="8" height="8"/>
+                            </g>
+                            <!-- route + pin -->
+                            <path d="M70 292 C 150 250, 230 270, 300 232 S 430 190, 490 150" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
+                            <g transform="translate(490 112)">
+                                <path d="M0 38c-12-14-20-22-20-34a20 20 0 0140 0c0 12-8 20-20 34z" fill="#fff"/>
+                                <circle cx="0" cy="4" r="8" fill="#00B14F"/>
+                            </g>
+                            <!-- road -->
+                            <rect y="316" width="560" height="104" fill="#080D18"/>
+                            <rect y="316" width="560" height="5" fill="#00B14F" opacity=".6"/>
+                            <line x1="0" y1="372" x2="560" y2="372" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-dasharray="30 30" class="road-dash"/>
+                            <!-- headlight beam -->
+                            <path d="M470 262 L560 232 L560 306 Z" fill="url(#beam)"/>
+                            <!-- car -->
+                            <ellipse cx="260" cy="326" rx="190" ry="12" fill="#000" opacity=".45"/>
+                            <g transform="translate(36 128) scale(0.92)">
+                                <path d="M40 150 C40 128 55 120 80 116 L150 108 C170 82 200 66 250 66 L330 66 C370 66 395 88 415 110 L450 116 C475 120 485 132 485 150 L485 168 L40 168 Z" fill="url(#carBody)"/>
+                                <path d="M168 108 C182 88 205 78 245 78 L300 78 L300 108 Z" fill="url(#glass)"/>
+                                <path d="M312 78 L335 78 C358 78 375 94 388 108 L312 108 Z" fill="url(#glass)"/>
+                                <line x1="306" y1="78" x2="306" y2="150" stroke="#006B30" stroke-width="3"/>
+                                <rect x="268" y="124" width="26" height="6" rx="3" fill="#006B30"/>
+                                <rect x="324" y="124" width="26" height="6" rx="3" fill="#006B30"/>
+                                <path d="M40 148 L485 148" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+                                <rect x="458" y="128" width="26" height="12" rx="6" fill="#FFF7B0"/>
+                                <rect x="40" y="128" width="16" height="12" rx="6" fill="#FF6B6B"/>
+                                <!-- roof sign -->
+                                <rect x="236" y="52" width="46" height="16" rx="8" fill="#fff"/>
+                                <text x="259" y="64" text-anchor="middle" font-family="Prompt, sans-serif" font-size="10" font-weight="700" fill="#009442">DriveTH</text>
+                                <circle cx="130" cy="168" r="38" fill="#0B1220"/>
+                                <circle cx="395" cy="168" r="38" fill="#0B1220"/>
+                                <circle cx="130" cy="168" r="30" fill="#1F2937"/>
+                                <circle cx="395" cy="168" r="30" fill="#1F2937"/>
+                                <circle cx="130" cy="168" r="14" fill="#CBD5E1"/>
+                                <circle cx="395" cy="168" r="14" fill="#CBD5E1"/>
+                                <circle cx="130" cy="168" r="5" fill="#64748B"/>
+                                <circle cx="395" cy="168" r="5" fill="#64748B"/>
+                            </g>
+                        </svg>
+
+                        <!-- Floating chips -->
+                        <div class="floaty absolute left-2 sm:-left-6 -top-4 sm:top-10 flex items-center gap-2.5 sm:gap-3 rounded-2xl bg-white px-3 sm:px-4 py-2 sm:py-3 shadow-xl">
+                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-light text-brand"><i data-lucide="wallet" class="w-5 h-5"></i></span>
+                            <div>
+                                <p class="text-xs text-gray-500">รายได้วันนี้ (ตัวอย่าง)</p>
+                                <p class="text-base font-bold text-dark-900">฿1,280</p>
+                            </div>
+                        </div>
+                        <div class="floaty-slow absolute right-2 sm:-right-5 -bottom-4 sm:bottom-14 flex items-center gap-2.5 sm:gap-3 rounded-2xl bg-white px-3 sm:px-4 py-2 sm:py-3 shadow-xl">
+                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-light text-brand"><i data-lucide="shield-check" class="w-5 h-5"></i></span>
+                            <div>
+                                <p class="text-xs text-gray-500">ปุ่มฉุกเฉิน</p>
+                                <p class="text-base font-bold text-dark-900">SOS ในแอป</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-8 sm:mt-3 text-center text-[11px] text-gray-500">ภาพประกอบเพื่อการสาธิต สามารถเปลี่ยนเป็นภาพถ่ายจริงของแบรนด์ได้</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust strip -->
+    <section aria-label="จุดเด่นสั้นๆ" class="bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div class="flex items-center gap-3"><span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"><i data-lucide="clock" class="w-5 h-5"></i></span><span class="text-sm font-medium text-dark-800 leading-snug">เลือกเวลาขับได้เอง</span></div>
+            <div class="flex items-center gap-3"><span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"><i data-lucide="shield-check" class="w-5 h-5"></i></span><span class="text-sm font-medium text-dark-800 leading-snug">ประกันอุบัติเหตุระหว่างรับงาน</span></div>
+            <div class="flex items-center gap-3"><span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"><i data-lucide="banknote" class="w-5 h-5"></i></span><span class="text-sm font-medium text-dark-800 leading-snug">ถอนเงินเข้าบัญชีได้ 24 ชม.</span></div>
+            <div class="flex items-center gap-3"><span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"><i data-lucide="siren" class="w-5 h-5"></i></span><span class="text-sm font-medium text-dark-800 leading-snug">ปุ่ม SOS ฉุกเฉินในแอป</span></div>
+        </div>
+    </section>
+
+    <!-- 3. Benefits -->
+    <section id="benefits" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center max-w-2xl mx-auto mb-14">
+                <span class="section-eyebrow">Why DriveTH?</span>
+                <h2 class="text-[1.65rem] sm:text-4xl font-bold text-dark-900 mt-4 mb-4">จุดเด่นและสิทธิประโยชน์ที่เหนือกว่า</h2>
+                <p class="text-gray-600">เราออกแบบระบบและสวัสดิการเพื่อสนับสนุนให้พาร์ทเนอร์คนขับทุกคนทำงานได้อย่างมั่นคง ปลอดภัย และคุ้มค่าที่สุด</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <div class="reveal group relative overflow-hidden bg-gray-50 hover:bg-white rounded-3xl p-7 border border-gray-100 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10 hover:-translate-y-1.5 transition duration-300" style="--d:0ms">
+                    <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-brand/5 group-hover:bg-brand/10 transition"></div>
+                    <div class="relative w-14 h-14 bg-brand-light text-brand rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white group-hover:rotate-6 transition duration-300">
+                        <i data-lucide="clock" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="relative text-xl font-bold text-dark-900 mb-3">เวลาทำงานยืดหยุ่น</h3>
+                    <p class="relative text-gray-600 text-sm leading-relaxed">เป็นเจ้านายตัวเองได้เต็มที่ จะขับเป็นอาชีพหลักหรืออาชีพเสริมหลังเลิกงานก็ได้ เปิด-ปิดระบบรับงานได้ทุกเมื่อตามใจคุณ</p>
+                </div>
+
+                <div class="reveal group relative overflow-hidden bg-gray-50 hover:bg-white rounded-3xl p-7 border border-gray-100 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10 hover:-translate-y-1.5 transition duration-300" style="--d:100ms">
+                    <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-brand/5 group-hover:bg-brand/10 transition"></div>
+                    <div class="relative w-14 h-14 bg-brand-light text-brand rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white group-hover:rotate-6 transition duration-300">
+                        <i data-lucide="wallet" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="relative text-xl font-bold text-dark-900 mb-3">รายได้มั่นคง + อินเซนทีฟ</h3>
+                    <p class="relative text-gray-600 text-sm leading-relaxed">รับเงินค่าโดยสารทันทีผ่านกระเป๋าเงินในแอป พร้อมโบนัสพิเศษในช่วงเวลาเร่งด่วน (Peak Hour) และรางวัลภารกิจรายสัปดาห์</p>
+                </div>
+
+                <div class="reveal group relative overflow-hidden bg-gray-50 hover:bg-white rounded-3xl p-7 border border-gray-100 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10 hover:-translate-y-1.5 transition duration-300" style="--d:200ms">
+                    <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-brand/5 group-hover:bg-brand/10 transition"></div>
+                    <div class="relative w-14 h-14 bg-brand-light text-brand rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white group-hover:rotate-6 transition duration-300">
+                        <i data-lucide="fuel" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="relative text-xl font-bold text-dark-900 mb-3">ส่วนลดค่าน้ำมัน &amp; ดูแลรถ</h3>
+                    <p class="relative text-gray-600 text-sm leading-relaxed">รับสิทธิ์ส่วนลดค่าน้ำมันสูงสุด 2 บาท/ลิตร ค่าชาร์จรถไฟฟ้า EV และส่วนลดศูนย์บริการเปลี่ยนถ่ายน้ำมันเครื่องและยางรถยนต์</p>
+                </div>
+
+                <div class="reveal group relative overflow-hidden bg-gray-50 hover:bg-white rounded-3xl p-7 border border-gray-100 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10 hover:-translate-y-1.5 transition duration-300" style="--d:300ms">
+                    <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-brand/5 group-hover:bg-brand/10 transition"></div>
+                    <div class="relative w-14 h-14 bg-brand-light text-brand rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white group-hover:rotate-6 transition duration-300">
+                        <i data-lucide="shield-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="relative text-xl font-bold text-dark-900 mb-3">ความปลอดภัย &amp; ประกันภัย</h3>
+                    <p class="relative text-gray-600 text-sm leading-relaxed">อุ่นใจทุกการเดินทางด้วยประกันอุบัติเหตุฟรีระหว่างรับงาน ปุ่มฉุกเฉิน SOS ในแอป และทีมดูแลความปลอดภัยตลอด 24 ชม.</p>
+                </div>
+            </div>
+            <p class="reveal mt-8 text-center text-xs text-gray-400">* รายละเอียดสิทธิประโยชน์ในหน้านี้เป็นเนื้อหาตัวอย่าง ควรยืนยันเงื่อนไขจริงก่อนเผยแพร่</p>
+        </div>
+    </section>
+
+    <!-- 4. Earnings Calculator -->
+    <section id="calculator" class="py-16 lg:py-24 bg-gradient-to-b from-brand-light/60 to-gray-50 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center max-w-2xl mx-auto mb-12">
+                <span class="section-eyebrow">Earnings Calculator</span>
+                <h2 class="text-[1.65rem] sm:text-4xl font-bold text-dark-900 mt-4 mb-4">ลองคำนวณรายได้ของคุณ</h2>
+                <p class="text-gray-600">ปรับเปลี่ยนจังหวัด ประเภทรถ และเวลาขับ เพื่อดูประมาณการรายได้ที่คุณจะได้รับเบื้องต้น</p>
+            </div>
+
+            <div class="reveal bg-white rounded-[2rem] shadow-soft border border-gray-100 overflow-hidden max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Controls -->
+                    <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col gap-8">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="calc-province" class="block text-sm font-semibold text-dark-900 mb-2">พื้นที่ขับขี่</label>
+                                <select id="calc-province" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition">
+                                    <option value="230">กรุงเทพฯ และปริมณฑล</option>
+                                    <option value="220">ภูเก็ต</option>
+                                    <option value="200">ชลบุรี (พัทยา)</option>
+                                    <option value="185">เชียงใหม่</option>
+                                    <option value="175" selected>นครราชสีมา</option>
+                                    <option value="170">ขอนแก่น</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="calc-car" class="block text-sm font-semibold text-dark-900 mb-2">ประเภทรถยนต์</label>
+                                <select id="calc-car" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition">
+                                    <option value="1.0">รถยนต์ส่วนบุคคล (Eco/Sedan)</option>
+                                    <option value="1.15">รถไฟฟ้า EV (ประหยัดต้นทุนเพิ่ม)</option>
+                                    <option value="1.25">รถขนาดใหญ่ (SUV / 6 ที่นั่ง)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <label for="calc-days" class="text-sm font-semibold text-dark-900">จำนวนวันที่ขับต่อสัปดาห์</label>
+                                <span class="px-3 py-1 bg-brand-light text-brand-dark font-bold rounded-lg text-sm"><span id="days-display">5</span> วัน/สัปดาห์</span>
+                            </div>
+                            <input type="range" id="calc-days" min="1" max="7" value="5" step="1">
+                            <div class="flex justify-between text-xs text-gray-400 mt-2">
+                                <span>1 วัน</span><span>4 วัน</span><span>7 วัน</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <label for="calc-hours" class="text-sm font-semibold text-dark-900">จำนวนชั่วโมงที่ขับต่อวัน</label>
+                                <span class="px-3 py-1 bg-brand-light text-brand-dark font-bold rounded-lg text-sm"><span id="hours-display">6</span> ชม./วัน</span>
+                            </div>
+                            <input type="range" id="calc-hours" min="2" max="12" value="6" step="1">
+                            <div class="flex justify-between text-xs text-gray-400 mt-2">
+                                <span>2 ชม. (เสริม)</span><span>6 ชม.</span><span>12 ชม. (เต็มเวลา)</span>
+                            </div>
+                        </div>
+
+                        <div id="rest-warning" class="hidden items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-900">
+                            <i data-lucide="info" class="w-4 h-4 mt-0.5 flex-shrink-0"></i>
+                            <span>ชั่วโมงขับรวมค่อนข้างสูง โปรดพักผ่อนให้เพียงพอเพื่อความปลอดภัยของคุณและผู้โดยสาร</span>
+                        </div>
+
+                        <div class="mt-auto rounded-2xl border border-brand/15 bg-brand-light/50 p-5">
+                            <div class="grid grid-cols-2 gap-4 text-center">
+                                <div><p class="text-xs text-gray-500">เฉลี่ยต่อชั่วโมง (ก่อนโบนัส)</p><p class="mt-1 text-xl font-bold text-dark-900">฿<span id="rate-hour">175</span></p></div>
+                                <div><p class="text-xs text-gray-500">เฉลี่ยต่อวันที่ขับ (ก่อนโบนัส)</p><p class="mt-1 text-xl font-bold text-dark-900">฿<span id="rate-day">1,050</span></p></div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="mb-1.5 flex justify-between text-xs text-gray-500"><span>ความคืบหน้าสู่โบนัสอินเซนทีฟ</span><span>30 ชม. · 45 ชม.</span></div>
+                                <div class="relative h-2.5 rounded-full bg-white ring-1 ring-gray-200">
+                                    <div id="bonus-meter" class="h-full rounded-full bg-gradient-to-r from-brand to-emerald-400 transition-all duration-500" style="width:0%"></div>
+                                    <span class="absolute top-1/2 h-4 w-0.5 -translate-y-1/2 bg-gray-300" style="left:66.7%"></span>
+                                </div>
+                                <p id="bonus-hint" class="mt-2 text-xs font-medium text-brand-dark"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result Panel -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-dark-900 to-[#0f2a1d] text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -bottom-16 -right-16 w-56 h-56 bg-brand/25 rounded-full blur-2xl" aria-hidden="true"></div>
+
+                        <div class="relative z-10 space-y-6" aria-live="polite">
+                            <div>
+                                <p class="text-gray-400 text-sm mb-1">รายได้ประมาณการต่อสัปดาห์</p>
+                                <div class="text-4xl sm:text-5xl font-bold text-white tracking-tight">฿<span id="weekly-earnings">6,050</span></div>
+                            </div>
+
+                            <div class="pt-6 border-t border-white/10">
+                                <p class="text-gray-400 text-sm mb-1">รายได้ประมาณการต่อเดือน</p>
+                                <div class="text-3xl sm:text-5xl font-bold text-brand tracking-tight">฿<span id="monthly-earnings">25,894</span></div>
+                                <p id="incentive-badge" class="inline-flex items-center gap-1.5 mt-3 px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded-full text-xs font-medium">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                    <span id="incentive-text">รวมโบนัสอินเซนทีฟ ฿800/สัปดาห์</span>
+                                </p>
+                            </div>
+
+                            <dl class="grid grid-cols-3 gap-3 rounded-2xl bg-white/5 p-4 text-center text-xs">
+                                <div><dt class="text-gray-400">ชม./สัปดาห์</dt><dd id="hours-total" class="mt-1 text-base font-semibold">30</dd></div>
+                                <div><dt class="text-gray-400">ค่าขับ</dt><dd class="mt-1 text-base font-semibold">฿<span id="base-earn">5,250</span></dd></div>
+                                <div><dt class="text-gray-400">โบนัส</dt><dd class="mt-1 text-base font-semibold">฿<span id="bonus-earn">800</span></dd></div>
+                            </dl>
+                        </div>
+
+                        <div class="relative z-10 mt-8 pt-6 border-t border-white/10 space-y-4">
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                *ตัวเลขนี้เป็นการประมาณการเบื้องต้นก่อนหักค่าเชื้อเพลิงและค่าบริการ อัตราต่อชั่วโมงและเกณฑ์โบนัสเป็นค่าสมมติเพื่อการสาธิต (โบนัส ฿800 เมื่อขับ ≥ 30 ชม./สัปดาห์ และ ฿1,500 เมื่อ ≥ 45 ชม./สัปดาห์) รายได้จริงขึ้นอยู่กับจำนวนงาน ช่วงเวลาที่ขับ และพื้นที่ให้บริการ
+                            </p>
+                            <a href="#register" class="block w-full text-center py-3 bg-brand hover:bg-brand-dark text-white font-semibold rounded-xl transition shadow-lg hover:shadow-glow">เริ่มสร้างรายได้ตอนนี้</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Requirements & Checklist -->
+    <section id="requirements" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center max-w-2xl mx-auto mb-10">
+                <span class="section-eyebrow">Requirements</span>
+                <h2 class="text-[1.65rem] sm:text-4xl font-bold text-dark-900 mt-4 mb-4">คุณสมบัติและเอกสารที่ต้องใช้</h2>
+                <p class="text-gray-600">สามารถกดติ๊กที่รายการด้านล่างเพื่อเช็กความพร้อมของคุณก่อนเริ่มกรอกใบสมัคร</p>
+            </div>
+
+            <!-- Progress -->
+            <div class="reveal max-w-3xl mx-auto mb-8 bg-gradient-to-r from-brand-light to-white p-5 rounded-2xl border border-brand/15">
+                <div class="flex justify-between items-center text-sm mb-2.5">
+                    <span class="font-semibold text-dark-900">ความพร้อมเอกสารของคุณ</span>
+                    <span class="font-bold text-brand-dark"><span id="checklist-count">0</span> / <span id="checklist-total">11</span> รายการ (<span id="checklist-percent">0</span>%)</span>
+                </div>
+                <div class="w-full h-3 bg-gray-200 rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="ความพร้อมเอกสาร" id="checklist-progress">
+                    <div id="checklist-bar" class="h-full bg-gradient-to-r from-brand to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <p id="checklist-msg" class="mt-2.5 text-xs text-gray-500">เริ่มติ๊กรายการที่คุณมีพร้อมแล้วได้เลย</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="reveal flex flex-wrap justify-center gap-2 sm:gap-3 mb-8" role="tablist" aria-label="หมวดคุณสมบัติและเอกสาร">
+                <button type="button" role="tab" id="tabbtn-driver" aria-selected="true" aria-controls="tab-driver" class="req-tab inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-brand text-white shadow-md transition" data-target="tab-driver">
+                    คุณสมบัติคนขับ <span class="tab-badge rounded-full bg-white/25 px-2 py-0.5 text-xs">0/3</span>
+                </button>
+                <button type="button" role="tab" id="tabbtn-driver-docs" aria-selected="false" tabindex="-1" aria-controls="tab-driver-docs" class="req-tab inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition" data-target="tab-driver-docs">
+                    เอกสารสำหรับคนขับ <span class="tab-badge rounded-full bg-black/10 px-2 py-0.5 text-xs">0/4</span>
+                </button>
+                <button type="button" role="tab" id="tabbtn-car-docs" aria-selected="false" tabindex="-1" aria-controls="tab-car-docs" class="req-tab inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition" data-target="tab-car-docs">
+                    เอกสารสำหรับรถยนต์ <span class="tab-badge rounded-full bg-black/10 px-2 py-0.5 text-xs">0/4</span>
+                </button>
+            </div>
+
+            <div class="reveal max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-soft">
+                <!-- Tab 1 -->
+                <div id="tab-driver" role="tabpanel" aria-labelledby="tabbtn-driver" class="req-panel space-y-3">
+                    <h3 class="text-lg font-bold text-dark-900 mb-4 flex items-center gap-2"><i data-lucide="user-check" class="w-5 h-5 text-brand"></i> คุณสมบัติผู้สมัครพาร์ทเนอร์คนขับ</h3>
+                    <label class="check-row flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition"><svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                        <span class="text-sm sm:text-base text-gray-700">มีสัญชาติไทย อายุระหว่าง 18 - 70 ปีบริบูรณ์</span>
+                    </label>
+                    <label class="check-row flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition"><svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                        <span class="text-sm sm:text-base text-gray-700">มีสมาร์ทโฟน (iOS หรือ Android) ที่รองรับอินเทอร์เน็ตและ GPS</span>
+                    </label>
+                    <label class="check-row flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition"><svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                        <span class="text-sm sm:text-base text-gray-700">ไม่มีประวัติอาชญากรรมร้ายแรง และไม่เคยถูกตัดสิทธิ์จากระบบ</span>
+                    </label>
+                </div>
+
+                <!-- Tab 2 -->
+                <div id="tab-driver-docs" role="tabpanel" aria-labelledby="tabbtn-driver-docs" class="req-panel hidden space-y-3">
+                    <h3 class="text-lg font-bold text-dark-900 mb-4 flex items-center gap-2"><i data-lucide="file-text" class="w-5 h-5 text-brand"></i> เอกสารสำหรับคนขับ (ถ่ายรูปชัดเจน)</h3>
+                    <label class="check-row flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition"><svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                        <span class="text-sm sm:text-base text-gray-700">บัตรประจำตัวประชาชนตัวจริง (ยังไม่หมดอายุ)</span>
+                    </label>
+                    <label class="check-row flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition"><svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                        <span class="text-sm sm:text-base text-gray-700">ใบอนุญาตขับขี่รถยนต์ส่วนบุคคล หรือสาธารณะ (ไม่หมดอายุ)</span>
+                    </label>
+                    <label class="check-row flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition"><svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                        <span class="text-sm sm:text-base text-gray-700">หน้าสมุดบัญชีธนาคาร (สำหรับรับโอนเงินค่าโดยสาร ชื่อตรงกับผู้สมัคร)</span>
+                    </label>
+                    <label class="check-row flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition"><svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                        <span class="text-sm sm:text-base text-gray-700">รูปถ่ายหน้าตรง (ไม่สวมหมวก ไม่สวมแว่นตาดำ พื้นหลังเรียบ)</span>
+                    </label>
+                </div>
+
+                <!-- Tab 3 -->
+                <div id="tab-car-docs" role="tabpanel" aria-labelledby="tabbtn-car-docs" class="req-panel hidden space-y-3">
+                    <h3 class="text-lg font-bold text-dark-900 mb-4 flex items-center gap-2"><i data-lucide="car" class="w-5 h-5 text-brand"></i> เอกสารสำหรับรถยนต์</h3>
+                    <label class="check-row flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition"><svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                        <span class="text-sm sm:text-base text-gray-700">สำเนารายการจดทะเบียนรถยนต์ (เล่มทะเบียนหน้าที่มีชื่อผู้ถือกรรมสิทธิ์)</span>
+                    </label>
+                    <label class="check-row flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition"><svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                        <span class="text-sm sm:text-base text-gray-700">ป้ายภาษีรถยนต์ประจำปี (ยังไม่หมดอายุ)</span>
+                    </label>
+                    <label class="check-row flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition"><svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                        <span class="text-sm sm:text-base text-gray-700">กรมธรรม์ประกันภัยรถยนต์ภาคสมัครใจ (ชั้น 1, 2+ หรือ 3+ ที่ยังไม่หมดอายุ)</span>
+                    </label>
+                    <label class="check-row flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition"><svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                        <span class="text-sm sm:text-base text-gray-700">หนังสือยินยอมให้ใช้รถ (กรณีชื่อเจ้าของรถไม่ตรงกับชื่อผู้สมัคร)</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Steps -->
+    <section id="steps" class="py-16 lg:py-24 bg-gray-50 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center max-w-2xl mx-auto mb-14">
+                <span class="section-eyebrow">How to Join</span>
+                <h2 class="text-[1.65rem] sm:text-4xl font-bold text-dark-900 mt-4 mb-4">4 ขั้นตอนง่ายๆ ในการเริ่มขับ</h2>
+                <p class="text-gray-600">สมัครออนไลน์ได้ทั้งหมด ไม่ต้องเดินทางมายื่นเอกสารที่ศูนย์ฯ รวดเร็วภายในไม่กี่วัน</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 relative">
+                <div class="hidden lg:block absolute top-10 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-brand/20 via-brand to-brand/20 z-0" aria-hidden="true"></div>
+
+                <div class="reveal relative z-10 text-center space-y-4" style="--d:0ms">
+                    <div class="relative w-20 h-20 mx-auto bg-white border-4 border-brand text-brand rounded-3xl shadow-md flex items-center justify-center hover:-translate-y-1 transition">
+                        <i data-lucide="clipboard-list" class="w-8 h-8"></i>
+                        <span class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-brand text-white text-sm font-bold flex items-center justify-center ring-4 ring-gray-50">1</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark-900">กรอกใบสมัครออนไลน์</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">กรอกชื่อ เบอร์โทร จังหวัด และประเภทรถผ่านแบบฟอร์มสมัครด้านล่าง ใช้เวลาไม่ถึง 2 นาที</p>
+                </div>
+
+                <div class="reveal relative z-10 text-center space-y-4" style="--d:120ms">
+                    <div class="relative w-20 h-20 mx-auto bg-white border-4 border-brand text-brand rounded-3xl shadow-md flex items-center justify-center hover:-translate-y-1 transition">
+                        <i data-lucide="upload" class="w-8 h-8"></i>
+                        <span class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-brand text-white text-sm font-bold flex items-center justify-center ring-4 ring-gray-50">2</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark-900">อัปโหลดเอกสาร</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">ถ่ายรูปเอกสารประจำตัวและเอกสารรถยนต์ที่เตรียมไว้ ส่งผ่านลิงก์ระบบออนไลน์</p>
+                </div>
+
+                <div class="reveal relative z-10 text-center space-y-4" style="--d:240ms">
+                    <div class="relative w-20 h-20 mx-auto bg-white border-4 border-brand text-brand rounded-3xl shadow-md flex items-center justify-center hover:-translate-y-1 transition">
+                        <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+                        <span class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-brand text-white text-sm font-bold flex items-center justify-center ring-4 ring-gray-50">3</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark-900">อบรมออนไลน์ &amp; ตรวจประวัติ</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">ดูวิดีโอแนะนำการใช้งานแอป ทำแบบทดสอบสั้นๆ และรอผลตรวจสอบประวัติอาชญากรรม</p>
+                </div>
+
+                <div class="reveal relative z-10 text-center space-y-4" style="--d:360ms">
+                    <div class="relative w-20 h-20 mx-auto bg-brand text-white border-4 border-emerald-200 rounded-3xl shadow-glow flex items-center justify-center hover:-translate-y-1 transition">
+                        <i data-lucide="rocket" class="w-8 h-8"></i>
+                        <span class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-dark-900 text-white text-sm font-bold flex items-center justify-center ring-4 ring-gray-50">4</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark-900">เปิดระบบเริ่มรับงานได้ทันที</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">รับข้อความยืนยันเปิดบัญชี ดาวน์โหลดแอป DriveTH Driver และเริ่มสร้างรายได้ได้เลย!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration (ฟอร์มสมัครด่วน) -->
+    <section id="register" class="relative bg-dark-900 overflow-hidden">
+        <div class="absolute inset-0 opacity-30" aria-hidden="true">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-brand blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-emerald-600 blur-3xl"></div>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <div class="lg:col-span-6 text-white space-y-6 reveal">
+                    <span class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-300">Join Us</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">พร้อมออกเดินทาง<br><span class="text-brand">ไปกับ DriveTH</span> แล้วหรือยัง?</h2>
+                    <p class="text-gray-300 text-lg font-light max-w-lg">ลงทะเบียนสมัครขับด่วน กรอกข้อมูลเบื้องต้นเพียงไม่กี่ช่อง แล้วไปต่อกับขั้นตอนอัปโหลดเอกสาร</p>
+                    <ul class="space-y-3 text-sm text-gray-200">
+                        <li class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand/20 text-brand"><i data-lucide="clock" class="w-4 h-4"></i></span> กรอกใบสมัครใช้เวลาไม่ถึง 2 นาที</li>
+                        <li class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand/20 text-brand"><i data-lucide="car" class="w-4 h-4"></i></span> ไม่มีรถส่วนตัวก็สมัครได้ผ่านโปรแกรมรถเช่า</li>
+                        <li class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand/20 text-brand"><i data-lucide="shield-check" class="w-4 h-4"></i></span> เลือกพื้นที่และประเภทรถที่เหมาะกับคุณ</li>
+                    </ul>
+                    <div class="flex items-start gap-3 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-4 text-sm text-amber-100">
+                        <i data-lucide="info" class="w-5 h-5 mt-0.5 flex-shrink-0"></i>
+                        <p><strong>ระบบสาธิต:</strong> แบบฟอร์มนี้ยังไม่เชื่อมต่อระบบหลังบ้าน ข้อมูลที่กรอกจะไม่ถูกส่งไปที่ใด และไม่ใช่การสมัครจริง</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 reveal" style="--d:150ms">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-gray-100 max-w-xl lg:ml-auto">
+                        <div id="form-container">
+                            <h3 class="text-2xl font-bold text-dark-900 mb-1">ลงทะเบียนสมัครขับด่วน</h3>
+                            <p class="text-sm text-gray-500 mb-6">กรอกข้อมูลเบื้องต้นเพื่อทดลองใช้งานแบบฟอร์ม (ระบบสาธิต)</p>
+
+                            <form id="driver-register-form" class="space-y-4" novalidate>
+                                <div data-field="fullName">
+                                    <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1">ชื่อ-นามสกุล <span class="text-red-500">*</span></label>
+                                    <div class="relative">
+                                        <i data-lucide="user" class="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5"></i>
+                                        <input type="text" id="fullName" name="fullName" autocomplete="name" placeholder="เช่น สมชาย ใจดี" class="field-input" aria-describedby="err-fullName">
+                                    </div>
+                                    <p id="err-fullName" class="field-error mt-1 items-center gap-1 text-xs text-red-600" role="alert"></p>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div data-field="phone">
+                                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">เบอร์โทรศัพท์ <span class="text-red-500">*</span></label>
+                                        <div class="relative">
+                                            <i data-lucide="phone" class="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5"></i>
+                                            <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel" maxlength="12" placeholder="08X-XXX-XXXX" class="field-input" aria-describedby="err-phone">
+                                        </div>
+                                        <p id="err-phone" class="field-error mt-1 items-center gap-1 text-xs text-red-600" role="alert"></p>
+                                    </div>
+                                    <div data-field="email">
+                                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">อีเมล <span class="text-red-500">*</span></label>
+                                        <div class="relative">
+                                            <i data-lucide="mail" class="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5"></i>
+                                            <input type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com" class="field-input" aria-describedby="err-email">
+                                        </div>
+                                        <p id="err-email" class="field-error mt-1 items-center gap-1 text-xs text-red-600" role="alert"></p>
+                                    </div>
+                                </div>
+
+                                <div data-field="province">
+                                    <label for="province" class="block text-sm font-medium text-gray-700 mb-1">จังหวัดที่ต้องการขับ <span class="text-red-500">*</span></label>
+                                    <div class="relative">
+                                        <i data-lucide="map-pin" class="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5"></i>
+                                        <select id="province" name="province" class="field-input appearance-none" aria-describedby="err-province">
+                                            <option value="" disabled selected>เลือกจังหวัด</option>
+                                            <option value="กรุงเทพฯ และปริมณฑล">กรุงเทพฯ และปริมณฑล</option>
+                                            <option value="นครราชสีมา">นครราชสีมา</option>
+                                            <option value="เชียงใหม่">เชียงใหม่</option>
+                                            <option value="ขอนแก่น">ขอนแก่น</option>
+                                            <option value="ภูเก็ต">ภูเก็ต</option>
+                                            <option value="ชลบุรี">ชลบุรี (พัทยา)</option>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 absolute right-3.5 top-3.5 pointer-events-none"></i>
+                                    </div>
+                                    <p id="err-province" class="field-error mt-1 items-center gap-1 text-xs text-red-600" role="alert"></p>
+                                </div>
+
+                                <div data-field="carType">
+                                    <label for="carType" class="block text-sm font-medium text-gray-700 mb-1">ประเภทรถที่มี <span class="text-red-500">*</span></label>
+                                    <div class="relative">
+                                        <i data-lucide="car" class="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5"></i>
+                                        <select id="carType" name="carType" class="field-input appearance-none" aria-describedby="err-carType">
+                                            <option value="" disabled selected>เลือกประเภทรถ</option>
+                                            <option value="รถยนต์ส่วนบุคคล">รถยนต์ส่วนบุคคล (Eco / Sedan / SUV)</option>
+                                            <option value="รถไฟฟ้า EV">รถไฟฟ้า EV</option>
+                                            <option value="ไม่มีรถ (สนใจรถเช่า)">ไม่มีรถส่วนตัว (สนใจโปรแกรมรถเช่า)</option>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 absolute right-3.5 top-3.5 pointer-events-none"></i>
+                                    </div>
+                                    <p id="err-carType" class="field-error mt-1 items-center gap-1 text-xs text-red-600" role="alert"></p>
+                                </div>
+
+                                <div data-field="consent" class="pt-1">
+                                    <div class="flex items-start gap-2">
+                                        <input type="checkbox" id="consent" name="consent" class="mt-1 rounded text-brand focus:ring-brand" aria-describedby="err-consent">
+                                        <label for="consent" class="text-xs text-gray-500 leading-relaxed">
+                                            ข้าพเจ้ายินยอมให้ DriveTH เก็บรวบรวมและใช้ข้อมูลส่วนบุคคลเพื่อการติดต่อกลับและดำเนินการสมัครเป็นพาร์ทเนอร์คนขับตาม<a href="#" data-placeholder class="text-brand hover:underline">นโยบายความเป็นส่วนตัว</a>
+                                        </label>
+                                    </div>
+                                    <p id="err-consent" class="field-error mt-1 items-center gap-1 text-xs text-red-600" role="alert"></p>
+                                </div>
+
+                                <button type="submit" id="submit-btn" class="btn-primary w-full !rounded-xl !py-3.5">
+                                    <span id="submit-label">ส่งข้อมูลสมัคร</span>
+                                    <i data-lucide="arrow-right" class="w-5 h-5" id="submit-arrow"></i>
+                                </button>
+                                <p class="text-center text-[11px] text-gray-400">ระบบสาธิต — ข้อมูลที่กรอกจะไม่ถูกจัดเก็บหรือส่งออกจากเบราว์เซอร์ของคุณ</p>
+                            </form>
+                        </div>
+
+                        <!-- Success state -->
+                        <div id="success-container" class="hidden text-center py-6 space-y-4" tabindex="-1">
+                            <div class="w-20 h-20 bg-brand-light text-brand rounded-full flex items-center justify-center mx-auto animate-bounce">
+                                <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-dark-900">ทดลองส่งแบบฟอร์มสำเร็จ!</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                ขอบคุณคุณ <span id="confirm-name" class="font-semibold text-dark-900"></span> ที่ทดลองใช้งานแบบฟอร์มของ DriveTH
+                            </p>
+                            <div class="bg-gray-50 rounded-2xl p-4 text-left text-sm space-y-2 border border-gray-100">
+                                <div class="flex justify-between gap-4"><span class="text-gray-500">เลขอ้างอิง (ตัวอย่าง):</span><span id="confirm-ref" class="font-mono font-semibold text-brand">DEMO-00000</span></div>
+                                <div class="flex justify-between gap-4"><span class="text-gray-500">พื้นที่ขับขี่:</span><span id="confirm-province" class="font-medium text-dark-900 text-right"></span></div>
+                                <div class="flex justify-between gap-4"><span class="text-gray-500">ประเภทรถ:</span><span id="confirm-car" class="font-medium text-dark-900 text-right"></span></div>
+                                <div class="flex justify-between gap-4 items-center"><span class="text-gray-500">สถานะ:</span>
+                                    <span class="inline-flex items-center gap-1.5 text-amber-800 font-medium bg-amber-50 px-2.5 py-0.5 rounded-full text-xs"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> ตัวอย่างการแสดงผล</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-500">นี่คือระบบสาธิต ยังไม่มีการส่งข้อมูลไปยังทีมงาน และจะไม่มีการติดต่อกลับจริง เมื่อเชื่อมต่อระบบหลังบ้านแล้ว ข้อความส่วนนี้ควรปรับให้ตรงกับขั้นตอนจริง</p>
+                            <button id="reset-form-btn" type="button" class="mt-2 inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-brand-dark bg-brand-light hover:bg-emerald-100 rounded-xl transition">ส่งใบสมัครเพิ่มเติม</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center mb-12">
+                <span class="section-eyebrow">FAQ</span>
+                <h2 class="text-[1.65rem] sm:text-4xl font-bold text-dark-900 mt-4 mb-4">คำถามที่พบบ่อย</h2>
+                <p class="text-gray-600">ข้อสงสัยยอดฮิตสำหรับพาร์ทเนอร์คนขับมือใหม่</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item reveal bg-gray-50 rounded-2xl border border-gray-100 overflow-hidden transition-all duration-300">
+                    <button type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1" class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-2xl">
+                        <span class="font-semibold text-dark-900 text-base">ไม่มีรถส่วนตัวสมัครได้ไหม?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div id="faq-a1" role="region" aria-labelledby="faq-q1" class="faq-content"><div class="px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+                        <p>สามารถสมัครได้ครับ! DriveTH มีโปรแกรม <strong>DriveTH Rental</strong> ร่วมกับพันธมิตรรถเช่าชั้นนำ ทั้งรถยนต์สันดาปและรถไฟฟ้า EV ให้คุณเช่าขับในราคาพิเศษรายวันหรือรายสัปดาห์ พร้อมรวมประกันภัยและค่าบำรุงรักษาเรียบร้อยแล้ว เพียงเลือกตัวเลือก "ไม่มีรถส่วนตัว (สนใจโปรแกรมรถเช่า)" ในแบบฟอร์มสมัคร</p>
+                    </div></div>
+                </div>
+
+                <div class="faq-item reveal bg-gray-50 rounded-2xl border border-gray-100 overflow-hidden transition-all duration-300" style="--d:80ms">
+                    <button type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2" class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-2xl">
+                        <span class="font-semibold text-dark-900 text-base">ต้องมีใบขับขี่สาธารณะหรือไม่?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div id="faq-a2" role="region" aria-labelledby="faq-q2" class="faq-content"><div class="px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+                        <p>คุณสามารถใช้ใบขับขี่รถยนต์ส่วนบุคคล (แบบชั่วคราว 2 ปี หรือ 5 ปี) ในการยื่นสมัครเบื้องต้นได้ครับ อย่างไรก็ตาม เพื่อให้ถูกต้องตามกฎระเบียบของกรมการขนส่งทางบกสำหรับการรับส่งผู้โดยสารผ่านแอปพลิเคชัน ทีมงานจะแนะนำขั้นตอนการดำเนินการทำใบขับขี่สาธารณะเพิ่มเติมหลังจากเปิดระบบ</p>
+                    </div></div>
+                </div>
+
+                <div class="faq-item reveal bg-gray-50 rounded-2xl border border-gray-100 overflow-hidden transition-all duration-300" style="--d:160ms">
+                    <button type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3" class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-2xl">
+                        <span class="font-semibold text-dark-900 text-base">ได้รับเงินค่าโดยสารอย่างไร?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div id="faq-a3" role="region" aria-labelledby="faq-q3" class="faq-content"><div class="px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+                        <p>กรณีผู้โดยสารจ่ายด้วย <strong>เงินสด</strong> คุณจะได้รับเงินสดทันทีเมื่อจบงาน ส่วนกรณีผู้โดยสารจ่ายผ่าน <strong>บัตรเครดิต/เดบิต หรือ QR PromptPay</strong> ยอดเงินจะถูกโอนเข้ากระเป๋าเงินในแอป (Driver Wallet) ทันที และคุณสามารถกดถอนเข้าบัญชีธนาคารที่ผูกไว้ได้ตลอด 24 ชั่วโมง</p>
+                    </div></div>
+                </div>
+
+                <div class="faq-item reveal bg-gray-50 rounded-2xl border border-gray-100 overflow-hidden transition-all duration-300" style="--d:240ms">
+                    <button type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4" class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-2xl">
+                        <span class="font-semibold text-dark-900 text-base">รถยนต์อายุไม่เกินกี่ปีจึงจะสมัครได้?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div id="faq-a4" role="region" aria-labelledby="faq-q4" class="faq-content"><div class="px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+                        <p>รถยนต์ต้องเป็นรถ 4 ประตู มีอายุการใช้งานไม่เกิน 9 ปี (นับจากปีที่จดทะเบียน) สภาพตัวถังภายนอกและภายในสะอาดเรียบร้อย เครื่องปรับอากาศเย็นสบาย และผ่านการตรวจสภาพรถตามกฎหมายกำหนด</p>
+                    </div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="bg-dark-900 text-gray-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div class="space-y-4">
+                    <a href="#home" class="flex items-center gap-2.5" aria-label="DriveTH หน้าแรก">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand to-brand-deep rounded-2xl flex items-center justify-center text-white"><i data-lucide="car-front" class="w-5 h-5"></i></div>
+                        <span class="text-2xl font-bold text-white">Drive<span class="text-brand">TH</span></span>
+                    </a>
+                    <p class="text-sm text-gray-400 leading-relaxed">แพลตฟอร์มการเดินทางที่มุ่งมั่นสร้างรายได้ที่มั่นคงและยั่งยืนให้กับพาร์ทเนอร์คนขับทั่วประเทศไทย</p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">เมนูช่วยเหลือ</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#benefits" class="hover:text-brand transition">สิทธิประโยชน์พาร์ทเนอร์</a></li>
+                        <li><a href="#calculator" class="hover:text-brand transition">เครื่องคำนวณรายได้</a></li>
+                        <li><a href="#requirements" class="hover:text-brand transition">คุณสมบัติและเอกสาร</a></li>
+                        <li><a href="#steps" class="hover:text-brand transition">ขั้นตอนการสมัคร</a></li>
+                        <li><a href="#faq" class="hover:text-brand transition">คำถามที่พบบ่อย (FAQ)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">ศูนย์บริการพาร์ทเนอร์ <span class="text-xs font-normal text-amber-300">(ข้อมูลตัวอย่าง)</span></h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-brand mt-0.5 flex-shrink-0"></i><span>สาขากรุงเทพฯ: อาคาร DriveTH Tower ชั้น 12 ถนนพระราม 9</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-brand mt-0.5 flex-shrink-0"></i><span>สาขานครราชสีมา: ถนนมิตรภาพ อ.เมือง จ.นครราชสีมา</span></li>
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-brand flex-shrink-0"></i><a href="tel:021234567" class="hover:text-brand transition">คอลเซ็นเตอร์ 24 ชม.: 02-123-4567</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">เวลาทำการศูนย์บริการ</h4>
+                    <p class="text-sm text-gray-400 mb-4">จันทร์ - เสาร์: 09:00 - 18:00 น.<br>(หยุดวันอาทิตย์และวันหยุดนักขัตฤกษ์)</p>
+                    <div class="flex space-x-3">
+                        <a href="#" data-placeholder aria-label="Facebook" class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand hover:-translate-y-0.5 flex items-center justify-center text-white transition"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                        <a href="#" data-placeholder aria-label="LINE / แชท" class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand hover:-translate-y-0.5 flex items-center justify-center text-white transition"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+                        <a href="#" data-placeholder aria-label="YouTube" class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand hover:-translate-y-0.5 flex items-center justify-center text-white transition"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 DriveTH Co., Ltd. สงวนลิขสิทธิ์ทั้งหมด · เว็บไซต์ต้นแบบเพื่อการสาธิต</p>
+                <div class="flex space-x-6">
+                    <a href="#" data-placeholder class="hover:text-gray-300">เงื่อนไขและข้อกำหนด</a>
+                    <a href="#" data-placeholder class="hover:text-gray-300">นโยบายความเป็นส่วนตัว</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button id="back-to-top" type="button" aria-label="กลับขึ้นด้านบน" class="fixed bottom-5 left-5 z-40 flex h-12 w-12 translate-y-20 items-center justify-center rounded-full bg-white text-brand-dark opacity-0 shadow-xl ring-1 ring-gray-200 transition duration-300 hover:bg-brand hover:text-white pointer-events-none">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Floating contact -->
+    <div class="fixed bottom-5 right-5 z-40">
+        <div id="contact-panel" class="hidden absolute bottom-[4.5rem] right-0 w-64 rounded-2xl bg-white p-3 shadow-2xl ring-1 ring-gray-100">
+            <p class="px-2 pb-2 pt-1 text-xs font-semibold text-gray-500">ติดต่อทีมงาน (ข้อมูลตัวอย่าง)</p>
+            <a href="tel:021234567" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-dark-900 hover:bg-brand-light transition">
+                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-light text-brand"><i data-lucide="phone" class="w-4 h-4"></i></span> โทร 02-123-4567
+            </a>
+            <a href="#" data-placeholder class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-dark-900 hover:bg-brand-light transition">
+                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-light text-brand"><i data-lucide="message-circle" class="w-4 h-4"></i></span> แชทผ่าน LINE
+            </a>
+            <a href="#register" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-dark-900 hover:bg-brand-light transition">
+                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-light text-brand"><i data-lucide="clipboard-list" class="w-4 h-4"></i></span> ไปที่ฟอร์มสมัคร
+            </a>
+        </div>
+        <button id="contact-btn" type="button" aria-expanded="false" aria-controls="contact-panel" aria-label="ติดต่อทีมงาน" class="relative flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-glow transition hover:scale-105 hover:bg-brand-dark focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/30">
+            <span class="absolute inset-0 rounded-full bg-brand opacity-40 animate-ping" aria-hidden="true"></span>
+            <i data-lucide="message-circle" class="relative w-6 h-6" id="contact-icon"></i>
+        </button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+    (function () {
+        'use strict';
+
+        var $ = function (s, r) { return (r || document).querySelector(s); };
+        var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var fmt = function (n) { return Number(n).toLocaleString('en-US'); };
+
+        function renderIcons() { if (window.lucide && typeof window.lucide.createIcons === 'function') { window.lucide.createIcons(); } }
+        renderIcons();
+
+        /* ---------- Toast ---------- */
+        var toastEl = $('#toast'), toastTimer;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.remove('hidden-toast');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () { toastEl.classList.add('hidden-toast'); }, 3200);
+        }
+
+        /* ---------- Loading screen ---------- */
+        var loader = $('#loader'), loaderHidden = false;
+        function hideLoader() {
+            if (loaderHidden) return;
+            loaderHidden = true;
+            loader.classList.add('done');
+            setTimeout(function () { loader.style.display = 'none'; }, 600);
+        }
+        if (document.readyState === 'complete') { setTimeout(hideLoader, 400); }
+        else { window.addEventListener('load', function () { setTimeout(hideLoader, 400); }); }
+        setTimeout(hideLoader, 2500); // fail-safe
+
+        /* ---------- Placeholder links ---------- */
+        $$('[data-placeholder]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+                showToast('ลิงก์นี้เป็นตัวอย่าง ยังไม่ได้เชื่อมต่อหน้าจริง');
+            });
+        });
+
+        /* ---------- Header: scroll shadow, mobile menu ---------- */
+        var header = $('#site-header');
+        var menuBtn = $('#mobile-menu-btn'), mobileMenu = $('#mobile-menu');
+        var ICON_MENU = '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+        var ICON_CLOSE = '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        function setMenu(open) {
+            mobileMenu.classList.toggle('hidden', !open);
+            menuBtn.setAttribute('aria-expanded', String(open));
+            menuBtn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+            menuBtn.innerHTML = open ? ICON_CLOSE : ICON_MENU;
+        }
+        menuBtn.addEventListener('click', function () { setMenu(mobileMenu.classList.contains('hidden')); });
+        $$('a', mobileMenu).forEach(function (l) { l.addEventListener('click', function () { setMenu(false); }); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); setContact(false); } });
+        window.addEventListener('resize', function () { if (window.innerWidth >= 768) setMenu(false); });
+
+        /* ---------- Scroll handlers: header shadow + back-to-top ---------- */
+        var backTop = $('#back-to-top');
+        function onScroll() {
+            var y = window.scrollY || document.documentElement.scrollTop;
+            header.classList.toggle('scrolled', y > 10);
+            var show = y > 600;
+            backTop.classList.toggle('opacity-0', !show);
+            backTop.classList.toggle('translate-y-20', !show);
+            backTop.classList.toggle('pointer-events-none', !show);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
+
+        /* ---------- Scroll-spy ---------- */
+        var navLinks = $$('[data-nav]');
+        var spySections = ['benefits', 'calculator', 'requirements', 'steps', 'faq'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+        if ('IntersectionObserver' in window) {
+            var spy = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) {
+                        navLinks.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id); });
+                    }
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            spySections.forEach(function (s) { spy.observe(s); });
+        }
+
+        /* ---------- Scroll reveal ---------- */
+        var revealEls = $$('.reveal');
+        if ('IntersectionObserver' in window && !reduceMotion) {
+            var io = new IntersectionObserver(function (entries, obs) {
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) { en.target.classList.add('is-visible'); obs.unobserve(en.target); }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            revealEls.forEach(function (el) { io.observe(el); });
+        } else {
+            revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        }
+
+        /* ---------- Floating contact ---------- */
+        var contactBtn = $('#contact-btn'), contactPanel = $('#contact-panel');
+        function setContact(open) {
+            contactPanel.classList.toggle('hidden', !open);
+            contactBtn.setAttribute('aria-expanded', String(open));
+        }
+        contactBtn.addEventListener('click', function (e) { e.stopPropagation(); setContact(contactPanel.classList.contains('hidden')); });
+        contactPanel.addEventListener('click', function (e) { e.stopPropagation(); if (e.target.closest('a')) setContact(false); });
+        document.addEventListener('click', function () { setContact(false); });
+
+        /* ---------- Registration form ---------- */
+        var form = $('#driver-register-form');
+        var formContainer = $('#form-container');
+        var successContainer = $('#success-container');
+        var submitBtn = $('#submit-btn'), submitLabel = $('#submit-label');
+        var touched = {};
+
+        var rules = {
+            fullName: function (v) {
+                v = v.trim();
+                if (!v) return 'กรุณากรอกชื่อ-นามสกุล';
+                if (v.length < 2) return 'ชื่อ-นามสกุลต้องมีอย่างน้อย 2 ตัวอักษร';
+                if (!/^[A-Za-z\u0E00-\u0E7F\s.'-]+$/.test(v)) return 'ใช้ได้เฉพาะตัวอักษรไทยหรืออังกฤษ';
+                return '';
+            },
+            phone: function (v) {
+                var d = v.replace(/[\s-]/g, '');
+                if (!d) return 'กรุณากรอกเบอร์โทรศัพท์';
+                if (!/^0\d{8,9}$/.test(d)) return 'เบอร์โทรไม่ถูกต้อง (ขึ้นต้นด้วย 0 และมี 9-10 หลัก)';
+                return '';
+            },
+            email: function (v) {
+                v = v.trim();
+                if (!v) return 'กรุณากรอกอีเมล';
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'รูปแบบอีเมลไม่ถูกต้อง เช่น name@example.com';
+                return '';
+            },
+            province: function (v) { return v ? '' : 'กรุณาเลือกจังหวัดที่ต้องการขับ'; },
+            carType: function (v) { return v ? '' : 'กรุณาเลือกประเภทรถ'; },
+            consent: function (_v, el) { return el.checked ? '' : 'กรุณายอมรับการเก็บและใช้ข้อมูลเพื่อดำเนินการต่อ'; }
+        };
+
+        function validateField(name) {
+            var el = document.getElementById(name);
+            var wrap = $('[data-field="' + name + '"]');
+            var err = document.getElementById('err-' + name);
+            var msg = rules[name](el.value, el);
+            wrap.classList.toggle('has-error', !!msg);
+            err.textContent = msg;
+            el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+            return !msg;
+        }
+
+        Object.keys(rules).forEach(function (name) {
+            var el = document.getElementById(name);
+            var evt = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
+            el.addEventListener('blur', function () { touched[name] = true; validateField(name); });
+            el.addEventListener(evt, function () { if (touched[name]) validateField(name); });
+        });
+
+        $('#phone').addEventListener('input', function (e) { e.target.value = e.target.value.replace(/[^\d\s-]/g, ''); });
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var names = Object.keys(rules);
+            var invalid = names.filter(function (n) { touched[n] = true; return !validateField(n); });
+            if (invalid.length) {
+                form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+                document.getElementById(invalid[0]).focus();
+                showToast('กรุณากรอกข้อมูลให้ถูกต้องครบถ้วน (' + invalid.length + ' รายการ)');
+                return;
+            }
+            // ระบบสาธิต: จำลองการส่งข้อมูล ไม่มีการส่งออกจากเบราว์เซอร์
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-80', 'cursor-wait');
+            submitLabel.textContent = 'กำลังส่งข้อมูล...';
+            $('#submit-arrow').classList.add('hidden');
+            var sp = document.createElement('span'); sp.className = 'spinner'; sp.id = 'submit-spinner';
+            submitBtn.appendChild(sp);
+
+            setTimeout(function () {
+                $('#confirm-name').textContent = $('#fullName').value.trim();
+                $('#confirm-ref').textContent = 'DEMO-' + Math.floor(10000 + Math.random() * 90000);
+                $('#confirm-province').textContent = $('#province').value;
+                $('#confirm-car').textContent = $('#carType').value;
+                formContainer.classList.add('hidden');
+                successContainer.classList.remove('hidden');
+                successContainer.focus({ preventScroll: true });
+                renderIcons();
+
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-80', 'cursor-wait');
+                submitLabel.textContent = 'ส่งข้อมูลสมัคร';
+                $('#submit-arrow').classList.remove('hidden');
+                var s = $('#submit-spinner'); if (s) s.remove();
+            }, 900);
+        });
+
+        $('#reset-form-btn').addEventListener('click', function () {
+            form.reset();
+            touched = {};
+            $$('[data-field]').forEach(function (w) { w.classList.remove('has-error'); });
+            $$('#driver-register-form [aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+            successContainer.classList.add('hidden');
+            formContainer.classList.remove('hidden');
+        });
+
+        /* ---------- Earnings calculator ---------- */
+        var calcProvince = $('#calc-province'), calcCar = $('#calc-car');
+        var calcDays = $('#calc-days'), calcHours = $('#calc-hours');
+        var tweenEls = {};
+
+        function tweenTo(id, to) {
+            var el = document.getElementById(id);
+            var from = Number(el.dataset.v || to);
+            el.dataset.v = to;
+            if (reduceMotion || from === to) { el.textContent = fmt(to); return; }
+            cancelAnimationFrame(tweenEls[id]);
+            var t0 = performance.now(), dur = 350;
+            (function step(t) {
+                var p = Math.min((t - t0) / dur, 1);
+                var eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = fmt(Math.round(from + (to - from) * eased));
+                if (p < 1) tweenEls[id] = requestAnimationFrame(step);
+            })(t0);
+        }
+
+        function setSliderFill(input) {
+            var min = Number(input.min), max = Number(input.max), v = Number(input.value);
+            input.style.setProperty('--pct', ((v - min) / (max - min) * 100) + '%');
+        }
+
+        function bonusFor(weeklyHours) {
+            // ต้องตรวจเกณฑ์ที่สูงกว่าก่อน (ฉบับเดิมเรียงผิดทำให้โบนัส 1,500 ไม่เคยทำงาน)
+            if (weeklyHours >= 45) return 1500;
+            if (weeklyHours >= 30) return 800;
+            return 0;
+        }
+
+        function calculateEarnings() {
+            var rate = parseFloat(calcProvince.value);
+            var mult = parseFloat(calcCar.value);
+            var days = parseInt(calcDays.value, 10);
+            var hours = parseInt(calcHours.value, 10);
+
+            $('#days-display').textContent = days;
+            $('#hours-display').textContent = hours;
+            setSliderFill(calcDays); setSliderFill(calcHours);
+
+            var weeklyHours = days * hours;
+            var base = Math.round(weeklyHours * rate * mult);
+            var bonus = bonusFor(weeklyHours);
+            var weekly = base + bonus;
+            var monthly = Math.round(weekly * 4.28);
+
+            var perHour = Math.round(rate * mult);
+            $('#rate-hour').textContent = fmt(perHour);
+            $('#rate-day').textContent = fmt(perHour * hours);
+            $('#bonus-meter').style.width = Math.min(100, weeklyHours / 45 * 100) + '%';
+            $('#bonus-hint').textContent = weeklyHours >= 45
+                ? 'ยอดเยี่ยม! คุณได้รับโบนัสอินเซนทีฟสูงสุดในเกณฑ์นี้แล้ว'
+                : weeklyHours >= 30
+                    ? 'ขับอีก ' + (45 - weeklyHours) + ' ชม./สัปดาห์ เพื่อเพิ่มโบนัสเป็น ฿1,500'
+                    : 'ขับอีก ' + (30 - weeklyHours) + ' ชม./สัปดาห์ เพื่อรับโบนัส ฿800';
+
+            tweenTo('weekly-earnings', weekly);
+            tweenTo('monthly-earnings', monthly);
+            $('#hours-total').textContent = weeklyHours;
+            $('#base-earn').textContent = fmt(base);
+            $('#bonus-earn').textContent = fmt(bonus);
+
+            var badge = $('#incentive-badge');
+            $('#incentive-text').textContent = bonus > 0
+                ? 'รวมโบนัสอินเซนทีฟ ฿' + fmt(bonus) + '/สัปดาห์'
+                : 'ขับ 30 ชม./สัปดาห์ขึ้นไป รับโบนัสอินเซนทีฟ';
+            badge.classList.toggle('bg-emerald-500/20', bonus > 0);
+            badge.classList.toggle('text-emerald-300', bonus > 0);
+            badge.classList.toggle('bg-white/10', bonus === 0);
+            badge.classList.toggle('text-gray-300', bonus === 0);
+
+            var warn = $('#rest-warning');
+            var heavy = weeklyHours > 60;
+            warn.classList.toggle('hidden', !heavy);
+            warn.classList.toggle('flex', heavy);
+        }
+        [calcProvince, calcCar, calcDays, calcHours].forEach(function (el) {
+            el.addEventListener('input', calculateEarnings);
+            el.addEventListener('change', calculateEarnings);
+        });
+        calculateEarnings();
+
+        /* ---------- Requirements: tabs + checklist ---------- */
+        var reqTabs = $$('.req-tab'), reqPanels = $$('.req-panel');
+
+        function activateTab(tab, focus) {
+            reqTabs.forEach(function (t) {
+                var on = t === tab;
+                t.setAttribute('aria-selected', String(on));
+                t.tabIndex = on ? 0 : -1;
+                t.classList.toggle('bg-brand', on); t.classList.toggle('text-white', on); t.classList.toggle('shadow-md', on);
+                t.classList.toggle('bg-gray-100', !on); t.classList.toggle('text-gray-600', !on); t.classList.toggle('hover:bg-gray-200', !on);
+                var b = $('.tab-badge', t);
+                b.classList.toggle('bg-white/25', on); b.classList.toggle('bg-black/10', !on);
+            });
+            var target = tab.getAttribute('data-target');
+            reqPanels.forEach(function (p) { p.classList.toggle('hidden', p.id !== target); });
+            if (focus) tab.focus();
+        }
+        reqTabs.forEach(function (tab, i) {
+            tab.addEventListener('click', function () { activateTab(tab, false); });
+            tab.addEventListener('keydown', function (e) {
+                var n = reqTabs.length, idx = null;
+                if (e.key === 'ArrowRight') idx = (i + 1) % n;
+                else if (e.key === 'ArrowLeft') idx = (i - 1 + n) % n;
+                else if (e.key === 'Home') idx = 0;
+                else if (e.key === 'End') idx = n - 1;
+                if (idx !== null) { e.preventDefault(); activateTab(reqTabs[idx], true); }
+            });
+        });
+
+        var items = $$('.checklist-item');
+        $('#checklist-total').textContent = items.length;
+
+        function updateChecklist() {
+            var total = items.length;
+            var checked = items.filter(function (i) { return i.checked; }).length;
+            var pct = Math.round(checked / total * 100);
+            $('#checklist-count').textContent = checked;
+            $('#checklist-percent').textContent = pct;
+            $('#checklist-bar').style.width = pct + '%';
+            $('#checklist-progress').setAttribute('aria-valuenow', String(pct));
+            $('#checklist-msg').textContent = pct === 100
+                ? 'พร้อมแล้ว! คุณเตรียมเอกสารครบทุกรายการ ไปที่ฟอร์มสมัครได้เลย'
+                : pct === 0 ? 'เริ่มติ๊กรายการที่คุณมีพร้อมแล้วได้เลย'
+                : 'เตรียมไปแล้ว ' + checked + ' จาก ' + total + ' รายการ เหลืออีก ' + (total - checked) + ' รายการ';
+            reqTabs.forEach(function (tab) {
+                var panel = document.getElementById(tab.getAttribute('data-target'));
+                var all = $$('.checklist-item', panel);
+                var done = all.filter(function (i) { return i.checked; }).length;
+                $('.tab-badge', tab).textContent = done + '/' + all.length;
+            });
+        }
+        items.forEach(function (i) { i.addEventListener('change', updateChecklist); });
+        updateChecklist();
+
+        /* ---------- FAQ accordion ---------- */
+        var faqItems = $$('.faq-item');
+        faqItems.forEach(function (item) {
+            var trigger = $('.faq-trigger', item);
+            trigger.addEventListener('click', function () {
+                var willOpen = !item.classList.contains('active');
+                faqItems.forEach(function (o) {
+                    o.classList.remove('active');
+                    $('.faq-trigger', o).setAttribute('aria-expanded', 'false');
+                });
+                if (willOpen) { item.classList.add('active'); trigger.setAttribute('aria-expanded', 'true'); }
+            });
+        });
+        // เปิดข้อแรกเป็นตัวอย่าง
+        if (faqItems[0]) { faqItems[0].classList.add('active'); $('.faq-trigger', faqItems[0]).setAttribute('aria-expanded', 'true'); }
+    })();
+    </script>
+</body>
+</html>
