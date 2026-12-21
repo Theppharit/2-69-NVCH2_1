@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>หน้าแรก | AURA NOIR</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;800&family=Noto+Serif+Thai:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-root="" data-page="home">
+<header id="header"></header>
+<main>
+<section class="hero" id="hero">
+  <div><h1 id="heroTitle"></h1><p id="heroText"></p><a class="btn" href="pages/shop.html">เลือกซื้อน้ำหอม</a></div>
+  <div class="showcase"><i></i><i></i><div class="bottle big"></div></div>
+  <button class="arrow prev" id="prev" aria-label="สไลด์ก่อนหน้า">‹</button><button class="arrow next" id="next" aria-label="สไลด์ถัดไป">›</button>
+  <div class="dots" id="dots"></div>
+</section>
+<section class="wrap feats"><a href="pages/login.html"><b>ส่งฟรี</b><small>เมื่อซื้อครบ ฿1,500</small></a><a href="pages/login.html"><b>ห่อของขวัญ</b><small>พร้อมการ์ดข้อความ</small></a><a href="pages/login.html"><b>ขวดทดลอง</b><small>ลองก่อนตัดสินใจ</small></a><a href="pages/login.html"><b>ปรึกษากลิ่น</b><small>ทักแชตร้านได้</small></a></section>
+<section class="wrap"><h2 class="title">ขายดีประจำร้าน</h2><div class="grid" id="best"></div></section>
+<section class="wrap cats">
+<a href="pages/shop.html" style="--c:#e0527a">สำหรับเธอ<small>ดอกไม้ หวานละมุน</small></a>
+<a href="pages/shop.html" style="--c:#e8781a">สำหรับเขา<small>ไม้หอม อบอุ่น</small></a>
+<a href="pages/shop.html" style="--c:#1c9fb5">ใช้ได้ทุกคน<small>สดชื่น สะอาด</small></a></section>
+<section class="wrap">
+  <h2 class="title">ข่าวสารล่าสุด</h2>
+  <div class="grid" data-news="3"></div>
+</section>
+<section class="wrap gift"><div><h2>ชุดของขวัญ 3 กลิ่น</h2><p>เลือกเองได้ 3 ขวด (โปรโมชันตัวอย่าง)</p><a class="btn" href="pages/login.html">เลือกกลิ่น</a></div>
+<a class="trio" href="pages/login.html" aria-label="เข้าสู่ระบบเพื่อเลือกชุดของขวัญ"><div class="bottle" style="--c:#e0527a"></div><div class="bottle" style="--c:#e8781a"></div><div class="bottle" style="--c:#1c9fb5"></div></a></section>
+<section class="wrap picker">
+  <h2 class="title">เลือกกลิ่นของคุณ</h2>
+  <div id="tabs" class="tabs"></div>
+  <div class="stage"><div class="bottle"></div><div><h3 id="pName"></h3><p id="pNote"></p><p id="pPrice" class="price"></p></div></div>
+</section>
+<section class="wrap"><h2 class="title">กลิ่นเปลี่ยนไปตามเวลา</h2>
+<div class="pyramid"><div><b>Top note</b>15 นาทีแรก: ซิตรัส ผลไม้ สมุนไพร</div><div><b>Middle note</b>หัวใจของกลิ่น: ดอกไม้ เครื่องเทศ</div><div><b>Base note</b>ติดผิวยาวนาน: ไม้หอม อำพัน มัสก์</div></div></section>
+<section class="wrap"><h2 class="title">เสียงจากลูกค้า (รีวิวตัวอย่าง)</h2><div class="grid">
+<blockquote class="card">★★★★★<p>กลิ่นติดทนดี เพื่อนถามตลอดว่าใช้อะไร</p><small>คุณมะลิ</small></blockquote>
+<blockquote class="card">★★★★★<p>ขวดสวย ห่อมาดี เหมาะเป็นของขวัญ</p><small>คุณต้น</small></blockquote>
+<blockquote class="card">★★★★☆<p>Tide สดชื่น ใส่ไปทำงานได้สบาย</p><small>คุณฟ้า</small></blockquote></div></section>
+<section class="wrap narrow"><h2 class="title">คำถามที่พบบ่อย</h2>
+<details><summary>น้ำหอมติดทนกี่ชั่วโมง</summary><p>ขึ้นกับผิวและอากาศ (ใส่ข้อมูลจริงของร้านที่นี่)</p></details>
+<details><summary>จัดส่งกี่วัน</summary><p>ใส่ระยะเวลาจัดส่งจริงของร้านที่นี่</p></details></section>
+<section class="event">
+  <h2>กิจกรรมพิเศษ</h2>
+  <p>ซื้อขนาด 50 มล. รับขวดทดลองกลิ่นใหม่ฟรี (ข้อความตัวอย่าง)</p>
+  <a class="btn" href="pages/shop.html">ดูสินค้าร่วมรายการ</a>
+</section>
+<section class="wrap narrow sub"><h2 class="title">รับข่าวกลิ่นใหม่</h2><form onsubmit="event.preventDefault();location.href='pages/login.html';"><input type="email" required placeholder="อีเมลของคุณ" aria-label="อีเมล"><button class="btn">สมัคร</button><p role="status"></p></form></section>
+</main>
+<footer id="footer"></footer>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

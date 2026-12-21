@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ลงขาย | ผ้าวน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages/sell.css">
+</head>
+<body data-root="../" data-active="sell">
+  <div id="app-header"></div>
+  <div id="app-sidebar"></div>
+
+  <main class="main">
+    <div class="sell">
+      <form id="sellForm">
+        <h1>ลงขายเสื้อผ้า</h1>
+
+        <div class="field">
+          <label for="title">ชื่อสินค้า</label>
+          <input id="title" name="title" type="text" placeholder="เช่น เสื้อเชิ้ตลายทาง สีฟ้า" maxlength="80">
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="price">ราคา (บาท)</label>
+            <input id="price" name="price" type="number" min="1" inputmode="numeric" placeholder="350">
+          </div>
+          <div class="field">
+            <label for="type">หมวดหมู่</label>
+            <select id="type" name="type">
+              <option value="tee">เสื้อ</option>
+              <option value="pants">กางเกง</option>
+              <option value="skirt">กระโปรง</option>
+              <option value="dress">เดรส</option>
+              <option value="jacket">แจ็คเก็ต</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="size">ไซซ์</label>
+            <select id="size" name="size">
+              <option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>Free</option>
+            </select>
+          </div>
+          <fieldset class="field">
+            <legend>สภาพ</legend>
+            <div class="segment">
+              <input type="radio" name="cond" id="cond-used" value="มือสอง" checked><label for="cond-used">มือสอง</label>
+              <input type="radio" name="cond" id="cond-new" value="มือหนึ่ง"><label for="cond-new">มือหนึ่ง</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <fieldset class="field">
+          <legend>สี</legend>
+          <div class="swatches">
+            <input type="radio" name="color" id="c1" value="#eadfc8" checked><label for="c1" style="background:#eadfc8" title="ครีม"></label>
+            <input type="radio" name="color" id="c2" value="#23252b"><label for="c2" style="background:#23252b" title="ดำ"></label>
+            <input type="radio" name="color" id="c3" value="#3d5a8c"><label for="c3" style="background:#3d5a8c" title="น้ำเงิน"></label>
+            <input type="radio" name="color" id="c4" value="#7fa68a"><label for="c4" style="background:#7fa68a" title="เขียว"></label>
+            <input type="radio" name="color" id="c5" value="#c2412d"><label for="c5" style="background:#c2412d" title="แดง"></label>
+            <input type="radio" name="color" id="c6" value="#b9bcc4"><label for="c6" style="background:#b9bcc4" title="เทา"></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="desc">รายละเอียด</label>
+          <textarea id="desc" name="desc" placeholder="วัสดุ ตำหนิ ขนาดรอบอก/ความยาว"></textarea>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit">ลงขาย</button>
+      </form>
+
+      <aside class="preview" aria-label="ตัวอย่างสินค้า">
+        <h2>ตัวอย่างที่ผู้ซื้อจะเห็น</h2>
+        <div id="preview"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/pages/sell.js"></script>
+</body>
+</html>

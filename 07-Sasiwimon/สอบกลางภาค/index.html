@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraftWrap — กล่องของขวัญรีไซเคิลดีไซน์โดดเด่น</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #faf6f0;
+            color: #2b1d17;
+            overflow-x: hidden;
+        }
+        .font-script {
+            font-family: 'Caveat', cursive;
+        }
+        .display-tight {
+            letter-spacing: -0.04em;
+            line-height: 0.92;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-7px) rotate(1.5deg); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(16px) scale(0.92); }
+            100% { opacity: 1; transform: translateY(0px) scale(1); }
+        }
+        .mascot-float { animation: floatSlow 3.6s ease-in-out infinite; }
+        .mascot-pop { animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    </style>
+</head>
+<body class="bg-[#faf6f0] text-[#2b1d17]">
+
+    <!-- BAND 1: Dark Espresso / Cocoa Poster Hero (Inspired by reference) -->
+    <header id="home" class="relative bg-[#261914] text-[#fff8f0] overflow-hidden">
+        <!-- Subtle radial glow -->
+        <div class="absolute -top-24 -right-24 w-[480px] h-[480px] rounded-full bg-[#b56b45]/25 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/3 w-[360px] h-[360px] rounded-full bg-[#4f6d52]/20 blur-3xl pointer-events-none"></div>
+
+        <!-- Topbar -->
+        <nav class="relative z-30 max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between border-b border-white/10 text-xs sm:text-sm">
+            <div class="flex items-center gap-3">
+                <a href="#home" class="font-extrabold tracking-tight text-base text-[#fff8f0]">CRAFTWRAP</a>
+                <span class="hidden sm:inline-block text-white/30">|</span>
+                <span class="hidden sm:inline-block text-[#d9c4b0]">100% Recycled Gift Studio</span>
+            </div>
+            <div class="hidden md:flex items-center gap-7 uppercase tracking-wider text-[11px] font-semibold text-[#e8d9c8]">
+                <a href="#home" class="hover:text-[#f2c6a0] transition">หน้าแรก</a>
+                <a href="#why" class="hover:text-[#f2c6a0] transition">จุดเด่น</a>
+                <a href="#packages" class="hover:text-[#f2c6a0] transition">แพ็กเกจ</a>
+                <a href="#booking" class="hover:text-[#f2c6a0] transition">จอง/สมัคร</a>
+                <a href="#about" class="hover:text-[#f2c6a0] transition">ติดต่อ</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden px-2.5 py-1.5 rounded border border-white/25 text-xs" aria-label="เปิดเมนู">เมนู</button>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden relative z-30 bg-[#1d120e] border-b border-white/10 px-6 py-4 space-y-2.5 text-sm">
+            <a href="#home" class="block py-1">หน้าแรก</a>
+            <a href="#why" class="block py-1">จุดเด่น</a>
+            <a href="#packages" class="block py-1">แพ็กเกจ</a>
+            <a href="#booking" class="block py-1">จอง/สมัคร</a>
+            <a href="#about" class="block py-1">ติดต่อ</a>
+        </div>
+
+        <!-- Hero Composition -->
+        <div class="relative z-20 max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-20 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-5">
+                <p class="text-[11px] uppercase tracking-[0.25em] text-[#e7c5a5]">RECYCLED KRAFT &amp; BOTANICAL WRAPS</p>
+                <h1 class="text-6xl sm:text-7xl md:text-8xl font-black display-tight uppercase text-[#fff8f0]">
+                    CRAFT<br>WRAP<span class="text-[#e29b6c]">.</span>
+                </h1>
+                <div class="space-y-1 pt-1">
+                    <p class="text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-[#f5e7d8]">
+                        มากกว่ากล่องของขวัญ<br>คืองานคราฟต์ที่รักษ์โลก
+                    </p>
+                    <p class="text-sm text-[#d4c0ad] max-w-md leading-relaxed pt-1">
+                        ผสานกระดาษคราฟต์รีไซเคิล 100% ริบบิ้นป่านธรรมชาติ และการจัดวางสไตล์นิตยสาร ให้ทุกของขวัญดูโดดเด่นตั้งแต่แรกเห็น
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#packages" class="inline-flex items-center gap-2 border border-[#fff8f0]/80 hover:bg-[#fff8f0] hover:text-[#261914] px-6 py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition">
+                        ดูแพ็กเกจ <span>→</span>
+                    </a>
+                    <span class="font-script text-3xl text-[#f2b88e] -rotate-6 select-none">good eco, inside ♡</span>
+                </div>
+            </div>
+
+            <!-- Floating Hero Visual + Stamp Badge -->
+            <div class="lg:col-span-5 relative flex justify-center">
+                <div class="relative w-full max-w-sm">
+                    <div class="rounded-[2rem] overflow-hidden border-2 border-[#fff8f0]/20 shadow-2xl rotate-2 hover:rotate-0 transition duration-500">
+                        <img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80"
+                             alt="กล่องของขวัญกระดาษคราฟต์รีไซเคิล"
+                             class="w-full h-[380px] sm:h-[430px] object-cover">
+                    </div>
+
+                    <!-- Circular Stamp Badge (like reference) -->
+                    <div class="hidden sm:flex absolute -top-6 -right-6 w-28 h-28 rounded-full bg-[#4f6d52] text-[#fff8f0] border-2 border-dashed border-[#e7f0e6] items-center justify-center text-center p-2 rotate-12 shadow-xl">
+                        <div class="leading-tight">
+                            <p class="text-[9px] uppercase tracking-widest opacity-90">ECO</p>
+                            <p class="text-xs font-extrabold">100%</p>
+                            <p class="text-[9px] uppercase tracking-widest opacity-90">RECYCLED</p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Stat Tag -->
+                    <div class="absolute -bottom-5 -left-4 bg-[#fff8f0] text-[#261914] px-4 py-3 rounded-2xl shadow-xl border border-[#e6dccb]">
+                        <p class="text-[10px] uppercase tracking-wider text-[#8a5a36] font-bold">หมุนเวียนแล้ว</p>
+                        <p class="text-lg font-black text-[#4f6d52]">18,900+ กล่อง</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BAND 2: Light Editorial Feature Grid ("WHY CRAFTWRAP?") -->
+    <section id="why" class="bg-[#faf6f0] py-16 md:py-24 border-b border-[#e6dccb]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.2em] text-[#8a5a36] font-semibold">ทำไมต้องเลือก</p>
+                    <h2 class="text-5xl sm:text-6xl font-black display-tight uppercase text-[#261914] mt-1">
+                        CRAFTWRAP<span class="text-[#4f6d52]">?</span>
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm uppercase tracking-wider text-[#6b5646] max-w-xs md:text-right">
+                    รายละเอียดเล็ก ๆ ที่ทำให้ของขวัญชิ้นเดิมดูมีคุณค่ามากขึ้น
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 items-center">
+                <div class="space-y-8">
+                    <div class="flex items-start gap-5">
+                        <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=240&q=80"
+                             alt="กระดาษคราฟต์รีไซเคิล" class="w-20 h-20 rounded-full object-cover shrink-0 border-2 border-[#d6c3ab]">
+                        <div>
+                            <h3 class="text-base font-extrabold uppercase text-[#261914]">กระดาษรีไซเคิลหนาพิเศษ</h3>
+                            <p class="text-sm text-[#6b5646] mt-1">คัดเยื่อกระดาษคุณภาพสูง ทนทาน ไม่ยุบง่าย พร้อมผิวสัมผัสอบอุ่นเป็นธรรมชาติ</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-5">
+                        <img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=240&q=80"
+                             alt="ดีไซน์ตกแต่งเข้าชุด" class="w-20 h-20 rounded-full object-cover shrink-0 border-2 border-[#d6c3ab]">
+                        <div>
+                            <h3 class="text-base font-extrabold uppercase text-[#261914]">ดีไซน์ตัดต่อสไตล์นิตยสาร</h3>
+                            <p class="text-sm text-[#6b5646] mt-1">จับคู่สีน้ำตาลคราฟต์ เขียวอุ่น และการ์ดเมล็ดพันธุ์ ให้ถ่ายรูปสวยทุกมุม</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-5">
+                        <img src="https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=240&q=80"
+                             alt="ลดพลาสติก" class="w-20 h-20 rounded-full object-cover shrink-0 border-2 border-[#d6c3ab]">
+                        <div>
+                            <h3 class="text-base font-extrabold uppercase text-[#261914]">ลดขยะพลาสติก 4,620 กก.</h3>
+                            <p class="text-sm text-[#6b5646] mt-1">แทนที่โฟมและฟิล์มพลาสติกด้วยฝอยกระดาษและเยื่อไผ่ที่ย่อยสลายได้ 100%</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-5">
+                        <div class="w-20 h-20 rounded-full bg-[#4f6d52] text-[#fff8f0] flex items-center justify-center shrink-0 font-black text-lg">
+                            120+
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold uppercase text-[#261914]">แบรนด์และองค์กรพาร์ทเนอร์</h3>
+                            <p class="text-sm text-[#6b5646] mt-1">รองรับทั้งออเดอร์เทศกาล คาเฟ่ คอมมูนิตี้มอลล์ และของที่ระลึกองค์กร</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Editorial Side Feature Card -->
+                <div class="relative bg-[#261914] text-[#fff8f0] rounded-[2rem] p-6 sm:p-8 overflow-hidden shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=80"
+                         alt="กล่องของขวัญโทนอบอุ่น" class="w-full h-72 object-cover rounded-2xl opacity-85">
+                    <div class="mt-6 flex items-end justify-between gap-4">
+                        <div>
+                            <p class="font-script text-3xl text-[#f2b88e]">warm wrap</p>
+                            <p class="text-2xl font-black uppercase tracking-tight">IN EVERY BOX</p>
+                        </div>
+                        <span class="text-xs uppercase tracking-widest text-[#d9c4b0] border border-white/25 px-3 py-1.5 rounded-full">
+                            { รักษ์โลกแบบมีสไตล์ }
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAND 3: Dark Showcase & 3 Packages (Inspired by bottom band of reference) -->
+    <section id="packages" class="bg-[#261914] text-[#fff8f0] py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-12">
+                <div class="lg:col-span-7">
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-[#e7c5a5]">SIGNATURE PACKAGES</p>
+                    <h2 class="text-5xl sm:text-6xl font-black display-tight uppercase mt-2">
+                        แพ็กเกจ<br>สำหรับ<span class="text-[#e29b6c]">ทุกเทศกาล</span>
+                    </h2>
+                </div>
+                <div class="lg:col-span-5 text-sm text-[#d4c0ad] space-y-3">
+                    <p>เลือก 1 ใน 3 แพ็กเกจหลัก กดปุ่มเพื่อส่งค่าไปยังฟอร์มจองด้านล่างได้ทันที พร้อมส่วนลดพิเศษสำหรับรอบสั่งผลิตนี้</p>
+                    <div class="flex flex-wrap gap-2 text-[11px] uppercase tracking-wider text-[#f2c6a0]">
+                        <span class="px-2.5 py-1 rounded-full border border-white/20">Kraft S–M</span>
+                        <span class="px-2.5 py-1 rounded-full border border-white/20">Festive Set</span>
+                        <span class="px-2.5 py-1 rounded-full border border-white/20">Custom Logo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Package Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <article class="bg-[#34231c] border border-white/10 rounded-3xl overflow-hidden flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80"
+                         alt="Warm Kraft Starter" class="w-full h-56 object-cover">
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-2">
+                                <span class="text-[#f2b88e] font-bold uppercase tracking-wider">01 · ยอดนิยม</span>
+                                <span class="text-[#a8c7aa]">เชือกป่าน + การ์ดเมล็ด</span>
+                            </div>
+                            <h3 class="text-2xl font-extrabold">Warm Kraft Starter</h3>
+                            <p class="text-sm text-[#d4c0ad] mt-2">กล่องคราฟต์หนาพิเศษ ขนาด S–M พร้อมฝอยกระดาษรีไซเคิลและสติกเกอร์รักษ์โลก</p>
+                        </div>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs line-through text-white/40">120฿</span>
+                                <p class="text-xl font-black text-[#f2c6a0]">89 บาท / กล่อง</p>
+                            </div>
+                            <button onclick="selectPackage('Warm Kraft Starter (89 บาท/กล่อง)')"
+                                    class="bg-[#4f6d52] hover:bg-[#5e8062] text-white px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition">
+                                เลือก →
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="bg-[#34231c] border border-[#e29b6c]/50 rounded-3xl overflow-hidden flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=700&q=80"
+                         alt="Botanical Festive Set" class="w-full h-56 object-cover">
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-2">
+                                <span class="text-[#f2b88e] font-bold uppercase tracking-wider">02 · คุ้มค่าที่สุด</span>
+                                <span class="text-[#a8c7aa]">โบว์ผ้าฝ้ายทอมือ</span>
+                            </div>
+                            <h3 class="text-2xl font-extrabold">Botanical Festive Set</h3>
+                            <p class="text-sm text-[#d4c0ad] mt-2">กล่องทรงลิ้นชักพรีเมียม แผ่นรองเยื่อไผ่ และโบว์ผ้าฝ้ายทอมือสำหรับเทศกาลพิเศษ</p>
+                        </div>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs line-through text-white/40">210฿</span>
+                                <p class="text-xl font-black text-[#f2c6a0]">159 บาท / กล่อง</p>
+                            </div>
+                            <button onclick="selectPackage('Botanical Festive Set (159 บาท/กล่อง)')"
+                                    class="bg-[#e29b6c] hover:bg-[#cf8656] text-[#261914] px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition">
+                                เลือก →
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="bg-[#34231c] border border-white/10 rounded-3xl overflow-hidden flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=700&q=80"
+                         alt="Heritage Custom Box" class="w-full h-56 object-cover">
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-2">
+                                <span class="text-[#f2b88e] font-bold uppercase tracking-wider">03 · องค์กร</span>
+                                <span class="text-[#a8c7aa]">ออกแบบโลโก้ฟรี</span>
+                            </div>
+                            <h3 class="text-2xl font-extrabold">Heritage Custom Box</h3>
+                            <p class="text-sm text-[#d4c0ad] mt-2">เซตกล่องขนาดใหญ่สำหรับองค์กร คัดแยกชิ้นส่วนได้ตามสินค้า พร้อมถุงผ้าดิบเข้าชุด</p>
+                        </div>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs line-through text-white/40">320฿</span>
+                                <p class="text-xl font-black text-[#f2c6a0]">249 บาท / กล่อง</p>
+                            </div>
+                            <button onclick="selectPackage('Heritage Custom Box (249 บาท/กล่อง)')"
+                                    class="bg-[#4f6d52] hover:bg-[#5e8062] text-white px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition">
+                                เลือก →
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAND 4: Booking / Registration Form -->
+    <section id="booking" class="py-16 md:py-24 bg-[#faf6f0]">
+        <div class="max-w-3xl mx-auto px-5 sm:px-8">
+            <div class="bg-[#fffdf9] border border-[#e6dccb] rounded-3xl p-6 sm:p-10 shadow-sm">
+                <div class="mb-8">
+                    <p class="text-xs uppercase tracking-[0.2em] text-[#4f6d52] font-bold">RESERVATION &amp; QUOTE</p>
+                    <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-[#261914] mt-1">
+                        จอง / สมัครแพ็กเกจกล่องของขวัญ
+                    </h2>
+                    <p class="text-sm text-[#6b5646] mt-2">กรอกข้อมูลเพื่อจองคิวผลิตหรือสมัครรับใบเสนอราคาและตัวอย่างกล่อง</p>
+                </div>
+
+                <form id="bookingForm" class="space-y-5" novalidate>
+                    <div>
+                        <label for="fullName" class="block text-sm font-semibold mb-1">ชื่อ - นามสกุล <span class="text-red-600">*</span></label>
+                        <input type="text" id="fullName" required placeholder="เช่น นางสาวศศิวิมล จีนกลาง"
+                               class="w-full px-4 py-3 rounded-xl border border-[#d6c3ab] bg-[#faf6f0] focus:ring-2 focus:ring-[#4f6d52] outline-none">
+                        <p id="nameError" class="text-red-600 text-xs mt-1 hidden">กรุณากรอกชื่อ-นามสกุลของคุณ</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="phone" class="block text-sm font-semibold mb-1">เบอร์โทรศัพท์ (10 หลัก) <span class="text-red-600">*</span></label>
+                            <input type="tel" id="phone" required placeholder="08XXXXXXXX" maxlength="10"
+                                   class="w-full px-4 py-3 rounded-xl border border-[#d6c3ab] bg-[#faf6f0] focus:ring-2 focus:ring-[#4f6d52] outline-none">
+                            <p id="phoneError" class="text-red-600 text-xs mt-1 hidden">กรุณากรอกเบอร์โทรศัพท์ตัวเลข 10 หลักให้ถูกต้อง</p>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-semibold mb-1">อีเมล <span class="text-red-600">*</span></label>
+                            <input type="email" id="email" required placeholder="example@email.com"
+                                   class="w-full px-4 py-3 rounded-xl border border-[#d6c3ab] bg-[#faf6f0] focus:ring-2 focus:ring-[#4f6d52] outline-none">
+                            <p id="emailError" class="text-red-600 text-xs mt-1 hidden">กรุณากรอกรูปแบบอีเมลให้ถูกต้อง</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="packageType" class="block text-sm font-semibold mb-1">ประเภทแพ็กเกจ <span class="text-red-600">*</span></label>
+                        <select id="packageType" required
+                                class="w-full px-4 py-3 rounded-xl border border-[#d6c3ab] bg-[#faf6f0] focus:ring-2 focus:ring-[#4f6d52] outline-none">
+                            <option value="">-- กรุณาเลือกแพ็กเกจ --</option>
+                            <option value="Warm Kraft Starter (89 บาท/กล่อง)">Warm Kraft Starter (89 บาท/กล่อง)</option>
+                            <option value="Botanical Festive Set (159 บาท/กล่อง)">Botanical Festive Set (159 บาท/กล่อง)</option>
+                            <option value="Heritage Custom Box (249 บาท/กล่อง)">Heritage Custom Box (249 บาท/กล่อง)</option>
+                        </select>
+                        <p id="packageError" class="text-red-600 text-xs mt-1 hidden">กรุณาเลือกประเภทแพ็กเกจ</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="pickupDate" class="block text-sm font-semibold mb-1">วันที่ต้องการรับ / นัดหมาย <span class="text-red-600">*</span></label>
+                            <input type="date" id="pickupDate" required
+                                   class="w-full px-4 py-3 rounded-xl border border-[#d6c3ab] bg-[#faf6f0] focus:ring-2 focus:ring-[#4f6d52] outline-none">
+                            <p id="dateError" class="text-red-600 text-xs mt-1 hidden">กรุณาเลือกวันที่</p>
+                        </div>
+                        <div>
+                            <label for="pickupTime" class="block text-sm font-semibold mb-1">ช่วงเวลา <span class="text-red-600">*</span></label>
+                            <select id="pickupTime" required
+                                    class="w-full px-4 py-3 rounded-xl border border-[#d6c3ab] bg-[#faf6f0] focus:ring-2 focus:ring-[#4f6d52] outline-none">
+                                <option value="09:00 - 12:00 น.">09:00 - 12:00 น.</option>
+                                <option value="13:00 - 16:00 น.">13:00 - 16:00 น.</option>
+                                <option value="16:30 - 18:30 น.">16:30 - 18:30 น.</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#261914] hover:bg-[#4f6d52] text-[#fff8f0] font-bold py-3.5 rounded-full transition text-sm uppercase tracking-wider">
+                        ยืนยันการจอง / สมัครแพ็กเกจ →
+                    </button>
+                </form>
+
+                <div id="successMessage" class="hidden mt-6 p-5 bg-[#e9f0e7] border border-[#4f6d52] rounded-2xl text-[#243827]">
+                    <p class="font-bold text-base mb-1">บันทึกการจอง/สมัครเรียบร้อยแล้ว!</p>
+                    <p id="summaryText" class="text-sm leading-relaxed"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about" class="bg-[#261914] text-[#e6dccb] py-12 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+            <div>
+                <p class="font-black text-lg text-[#fff8f0]">CRAFTWRAP</p>
+                <p class="text-[#cbbba6] mt-2 leading-relaxed">กล่องของขวัญรีไซเคิลดีไซน์นิตยสาร อบอุ่น เรียบคม และลดขยะบรรจุภัณฑ์ได้จริง</p>
+            </div>
+            <div>
+                <p class="font-bold text-[#fff8f0] mb-2">เมนูลัด</p>
+                <ul class="space-y-1.5 text-[#cbbba6]">
+                    <li><a href="#home" class="hover:text-[#f2c6a0]">หน้าแรก</a></li>
+                    <li><a href="#why" class="hover:text-[#f2c6a0]">จุดเด่น</a></li>
+                    <li><a href="#packages" class="hover:text-[#f2c6a0]">แพ็กเกจ</a></li>
+                    <li><a href="#booking" class="hover:text-[#f2c6a0]">จอง/สมัคร</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="font-bold text-[#fff8f0] mb-2">ติดต่อผู้จัดทำ</p>
+                <p class="text-[#cbbba6]">นางสาวศศิวิมล จีนกลาง (68319100007)</p>
+                <p class="text-[#cbbba6] mt-1">อ.เมือง จ.นครราชสีมา 30000 · โทร 044-000-999</p>
+                <p class="text-[#cbbba6] mt-1">contact@craftwrap-eco.com</p>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 mt-8 pt-6 border-t border-white/10 text-center text-xs text-[#a89684]">
+            © 2026 CraftWrap Recycled Gift Studio · พัฒนาโดย นางสาวศศิวิมล จีนกลาง (68319100007)
+        </div>
+    </footer>
+
+    <!-- Cute Mascot Popup -->
+    <div id="mascot-widget" class="fixed bottom-5 right-5 z-50 flex flex-col items-end space-y-2.5">
+        <div id="mascot-bubble" class="mascot-pop max-w-[270px] bg-[#fffdf9] border-2 border-[#d6c3ab] rounded-2xl shadow-xl p-4 relative text-[#2b1d17]">
+            <button id="mascot-close" aria-label="ปิดป๊อปอัพ" class="absolute top-2 right-2.5 text-[#8a7565] hover:text-[#2b1d17] text-sm font-bold">✕</button>
+            <p class="text-[11px] font-bold text-[#4f6d52] uppercase tracking-wide mb-1">น้องคราฟต์ (Crafty)</p>
+            <p id="mascot-text" class="text-xs sm:text-sm leading-relaxed text-[#5c4838] pr-3">
+                โฉมใหม่สไตล์โปสเตอร์ชัดขึ้นไหมคะ? กดเลือกแพ็กเกจได้เลยค่ะ 🌿
+            </p>
+            <div class="mt-3 flex items-center gap-2">
+                <a href="#booking" class="text-xs bg-[#4f6d52] hover:bg-[#3f5942] text-white px-3 py-1.5 rounded-full font-medium transition">ไปที่ฟอร์มจอง</a>
+                <button id="mascot-next" type="button" class="text-xs bg-[#f3eadc] hover:bg-[#e6dccb] text-[#8a5a36] px-2.5 py-1.5 rounded-full font-medium transition">เปลี่ยนคำทัก</button>
+            </div>
+        </div>
+        <button id="mascot-toggle" type="button" aria-label="เปิดผู้ช่วยน้องคราฟต์" class="mascot-float bg-[#fffdf9] border-2 border-[#4f6d52] rounded-full p-1.5 shadow-lg">
+            <svg width="60" height="60" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="rounded-full">
+                <circle cx="40" cy="40" r="38" fill="#f3eadc"/>
+                <path d="M40 16C45 8 56 10 56 18C48 20 43 19 40 16Z" fill="#4f6d52"/>
+                <rect x="20" y="28" width="40" height="34" rx="9" fill="#c79b6d" stroke="#8a5a36" stroke-width="2.5"/>
+                <rect x="17" y="24" width="46" height="11" rx="5.5" fill="#d9b288" stroke="#8a5a36" stroke-width="2.5"/>
+                <path d="M40 24C36 18 28 19 30 25C32 28 37 27 40 24Z" fill="#4f6d52"/>
+                <path d="M40 24C44 18 52 19 50 25C48 28 43 27 40 24Z" fill="#4f6d52"/>
+                <circle cx="40" cy="26" r="3.5" fill="#3f5942"/>
+                <circle cx="32" cy="45" r="3.3" fill="#2b1d17"/>
+                <circle cx="48" cy="45" r="3.3" fill="#2b1d17"/>
+                <circle cx="31" cy="43.8" r="1.1" fill="#fffdf9"/>
+                <circle cx="47" cy="43.8" r="1.1" fill="#fffdf9"/>
+                <ellipse cx="26.5" cy="49" rx="3.5" ry="2" fill="#e59887" opacity="0.7"/>
+                <ellipse cx="53.5" cy="49" rx="3.5" ry="2" fill="#e59887" opacity="0.7"/>
+                <path d="M36 50.5C37.5 53 42.5 53 44 50.5" stroke="#2b1d17" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        const mascotBubble = document.getElementById('mascot-bubble');
+        const mascotToggle = document.getElementById('mascot-toggle');
+        const mascotClose = document.getElementById('mascot-close');
+        const mascotNext = document.getElementById('mascot-next');
+        const mascotText = document.getElementById('mascot-text');
+        const messages = [
+            'โฉมใหม่สไตล์โปสเตอร์ชัดขึ้นไหมคะ? กดเลือกแพ็กเกจได้เลยค่ะ 🌿',
+            'Botanical Festive Set มีโบว์ผ้าฝ้ายทอมือ เหมาะกับของขวัญเทศกาลสุด ๆ 🎁',
+            'Heritage Custom Box ออกแบบโลโก้ฟรีสำหรับองค์กรด้วยนะคะ ✨'
+        ];
+        let idx = 0;
+        function showMascot(msg) {
+            mascotBubble.classList.remove('hidden', 'mascot-pop');
+            void mascotBubble.offsetWidth;
+            mascotBubble.classList.add('mascot-pop');
+            if (msg) mascotText.textContent = msg;
+        }
+        mascotToggle.addEventListener('click', () => mascotBubble.classList.contains('hidden') ? showMascot(messages[idx]) : mascotBubble.classList.add('hidden'));
+        mascotClose.addEventListener('click', () => mascotBubble.classList.add('hidden'));
+        mascotNext.addEventListener('click', () => { idx = (idx + 1) % messages.length; showMascot(messages[idx]); });
+        setTimeout(() => showMascot(messages[0]), 1200);
+
+        function selectPackage(name) {
+            document.getElementById('packageType').value = name;
+            showMascot(`เลือก "${name}" ให้แล้วน้า กรอกวันเวลาด้านล่างได้เลยค่ะ 💚`);
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let valid = true;
+            const name = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const pkg = document.getElementById('packageType').value;
+            const date = document.getElementById('pickupDate').value;
+            const time = document.getElementById('pickupTime').value;
+
+            const toggleErr = (id, cond) => {
+                document.getElementById(id).classList.toggle('hidden', cond);
+                if (!cond) valid = false;
+            };
+            toggleErr('nameError', name !== '');
+            toggleErr('phoneError', /^[0-9]{10}$/.test(phone));
+            toggleErr('emailError', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+            toggleErr('packageError', pkg !== '');
+            toggleErr('dateError', date !== '');
+
+            if (valid) {
+                const code = 'CW-' + Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('summaryText').innerHTML =
+                    `<strong>รหัสอ้างอิง:</strong> ${code}<br><strong>ผู้จอง/ผู้สมัคร:</strong> ${name} (${phone})<br><strong>แพ็กเกจ:</strong> ${pkg}<br><strong>วันและเวลา:</strong> ${date} เวลา ${time}<br><em>ส่งรายละเอียดไปยัง ${email} แล้ว</em>`;
+                document.getElementById('successMessage').classList.remove('hidden');
+                showMascot(`บันทึกคิว ${code} เรียบร้อย ขอบคุณที่รักษ์โลกนะคะ 🎉`);
+                this.reset();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เข้าสู่ระบบ | ผ้าวน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages/auth.css">
+</head>
+<body data-root="../" data-active="login">
+  <div id="app-header"></div>
+  <div id="app-sidebar"></div>
+
+  <main class="main">
+    <section class="auth">
+      <h1>เข้าสู่ระบบ</h1>
+      <p>เพื่อลงขาย บันทึกสินค้า และแชทกับผู้ขาย</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">อีเมล</label>
+          <input id="email" type="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="pw">รหัสผ่าน</label>
+          <input id="pw" type="password" required autocomplete="current-password">
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">เข้าสู่ระบบ</button>
+      </form>
+      <p class="auth__switch">ยังไม่มีบัญชี? <a href="#">สมัครสมาชิก</a></p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/pages/login.js"></script>
+</body>
+</html>
