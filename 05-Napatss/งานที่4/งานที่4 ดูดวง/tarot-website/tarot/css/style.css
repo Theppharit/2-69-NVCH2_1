@@ -65,3 +65,5 @@ h1{background:linear-gradient(100deg,#e8c56a 30%,#fff 50%,#e8c56a 70%) 0/250% 10
 @keyframes burst{to{translate:var(--x) var(--y);scale:.2;opacity:0}}
 .meteor{position:fixed;top:0;width:140px;height:2px;background:linear-gradient(90deg,transparent,#fff);rotate:135deg;opacity:0;pointer-events:none;animation:fall 8s ease-in infinite}
 @keyframes fall{0%{opacity:1;translate:0 0}15%,100%{opacity:0;translate:-45vw 45vw}}
+.summary{background:var(--panel);border:2px solid var(--gold);border-radius:12px;padding:4px 20px;margin:24px 0;box-shadow:0 0 30px #e8c56a55}
+.summary h2{margin-top:16px}
