@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>อัปโหลด | ดูเพลิน</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&family=Chonburi&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="upload">
+<main>
+<h1>อัปโหลดคลิป</h1><form id="form" class="panel"><label>ไฟล์วิดีโอ<input type="file" accept="video/*" required></label><video id="preview" controls hidden></video><label>ชื่อคลิป<input required></label><label>รายละเอียด<textarea rows="4"></textarea></label><label>หมวดหมู่<select id="cat"></select></label><button>เผยแพร่</button><p id="msg" role="status"></p></form>
+</main>
+<script src="js/data.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages/upload.js"></script>
+</body>
+</html>
