@@ -1,0 +1,7 @@
+@media (max-width:980px){.hero-grid,.detail-top,.two{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.section{padding:64px 0}}
+@media (max-width:720px){
+ .burger{display:flex}
+ .nav{position:absolute;left:0;right:0;top:72px;flex-direction:column;background:rgba(247,243,234,.97);padding:12px 24px 20px;box-shadow:0 20px 30px -20px rgba(0,0,0,.3);clip-path:inset(0 0 100% 0);opacity:0;transition:clip-path .35s,opacity .35s;pointer-events:none}
+ .nav-open .nav{clip-path:inset(0);opacity:1;pointer-events:auto}
+ .form-grid{grid-template-columns:1fr}.v3d-canvas{height:380px}.cta{padding:36px 20px}.spec{grid-template-columns:1fr}
+}
