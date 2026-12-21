@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveTH | สมัครพาร์ทเนอร์คนขับรถยนต์ ขับรถสร้างรายได้ อิสระที่คุณกำหนดเองได้</title>
+    
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#00B14F',
+                            dark: '#009442',
+                            light: '#E6F7ED',
+                            hover: '#008c3e'
+                        },
+                        dark: {
+                            900: '#111827',
+                            800: '#1F2937',
+                            700: '#374151',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #00B14F;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 6px rgba(0, 177, 79, 0.4);
+            border: 3px solid #ffffff;
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #E5E7EB;
+            border-radius: 9999px;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+        
+        /* Custom Checkbox */
+        .custom-checkbox:checked + div {
+            background-color: #00B14F;
+            border-color: #00B14F;
+        }
+        .custom-checkbox:checked + div svg {
+            display: block;
+        }
+        .custom-checkbox:checked ~ span {
+            color: #6B7280;
+            text-decoration: line-through;
+        }
+        
+        /* FAQ Accordion Transition */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            opacity: 0;
+        }
+        .faq-item.active .faq-content {
+            max-height: 300px;
+            opacity: 1;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-dark-800 antialiased selection:bg-brand selection:text-white">
+
+    <!-- 1. Header / Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 bg-brand rounded-xl flex items-center justify-center text-white shadow-md group-hover:bg-brand-dark transition">
+                        <i data-lucide="car-front" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight text-dark-900">Drive<span class="text-brand">TH</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#benefits" class="text-sm font-medium text-gray-600 hover:text-brand transition">สิทธิประโยชน์</a>
+                    <a href="#calculator" class="text-sm font-medium text-gray-600 hover:text-brand transition">คำนวณรายได้</a>
+                    <a href="#requirements" class="text-sm font-medium text-gray-600 hover:text-brand transition">คุณสมบัติและเอกสาร</a>
+                    <a href="#steps" class="text-sm font-medium text-gray-600 hover:text-brand transition">ขั้นตอนสมัคร</a>
+                    <a href="#faq" class="text-sm font-medium text-gray-600 hover:text-brand transition">คำถามที่พบบ่อย</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Trigger -->
+                <div class="flex items-center gap-3">
+                    <a href="#register" class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold text-white bg-brand hover:bg-brand-dark rounded-full shadow-md shadow-brand/20 transition transform hover:-translate-y-0.5">
+                        สมัครเลย
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-gray-600 hover:bg-gray-100 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#benefits" class="block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:bg-brand-light hover:text-brand">สิทธิประโยชน์</a>
+            <a href="#calculator" class="block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:bg-brand-light hover:text-brand">คำนวณรายได้</a>
+            <a href="#requirements" class="block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:bg-brand-light hover:text-brand">คุณสมบัติและเอกสาร</a>
+            <a href="#steps" class="block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:bg-brand-light hover:text-brand">ขั้นตอนสมัคร</a>
+            <a href="#faq" class="block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:bg-brand-light hover:text-brand">คำถามที่พบบ่อย</a>
+            <a href="#register" class="block w-full text-center mt-4 px-6 py-3 text-base font-semibold text-white bg-brand hover:bg-brand-dark rounded-xl shadow-md">
+                สมัครเลย
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section & Quick Registration Form -->
+    <section id="register" class="relative bg-dark-900 overflow-hidden">
+        <!-- Decorative Background Pattern -->
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-brand blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-emerald-600 blur-3xl"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 text-white space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-sm font-medium text-emerald-300">
+                        <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
+                        เปิดรับสมัครพาร์ทเนอร์คนขับทั่วประเทศ 2026
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+                        ขับรถสร้างรายได้ <br>
+                        <span class="text-brand">อิสระที่คุณกำหนดเองได้</span>
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-gray-300 max-w-xl font-light leading-relaxed">
+                        เปลี่ยนเวลาว่างและรถยนต์ของคุณให้เป็นรายได้มั่นคงกับ DriveTH เลือกเวลาขับได้เอง รับเงินไว พร้อมสิทธิประโยชน์และอินเซนทีฟสุดคุ้มทุกสัปดาห์
+                    </p>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 max-w-lg border-t border-white/10">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-white">50,000+</div>
+                            <div class="text-xs sm:text-sm text-gray-400">พาร์ทเนอร์คนขับ</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-brand">฿25,000+</div>
+                            <div class="text-xs sm:text-sm text-gray-400">รายได้เฉลี่ย/เดือน</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-white">24 ชม.</div>
+                            <div class="text-xs sm:text-sm text-gray-400">ศูนย์ช่วยเหลือคนขับ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Registration Form Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-gray-100">
+                        <div id="form-container">
+                            <h2 class="text-2xl font-bold text-dark-900 mb-1">ลงทะเบียนสมัครขับด่วน</h2>
+                            <p class="text-sm text-gray-500 mb-6">กรอกข้อมูลเบื้องต้นเพื่อให้ทีมงานติดต่อกลับภายใน 24 ชม.</p>
+
+                            <form id="driver-register-form" class="space-y-4">
+                                <div>
+                                    <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1">ชื่อ-นามสกุล <span class="text-red-500">*</span></label>
+                                    <div class="relative">
+                                        <i data-lucide="user" class="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5"></i>
+                                        <input type="text" id="fullName" required placeholder="เช่น สมชาย ใจดี"
+                                            class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">เบอร์โทรศัพท์ <span class="text-red-500">*</span></label>
+                                        <div class="relative">
+                                            <i data-lucide="phone" class="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5"></i>
+                                            <input type="tel" id="phone" required pattern="[0-9]{9,10}" placeholder="08X-XXX-XXXX"
+                                                class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">อีเมล <span class="text-red-500">*</span></label>
+                                        <div class="relative">
+                                            <i data-lucide="mail" class="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5"></i>
+                                            <input type="email" id="email" required placeholder="name@example.com"
+                                                class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="province" class="block text-sm font-medium text-gray-700 mb-1">จังหวัดที่ต้องการขับ <span class="text-red-500">*</span></label>
+                                    <div class="relative">
+                                        <i data-lucide="map-pin" class="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5"></i>
+                                        <select id="province" required
+                                            class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition appearance-none">
+                                            <option value="" disabled selected>เลือกจังหวัด</option>
+                                            <option value="กรุงเทพฯ และปริมณฑล">กรุงเทพฯ และปริมณฑล</option>
+                                            <option value="นครราชสีมา">นครราชสีมา</option>
+                                            <option value="เชียงใหม่">เชียงใหม่</option>
+                                            <option value="ขอนแก่น">ขอนแก่น</option>
+                                            <option value="ภูเก็ต">ภูเก็ต</option>
+                                            <option value="ชลบุรี">ชลบุรี (พัทยา)</option>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 absolute right-3.5 top-3.5 pointer-events-none"></i>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="carType" class="block text-sm font-medium text-gray-700 mb-1">ประเภทรถที่มี <span class="text-red-500">*</span></label>
+                                    <div class="relative">
+                                        <i data-lucide="car" class="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5"></i>
+                                        <select id="carType" required
+                                            class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition appearance-none">
+                                            <option value="" disabled selected>เลือกประเภทรถ</option>
+                                            <option value="รถยนต์ส่วนบุคคล">รถยนต์ส่วนบุคคล (Eco / Sedan / SUV)</option>
+                                            <option value="รถไฟฟ้า EV">รถไฟฟ้า EV</option>
+                                            <option value="ไม่มีรถ (สนใจรถเช่า)">ไม่มีรถส่วนตัว (สนใจโปรแกรมรถเช่า)</option>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 absolute right-3.5 top-3.5 pointer-events-none"></i>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-2 pt-1">
+                                    <input type="checkbox" id="consent" required class="mt-1 rounded text-brand focus:ring-brand">
+                                    <label for="consent" class="text-xs text-gray-500 leading-relaxed">
+                                        ข้าพเจ้ายินยอมให้ DriveTH เก็บรวบรวมและใช้ข้อมูลส่วนบุคคลเพื่อการติดต่อกลับและดำเนินการสมัครเป็นพาร์ทเนอร์คนขับตาม<a href="#" class="text-brand hover:underline">นโยบายความเป็นส่วนตัว</a>
+                                    </label>
+                                </div>
+
+                                <button type="submit"
+                                    class="w-full py-3.5 px-6 bg-brand hover:bg-brand-dark text-white font-semibold rounded-xl shadow-lg shadow-brand/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-base">
+                                    <span>ส่งข้อมูลสมัคร</span>
+                                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Interactive Success State (Hidden initially) -->
+                        <div id="success-container" class="hidden text-center py-6 space-y-4">
+                            <div class="w-20 h-20 bg-brand-light text-brand rounded-full flex items-center justify-center mx-auto animate-bounce">
+                                <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-dark-900">ส่งข้อมูลสมัครเรียบร้อย!</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                ขอบคุณคุณ <span id="confirm-name" class="font-semibold text-dark-900"></span> ที่สนใจร่วมเป็นพาร์ทเนอร์กับ DriveTH
+                            </p>
+                            <div class="bg-gray-50 rounded-2xl p-4 text-left text-sm space-y-2 border border-gray-100">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">เลขที่ใบสมัคร:</span>
+                                    <span id="confirm-ref" class="font-mono font-semibold text-brand">DTH-88421</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">พื้นที่ขับขี่:</span>
+                                    <span id="confirm-province" class="font-medium text-dark-900"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">ประเภทรถ:</span>
+                                    <span id="confirm-car" class="font-medium text-dark-900"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">สถานะ:</span>
+                                    <span class="inline-flex items-center gap-1.5 text-emerald-700 font-medium bg-emerald-50 px-2.5 py-0.5 rounded-full text-xs">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> รอเจ้าหน้าที่ติดต่อกลับ
+                                    </span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-500">ทีมงานจะติดต่อกลับทางเบอร์โทรศัพท์และส่งลิงก์อัปโหลดเอกสารไปยังอีเมลของคุณภายใน 24 ชั่วโมง</p>
+                            <button id="reset-form-btn" class="mt-2 inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-brand bg-brand-light hover:bg-emerald-100 rounded-xl transition">
+                                ส่งใบสมัครเพิ่มเติม
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Why Drive With Us (Benefits) -->
+    <section id="benefits" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-brand font-semibold text-sm uppercase tracking-wider">Why DriveTH?</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-dark-900 mt-2 mb-4">จุดเด่นและสิทธิประโยชน์ที่เหนือกว่า</h2>
+                <p class="text-gray-600">เราออกแบบระบบและสวัสดิการเพื่อสนับสนุนให้พาร์ทเนอร์คนขับทุกคนทำงานได้อย่างมั่นคง ปลอดภัย และคุ้มค่าที่สุด</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- Card 1 -->
+                <div class="group bg-gray-50 hover:bg-white rounded-3xl p-7 border border-gray-100 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/5 transition duration-300">
+                    <div class="w-14 h-14 bg-brand-light text-brand rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition duration-300">
+                        <i data-lucide="clock" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark-900 mb-3">เวลาทำงานยืดหยุ่น</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        เป็นเจ้านายตัวเองได้เต็มที่ จะขับเป็นอาชีพหลักหรืออาชีพเสริมหลังเลิกงานก็ได้ เปิด-ปิดระบบรับงานได้ทุกเมื่อตามใจคุณ
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group bg-gray-50 hover:bg-white rounded-3xl p-7 border border-gray-100 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/5 transition duration-300">
+                    <div class="w-14 h-14 bg-brand-light text-brand rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition duration-300">
+                        <i data-lucide="wallet" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark-900 mb-3">รายได้มั่นคง + อินเซนทีฟ</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        รับเงินค่าโดยสารทันทีผ่านกระเป๋าเงินในแอป พร้อมโบนัสพิเศษในช่วงเวลาเร่งด่วน (Peak Hour) และรางวัลภารกิจรายสัปดาห์
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group bg-gray-50 hover:bg-white rounded-3xl p-7 border border-gray-100 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/5 transition duration-300">
+                    <div class="w-14 h-14 bg-brand-light text-brand rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition duration-300">
+                        <i data-lucide="fuel" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark-900 mb-3">ส่วนลดค่าน้ำมัน & ดูแลรถ</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        รับสิทธิ์ส่วนลดค่าน้ำมันสูงสุด 2 บาท/ลิตร ค่าชาร์จรถไฟฟ้า EV และส่วนลดศูนย์บริการเปลี่ยนถ่ายน้ำมันเครื่องและยางรถยนต์
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group bg-gray-50 hover:bg-white rounded-3xl p-7 border border-gray-100 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/5 transition duration-300">
+                    <div class="w-14 h-14 bg-brand-light text-brand rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition duration-300">
+                        <i data-lucide="shield-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark-900 mb-3">ความปลอดภัย & ประกันภัย</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        อุ่นใจทุกการเดินทางด้วยประกันอุบัติเหตุฟรีระหว่างรับงาน ปุ่มฉุกเฉิน SOS ในแอป และทีมดูแลความปลอดภัยตลอด 24 ชม.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Interactive Earnings Calculator -->
+    <section id="calculator" class="py-16 lg:py-24 bg-gray-50 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand font-semibold text-sm uppercase tracking-wider">Earnings Calculator</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-dark-900 mt-2 mb-4">ลองคำนวณรายได้ของคุณ</h2>
+                <p class="text-gray-600">ปรับเปลี่ยนจังหวัด ประเภทรถ และเวลาขับ เพื่อดูประมาณการรายได้ที่คุณจะได้รับเบื้องต้น</p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Controls -->
+                    <div class="lg:col-span-7 p-6 sm:p-10 space-y-8">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="calc-province" class="block text-sm font-semibold text-dark-900 mb-2">พื้นที่ขับขี่</label>
+                                <select id="calc-province" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none">
+                                    <option value="230">กรุงเทพฯ และปริมณฑล</option>
+                                    <option value="220">ภูเก็ต</option>
+                                    <option value="200">ชลบุรี (พัทยา)</option>
+                                    <option value="185">เชียงใหม่</option>
+                                    <option value="175" selected>นครราชสีมา</option>
+                                    <option value="170">ขอนแก่น</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="calc-car" class="block text-sm font-semibold text-dark-900 mb-2">ประเภทรถยนต์</label>
+                                <select id="calc-car" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none">
+                                    <option value="1.0">รถยนต์ส่วนบุคคล (Eco/Sedan)</option>
+                                    <option value="1.15">รถไฟฟ้า EV (ประหยัดต้นทุนเพิ่ม)</option>
+                                    <option value="1.25">รถขนาดใหญ่ (SUV / 6 ที่นั่ง)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Days Slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <label for="calc-days" class="text-sm font-semibold text-dark-900">จำนวนวันที่ขับต่อสัปดาห์</label>
+                                <span class="px-3 py-1 bg-brand-light text-brand font-bold rounded-lg text-sm"><span id="days-display">5</span> วัน/สัปดาห์</span>
+                            </div>
+                            <input type="range" id="calc-days" min="1" max="7" value="5" step="1">
+                            <div class="flex justify-between text-xs text-gray-400 mt-2">
+                                <span>1 วัน</span>
+                                <span>4 วัน</span>
+                                <span>7 วัน</span>
+                            </div>
+                        </div>
+
+                        <!-- Hours Slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <label for="calc-hours" class="text-sm font-semibold text-dark-900">จำนวนชั่วโมงที่ขับต่อวัน</label>
+                                <span class="px-3 py-1 bg-brand-light text-brand font-bold rounded-lg text-sm"><span id="hours-display">6</span> ชม./วัน</span>
+                            </div>
+                            <input type="range" id="calc-hours" min="2" max="12" value="6" step="1">
+                            <div class="flex justify-between text-xs text-gray-400 mt-2">
+                                <span>2 ชม. (เสริม)</span>
+                                <span>6 ชม.</span>
+                                <span>12 ชม. (เต็มเวลา)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result Panel -->
+                    <div class="lg:col-span-5 bg-dark-900 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -bottom-16 -right-16 w-48 h-48 bg-brand/20 rounded-full blur-2xl"></div>
+                        
+                        <div class="relative z-10 space-y-6">
+                            <div>
+                                <p class="text-gray-400 text-sm mb-1">รายได้ประมาณการต่อสัปดาห์</p>
+                                <div class="text-4xl sm:text-5xl font-bold text-white tracking-tight">
+                                    ฿<span id="weekly-earnings">5,250</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-6 border-t border-white/10">
+                                <p class="text-gray-400 text-sm mb-1">รายได้ประมาณการต่อเดือน</p>
+                                <div class="text-3xl sm:text-4xl font-bold text-brand tracking-tight">
+                                    ฿<span id="monthly-earnings">22,500</span>
+                                </div>
+                                <p id="incentive-badge" class="inline-flex items-center gap-1.5 mt-3 px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded-full text-xs font-medium">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                    รวมโบนัสอินเซนทีฟเบื้องต้นแล้ว
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 mt-8 pt-6 border-t border-white/10 space-y-4">
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                *ตัวเลขนี้เป็นการประมาณการเบื้องต้นก่อนหักค่าเชื้อเพลิงและค่าบริการ รายได้จริงขึ้นอยู่กับจำนวนงาน ช่วงเวลาที่ขับ และพื้นที่ให้บริการ
+                            </p>
+                            <a href="#register" class="block w-full text-center py-3 bg-brand hover:bg-brand-dark text-white font-semibold rounded-xl transition shadow-lg">
+                                เริ่มสร้างรายได้ตอนนี้
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Requirements & Document Checklist -->
+    <section id="requirements" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-brand font-semibold text-sm uppercase tracking-wider">Requirements</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-dark-900 mt-2 mb-4">คุณสมบัติและเอกสารที่ต้องใช้</h2>
+                <p class="text-gray-600">สามารถกดติ๊กที่รายการด้านล่างเพื่อเช็กความพร้อมของคุณก่อนเริ่มกรอกใบสมัคร</p>
+            </div>
+
+            <!-- Interactive Progress Bar -->
+            <div class="max-w-3xl mx-auto mb-10 bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                <div class="flex justify-between items-center text-sm mb-2">
+                    <span class="font-semibold text-dark-900">ความพร้อมเอกสารของคุณ</span>
+                    <span class="font-bold text-brand"><span id="checklist-count">0</span> / 11 รายการ (<span id="checklist-percent">0</span>%)</span>
+                </div>
+                <div class="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+                    <div id="checklist-bar" class="h-full bg-brand rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8" role="tablist">
+                <button class="req-tab active px-5 py-2.5 rounded-full text-sm font-semibold bg-brand text-white shadow-md transition" data-target="tab-driver">
+                    คุณสมบัติคนขับ
+                </button>
+                <button class="req-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition" data-target="tab-driver-docs">
+                    เอกสารสำหรับคนขับ
+                </button>
+                <button class="req-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition" data-target="tab-car-docs">
+                    เอกสารสำหรับรถยนต์
+                </button>
+            </div>
+
+            <!-- Tabs Content Container -->
+            <div class="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm">
+                <!-- Tab 1: คุณสมบัติคนขับ -->
+                <div id="tab-driver" class="req-panel space-y-4">
+                    <h3 class="text-lg font-bold text-dark-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="user-check" class="w-5 h-5 text-brand"></i> คุณสมบัติผู้สมัครพาร์ทเนอร์คนขับ
+                    </h3>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition">
+                            <svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span class="text-sm sm:text-base text-gray-700">มีสัญชาติไทย อายุระหว่าง 18 - 70 ปีบริบูรณ์</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition">
+                            <svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span class="text-sm sm:text-base text-gray-700">มีสมาร์ทโฟน (iOS หรือ Android) ที่รองรับอินเทอร์เน็ตและ GPS</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition">
+                            <svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span class="text-sm sm:text-base text-gray-700">ไม่มีประวัติอาชญากรรมร้ายแรง และไม่เคยถูกตัดสิทธิ์จากระบบ</span>
+                    </label>
+                </div>
+
+                <!-- Tab 2: เอกสารสำหรับคนขับ -->
+                <div id="tab-driver-docs" class="req-panel hidden space-y-4">
+                    <h3 class="text-lg font-bold text-dark-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-5 h-5 text-brand"></i> เอกสารสำหรับคนขับ (ถ่ายรูปชัดเจน)
+                    </h3>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition">
+                            <svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span class="text-sm sm:text-base text-gray-700">บัตรประจำตัวประชาชนตัวจริง (ยังไม่หมดอายุ)</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition">
+                            <svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span class="text-sm sm:text-base text-gray-700">ใบอนุญาตขับขี่รถยนต์ส่วนบุคคล หรือสาธารณะ (ไม่หมดอายุ)</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition">
+                            <svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span class="text-sm sm:text-base text-gray-700">หน้าสมุดบัญชีธนาคาร (สำหรับรับโอนเงินค่าโดยสาร ชื่อตรงกับผู้สมัคร)</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition">
+                            <svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span class="text-sm sm:text-base text-gray-700">รูปถ่ายหน้าตรง (ไม่สวมหมวก ไม่สวมแว่นตาดำ พื้นหลังเรียบ)</span>
+                    </label>
+                </div>
+
+                <!-- Tab 3: เอกสารสำหรับรถยนต์ -->
+                <div id="tab-car-docs" class="req-panel hidden space-y-4">
+                    <h3 class="text-lg font-bold text-dark-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="car" class="w-5 h-5 text-brand"></i> เอกสารสำหรับรถยนต์
+                    </h3>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition">
+                            <svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span class="text-sm sm:text-base text-gray-700">สำเนารายการจดทะเบียนรถยนต์ (เล่มทะเบียนหน้าที่มีชื่อผู้ถือกรรมสิทธิ์)</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition">
+                            <svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span class="text-sm sm:text-base text-gray-700">ป้ายภาษีรถยนต์ประจำปี (ยังไม่หมดอายุ)</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition">
+                            <svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span class="text-sm sm:text-base text-gray-700">กรมธรรม์ประกันภัยรถยนต์ภาคสมัครใจ (ชั้น 1, 2+ หรือ 3+ ที่ยังไม่หมดอายุ)</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition">
+                        <input type="checkbox" class="custom-checkbox checklist-item sr-only">
+                        <div class="w-5 h-5 mt-0.5 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 transition">
+                            <svg class="w-3.5 h-3.5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span class="text-sm sm:text-base text-gray-700">หนังสือยินยอมให้ใช้รถ (กรณีชื่อเจ้าของรถไม่ตรงกับชื่อผู้สมัคร)</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. How to Join (4 Steps) -->
+    <section id="steps" class="py-16 lg:py-24 bg-gray-50 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-brand font-semibold text-sm uppercase tracking-wider">How to Join</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-dark-900 mt-2 mb-4">4 ขั้นตอนง่ายๆ ในการเริ่มขับ</h2>
+                <p class="text-gray-600">สมัครออนไลน์ได้ทั้งหมด ไม่ต้องเดินทางมายื่นเอกสารที่ศูนย์ฯ รวดเร็วภายในไม่กี่วัน</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                <!-- Connector line (desktop) -->
+                <div class="hidden lg:block absolute top-10 left-[12%] right-[12%] h-0.5 bg-gray-200 z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 text-center space-y-4">
+                    <div class="w-20 h-20 mx-auto bg-white border-4 border-brand text-brand rounded-2xl shadow-md flex items-center justify-center text-2xl font-bold">
+                        1
+                    </div>
+                    <h3 class="text-lg font-bold text-dark-900">กรอกใบสมัครออนไลน์</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">กรอกชื่อ เบอร์โทร จังหวัด และประเภทรถผ่านแบบฟอร์มด้านบนใช้เวลาไม่ถึง 2 นาที</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 text-center space-y-4">
+                    <div class="w-20 h-20 mx-auto bg-white border-4 border-brand text-brand rounded-2xl shadow-md flex items-center justify-center text-2xl font-bold">
+                        2
+                    </div>
+                    <h3 class="text-lg font-bold text-dark-900">อัปโหลดเอกสาร</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">ถ่ายรูปเอกสารประจำตัวและเอกสารรถยนต์ที่เตรียมไว้ ส่งผ่านลิงก์ระบบออนไลน์</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 text-center space-y-4">
+                    <div class="w-20 h-20 mx-auto bg-white border-4 border-brand text-brand rounded-2xl shadow-md flex items-center justify-center text-2xl font-bold">
+                        3
+                    </div>
+                    <h3 class="text-lg font-bold text-dark-900">อบรมออนไลน์ & ตรวจประวัติ</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">ดูวิดีโอแนะนำการใช้งานแอป ทำแบบทดสอบสั้นๆ และรอผลตรวจสอบประวัติอาชญากรรม</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative z-10 text-center space-y-4">
+                    <div class="w-20 h-20 mx-auto bg-brand text-white border-4 border-emerald-200 rounded-2xl shadow-lg shadow-brand/30 flex items-center justify-center text-2xl font-bold">
+                        <i data-lucide="check" class="w-9 h-9"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark-900">เปิดระบบเริ่มรับงานได้ทันที</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">รับข้อความยืนยันเปิดบัญชี ดาวน์โหลดแอป DriveTH Driver และเริ่มสร้างรายได้ได้เลย!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FAQ Accordion -->
+    <section id="faq" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-brand font-semibold text-sm uppercase tracking-wider">FAQ</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-dark-900 mt-2 mb-4">คำถามที่พบบ่อย</h2>
+                <p class="text-gray-600">ข้อสงสัยยอดฮิตสำหรับพาร์ทเนอร์คนขับมือใหม่</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="faq-item bg-gray-50 rounded-2xl border border-gray-100 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-semibold text-dark-900 text-base">ไม่มีรถส่วนตัวสมัครได้ไหม?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+                        <p>สามารถสมัครได้ครับ! DriveTH มีโปรแกรม <strong>DriveTH Rental</strong> ร่วมกับพันธมิตรรถเช่าชั้นนำ ทั้งรถยนต์สันดาปและรถไฟฟ้า EV ให้คุณเช่าขับในราคาพิเศษรายวันหรือรายสัปดาห์ พร้อมรวมประกันภัยและค่าบำรุงรักษาเรียบร้อยแล้ว เพียงเลือกตัวเลือก "ไม่มีรถส่วนตัว (สนใจโปรแกรมรถเช่า)" ในแบบฟอร์มสมัคร</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-gray-50 rounded-2xl border border-gray-100 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-semibold text-dark-900 text-base">ต้องมีใบขับขี่สาธารณะหรือไม่?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+                        <p>คุณสามารถใช้ใบขับขี่รถยนต์ส่วนบุคคล (แบบชั่วคราว 2 ปี หรือ 5 ปี) ในการยื่นสมัครเบื้องต้นได้ครับ อย่างไรก็ตาม เพื่อให้ถูกต้องตามกฎระเบียบของกรมการขนส่งทางบกสำหรับการรับส่งผู้โดยสารผ่านแอปพลิเคชัน ทีมงานจะแนะนำขั้นตอนการดำเนินการทำใบขับขี่สาธารณะเพิ่มเติมหลังจากเปิดระบบ</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-gray-50 rounded-2xl border border-gray-100 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-semibold text-dark-900 text-base">ได้รับเงินค่าโดยสารอย่างไร?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+                        <p>กรณีผู้โดยสารจ่ายด้วย <strong>เงินสด</strong> คุณจะได้รับเงินสดทันทีเมื่อจบงาน ส่วนกรณีผู้โดยสารจ่ายผ่าน <strong>บัตรเครดิต/เดบิต หรือ QR PromptPay</strong> ยอดเงินจะถูกโอนเข้ากระเป๋าเงินในแอป (Driver Wallet) ทันที และคุณสามารถกดถอนเข้าบัญชีธนาคารที่ผูกไว้ได้ตลอด 24 ชั่วโมง</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item bg-gray-50 rounded-2xl border border-gray-100 overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
+                        <span class="font-semibold text-dark-900 text-base">รถยนต์อายุไม่เกินกี่ปีจึงจะสมัครได้?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gray-500 transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+                        <p>รถยนต์ต้องเป็นรถ 4 ประตู มีอายุการใช้งานไม่เกิน 9 ปี (นับจากปีที่จดทะเบียน) สภาพตัวถังภายนอกและภายในสะอาดเรียบร้อย เครื่องปรับอากาศเย็นสบาย และผ่านการตรวจสภาพรถตามกฎหมายกำหนด</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer class="bg-dark-900 text-gray-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <a href="#" class="flex items-center gap-2">
+                        <div class="w-9 h-9 bg-brand rounded-xl flex items-center justify-center text-white">
+                            <i data-lucide="car-front" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-white">Drive<span class="text-brand">TH</span></span>
+                    </a>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        แพลตฟอร์มการเดินทางที่มุ่งมั่นสร้างรายได้ที่มั่นคงและยั่งยืนให้กับพาร์ทเนอร์คนขับทั่วประเทศไทย
+                    </p>
+                </div>
+
+                <!-- Help Links -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">เมนูช่วยเหลือ</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#benefits" class="hover:text-brand transition">สิทธิประโยชน์พาร์ทเนอร์</a></li>
+                        <li><a href="#calculator" class="hover:text-brand transition">เครื่องคำนวณรายได้</a></li>
+                        <li><a href="#requirements" class="hover:text-brand transition">คุณสมบัติและเอกสาร</a></li>
+                        <li><a href="#faq" class="hover:text-brand transition">คำถามที่พบบ่อย (FAQ)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Driver Center -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">ศูนย์บริการพาร์ทเนอร์</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand mt-0.5 flex-shrink-0"></i>
+                            <span>สาขากรุงเทพฯ: อาคาร DriveTH Tower ชั้น 12 ถนนพระราม 9</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand mt-0.5 flex-shrink-0"></i>
+                            <span>สาขานครราชสีมา: ถนนมิตรภาพ อ.เมือง จ.นครราชสีมา</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 text-brand flex-shrink-0"></i>
+                            <span>คอลเซ็นเตอร์ 24 ชม.: 02-123-4567</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Hours & Legal -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">เวลาทำการศูนย์บริการ</h4>
+                    <p class="text-sm text-gray-400 mb-4">จันทร์ - เสาร์: 09:00 - 18:00 น.<br>(หยุดวันอาทิตย์และวันหยุดนักขัตฤกษ์)</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand flex items-center justify-center text-white transition">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand flex items-center justify-center text-white transition">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand flex items-center justify-center text-white transition">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 DriveTH Co., Ltd. สงวนลิขสิทธิ์ทั้งหมด</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-gray-300">เงื่อนไขและข้อกำหนด</a>
+                    <a href="#" class="hover:text-gray-300">นโยบายความเป็นส่วนตัว</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactivity -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Quick Registration Form Handling
+        const regForm = document.getElementById('driver-register-form');
+        const formContainer = document.getElementById('form-container');
+        const successContainer = document.getElementById('success-container');
+        const resetFormBtn = document.getElementById('reset-form-btn');
+
+        regForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value.trim();
+            const province = document.getElementById('province').value;
+            const carType = document.getElementById('carType').value;
+
+            // Generate mock reference number
+            const refNum = 'DTH-' + Math.floor(10000 + Math.random() * 90000);
+
+            document.getElementById('confirm-name').textContent = fullName;
+            document.getElementById('confirm-ref').textContent = refNum;
+            document.getElementById('confirm-province').textContent = province;
+            document.getElementById('confirm-car').textContent = carType;
+
+            formContainer.classList.add('hidden');
+            successContainer.classList.remove('hidden');
+        });
+
+        resetFormBtn.addEventListener('click', () => {
+            regForm.reset();
+            successContainer.classList.add('hidden');
+            formContainer.classList.remove('hidden');
+        });
+
+        // 3. Interactive Earnings Calculator
+        const calcProvince = document.getElementById('calc-province');
+        const calcCar = document.getElementById('calc-car');
+        const calcDays = document.getElementById('calc-days');
+        const calcHours = document.getElementById('calc-hours');
+        
+        const daysDisplay = document.getElementById('days-display');
+        const hoursDisplay = document.getElementById('hours-display');
+        const weeklyDisplay = document.getElementById('weekly-earnings');
+        const monthlyDisplay = document.getElementById('monthly-earnings');
+
+        function calculateEarnings() {
+            const baseRatePerHour = parseFloat(calcProvince.value);
+            const carMultiplier = parseFloat(calcCar.value);
+            const days = parseInt(calcDays.value);
+            const hours = parseInt(calcHours.value);
+
+            daysDisplay.textContent = days;
+            hoursDisplay.textContent = hours;
+
+            // Calculate base + simple incentive bonus for >= 30 hrs/week
+            let weeklyHours = days * hours;
+            let incentiveBonus = 0;
+            if (weeklyHours >= 30) {
+                incentiveBonus = 800;
+            } else if (weeklyHours >= 45) {
+                incentiveBonus = 1500;
+            }
+
+            const weeklyEarnings = Math.round((weeklyHours * baseRatePerHour * carMultiplier) + incentiveBonus);
+            const monthlyEarnings = Math.round(weeklyEarnings * 4.28);
+
+            weeklyDisplay.textContent = weeklyEarnings.toLocaleString('th-TH');
+            monthlyDisplay.textContent = monthlyEarnings.toLocaleString('th-TH');
+        }
+
+        [calcProvince, calcCar, calcDays, calcHours].forEach(el => {
+            el.addEventListener('input', calculateEarnings);
+            el.addEventListener('change', calculateEarnings);
+        });
+        // Run once on load
+        calculateEarnings();
+
+        // 4. Requirements Tabs & Interactive Checklist Progress
+        const reqTabs = document.querySelectorAll('.req-tab');
+        const reqPanels = document.querySelectorAll('.req-panel');
+
+        reqTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Reset all tabs
+                reqTabs.forEach(t => {
+                    t.classList.remove('bg-brand', 'text-white', 'shadow-md');
+                    t.classList.add('bg-gray-100', 'text-gray-600');
+                });
+                // Activate clicked tab
+                tab.classList.add('bg-brand', 'text-white', 'shadow-md');
+                tab.classList.remove('bg-gray-100', 'text-gray-600');
+
+                // Show corresponding panel
+                const targetId = tab.getAttribute('data-target');
+                reqPanels.forEach(panel => {
+                    if (panel.id === targetId) {
+                        panel.classList.remove('hidden');
+                    } else {
+                        panel.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        const checklistItems = document.querySelectorAll('.checklist-item');
+        const checklistCount = document.getElementById('checklist-count');
+        const checklistPercent = document.getElementById('checklist-percent');
+        const checklistBar = document.getElementById('checklist-bar');
+
+        function updateChecklistProgress() {
+            const total = checklistItems.length;
+            const checked = document.querySelectorAll('.checklist-item:checked').length;
+            const percent = Math.round((checked / total) * 100);
+
+            checklistCount.textContent = checked;
+            checklistPercent.textContent = percent;
+            checklistBar.style.width = percent + '%';
+        }
+
+        checklistItems.forEach(item => {
+            item.addEventListener('change', updateChecklistProgress);
+        });
+
+        // 5. FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const trigger = item.querySelector('.faq-trigger');
+            trigger.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                // Close all others
+                faqItems.forEach(other => other.classList.remove('active'));
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
