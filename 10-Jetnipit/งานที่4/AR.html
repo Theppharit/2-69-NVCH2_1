@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORDIC HOME AR — ร้านเฟอร์นิเจอร์ออนไลน์พร้อมระบบทดลองวาง WebAR</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt & Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Three.js (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Chart.js for Admin Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', '"Prompt"', 'sans-serif'],
+            display: ['"Prompt"', '"Noto Sans Thai"', 'sans-serif'],
+          },
+          colors: {
+            wood: {
+              100: '#F5EFE6',
+              200: '#E8DCCB',
+              500: '#A47E58',
+              700: '#785A3D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', 'Prompt', sans-serif;
+      background-color: #fafaf9; /* stone-50 */
+      color: #1c1917; /* stone-900 */
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Prompt', 'Noto Sans Thai', sans-serif; }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f5f5f4; }
+    ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+    /* Room background patterns for AR Simulator */
+    .room-living {
+      background:
+        linear-gradient(to bottom, rgba(245,240,234,0.35) 0%, rgba(232,223,212,0.2) 60%, rgba(168,142,115,0.65) 60.5%, rgba(120,96,73,0.85) 100%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 40px, transparent 40px, transparent 80px);
+    }
+    .room-bedroom {
+      background:
+        linear-gradient(to bottom, rgba(235,238,242,0.9) 0%, rgba(220,224,230,0.8) 58%, rgba(196,184,168,0.85) 58.5%, rgba(155,140,122,0.9) 100%);
+    }
+    .room-office {
+      background:
+        linear-gradient(to bottom, rgba(244,244,242,0.95) 0%, rgba(229,227,223,0.9) 62%, rgba(140,136,130,0.85) 62.5%, rgba(92,88,82,0.95) 100%);
+    }
+    canvas { touch-action: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.28s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-stone-50 text-stone-900">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2 rounded-full bg-stone-900 px-5 py-2.5 text-sm font-medium text-white shadow-xl transition-all">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">ดำเนินการเรียบร้อย</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 border-b border-stone-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <!-- Brand Logo -->
+      <button onclick="switchView('storefront')" class="flex items-center gap-2.5 text-left group">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-stone-900 text-white shadow-sm group-hover:bg-wood-700 transition">
+          <i data-lucide="box" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-display text-base sm:text-lg font-bold tracking-tight leading-none">NORDIC HOME <span class="text-wood-500">AR</span></div>
+          <div class="text-[10px] tracking-widest text-stone-400 uppercase mt-0.5">Furniture & WebAR Studio</div>
+        </div>
+      </button>
+
+      <!-- Navigation & Cart -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav class="flex items-center rounded-full bg-stone-100 p-1">
+          <button id="nav-storefront" onclick="switchView('storefront')" class="rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition bg-white text-stone-900 shadow-sm">
+            หน้าร้านค้า
+          </button>
+          <button id="nav-admin" onclick="switchView('admin')" class="rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition text-stone-600 hover:text-stone-900">
+            ระบบจัดการ (Admin)
+          </button>
+        </nav>
+
+        <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3.5 py-2 text-sm font-medium text-stone-800 shadow-sm hover:bg-stone-50 transition">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">ตะกร้า</span>
+          <span id="cart-badge" class="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-stone-900 px-1.5 text-[11px] font-semibold text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1">
+    <!-- ==================== VIEW 1: STOREFRONT ==================== -->
+    <section id="view-storefront" class="animate-fade">
+      <!-- Hero Banner -->
+      <div class="border-b border-stone-200 bg-gradient-to-br from-stone-100 via-wood-100/50 to-white">
+        <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <div class="grid gap-8 lg:grid-cols-12 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 rounded-full border border-wood-200 bg-white px-3 py-1 text-xs font-medium text-wood-700 shadow-sm">
+                <i data-lucide="scan" class="w-3.5 h-3.5"></i>
+                No-App WebAR • หมุนดู 360° และลองวางในห้องจริงได้ทันที
+              </div>
+              <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-stone-900 leading-tight">
+                เฟอร์นิเจอร์สไตล์นอร์ดิก<br class="hidden sm:block" />
+                <span class="text-wood-500">ทดลองวางในบ้านคุณ</span>ก่อนตัดสินใจซื้อ
+              </h1>
+              <p class="max-w-xl text-sm sm:text-base text-stone-600 leading-relaxed">
+                เลือกเปลี่ยนสีและวัสดุแบบ Real-time ดูขนาดจริง 1:1 (กว้าง × ลึก × สูง) พร้อมจำลองวางบนพื้นห้องของคุณผ่านกล้องหรือห้องตัวอย่างได้ทันทีบนทุกอุปกรณ์
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="document.getElementById('catalog-section').scrollIntoView({behavior:'smooth'})" class="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-5 py-3 text-sm font-medium text-white shadow-sm hover:bg-stone-800 transition">
+                  เลือกชมสินค้าทั้งหมด
+                  <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                </button>
+                <button onclick="openProductDetail(products[0].id)" class="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm font-medium text-stone-800 hover:bg-stone-50 transition">
+                  <i data-lucide="cube" class="w-4 h-4 text-wood-500"></i>
+                  ทดลองเปิดโซฟา 3D / AR
+                </button>
+              </div>
+            </div>
+            <div class="lg:col-span-5 hidden lg:grid grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                <div class="text-2xl font-display font-bold text-stone-900">1:1</div>
+                <div class="mt-1 text-xs text-stone-500">สเกลขนาดจริงตามหน่วยเซนติเมตร</div>
+              </div>
+              <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                <div class="text-2xl font-display font-bold text-wood-500">360°</div>
+                <div class="mt-1 text-xs text-stone-500">หมุนและซูมดูรายละเอียดโมเดล 3D</div>
+              </div>
+              <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm col-span-2 flex items-center gap-4">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-wood-100 text-wood-700">
+                  <i data-lucide="camera" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-stone-900">AR Room Preview Simulator</div>
+                  <div class="text-xs text-stone-500">รองรับทั้งกล้องจริง (WebRTC) และภาพห้องตัวอย่าง 3 สไตล์</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catalog Section -->
+      <div id="catalog-section" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <!-- Filters Bar -->
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-8">
+          <div class="flex flex-wrap gap-2" id="category-filters">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="flex items-center gap-3">
+            <label for="price-filter" class="text-xs font-medium text-stone-500 whitespace-nowrap">ช่วงราคา:</label>
+            <select id="price-filter" onchange="renderCatalog()" class="rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-sm text-stone-800 shadow-sm focus:border-stone-900 focus:outline-none">
+              <option value="all">ทั้งหมด</option>
+              <option value="under5000">ต่ำกว่า ฿5,000</option>
+              <option value="5000to15000">฿5,000 – ฿15,000</option>
+              <option value="over15000">มากกว่า ฿15,000</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ADMIN PANEL ==================== -->
+    <section id="view-admin" class="hidden animate-fade">
+      <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 class="font-display text-2xl sm:text-3xl font-semibold text-stone-900">ระบบจัดการร้านค้า & สถิติ WebAR</h1>
+            <p class="text-sm text-stone-500 mt-1">ติดตามจำนวนครั้งที่ลูกค้าทดลองวางสินค้า AR และจัดการรายการสินค้า/ไฟล์โมเดล .glb</p>
+          </div>
+          <button onclick="switchView('storefront')" class="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            กลับหน้าร้านค้า
+          </button>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-stone-500">จำนวนสินค้าทั้งหมด</span>
+              <i data-lucide="package" class="w-4 h-4 text-stone-400"></i>
+            </div>
+            <div id="kpi-products" class="mt-2 font-display text-3xl font-semibold text-stone-900">6</div>
+            <div class="mt-1 text-xs text-emerald-600">รองรับ AR พร้อมใช้งาน</div>
+          </div>
+          <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-stone-500">ยอดทดลองวาง AR (Try-On)</span>
+              <i data-lucide="scan" class="w-4 h-4 text-wood-500"></i>
+            </div>
+            <div id="kpi-ar-count" class="mt-2 font-display text-3xl font-semibold text-stone-900">0</div>
+            <div class="mt-1 text-xs text-stone-500">รวมทุกหมวดหมู่สินค้า</div>
+          </div>
+          <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-stone-500">ยอดขายจำลอง (Checkout)</span>
+              <i data-lucide="banknote" class="w-4 h-4 text-emerald-600"></i>
+            </div>
+            <div id="kpi-sales" class="mt-2 font-display text-3xl font-semibold text-stone-900">฿0</div>
+            <div id="kpi-orders" class="mt-1 text-xs text-stone-500">0 คำสั่งซื้อ</div>
+          </div>
+        </div>
+
+        <!-- Chart + Add Product Form -->
+        <div class="grid gap-6 lg:grid-cols-12">
+          <!-- AR Analytics Chart -->
+          <div class="lg:col-span-7 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+            <h2 class="font-display text-base font-semibold text-stone-900 mb-1">กราฟเปรียบเทียบยอดการกดดู AR รายสินค้า</h2>
+            <p class="text-xs text-stone-500 mb-4">อัปเดตแบบ Real-time เมื่อลูกค้ากด "ทดลองวางในห้องของคุณ"</p>
+            <div class="h-72 relative">
+              <canvas id="arAnalyticsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Add Product Form -->
+          <div class="lg:col-span-5 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+            <h2 class="font-display text-base font-semibold text-stone-900 mb-4">เพิ่มสินค้าเฟอร์นิเจอร์ใหม่</h2>
+            <form id="admin-add-form" onsubmit="handleAddProduct(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-medium text-stone-600 mb-1">ชื่อสินค้า</label>
+                <input id="new-name" required placeholder="เช่น โซฟาผ้าลินิน Oslo" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm focus:border-stone-900 focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-stone-600 mb-1">หมวดหมู่</label>
+                  <select id="new-category" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm bg-white focus:border-stone-900 focus:outline-none">
+                    <option value="โซฟา">โซฟา</option>
+                    <option value="เก้าอี้">เก้าอี้</option>
+                    <option value="โต๊ะ">โต๊ะ</option>
+                    <option value="ตู้">ตู้</option>
+                    <option value="โคมไฟ">โคมไฟ</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-stone-600 mb-1">ราคาเริ่มต้น (บาท)</label>
+                  <input id="new-price" type="number" min="100" required value="9900" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm focus:border-stone-900 focus:outline-none" />
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[11px] font-medium text-stone-600 mb-1">กว้าง (cm)</label>
+                  <input id="new-w" type="number" required value="180" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-stone-600 mb-1">ลึก (cm)</label>
+                  <input id="new-d" type="number" required value="85" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-stone-600 mb-1">สูง (cm)</label>
+                  <input id="new-h" type="number" required value="80" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-stone-600 mb-1">ชื่อสีหลัก (Variant)</label>
+                  <input id="new-color-name" required value="สีไม้โอ๊คธรรมชาติ" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-stone-600 mb-1">เลือกสี 3D</label>
+                  <input id="new-color-hex" type="color" value="#C8B49B" class="h-9 w-full rounded-xl border border-stone-200 p-1 cursor-pointer" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-stone-600 mb-1">แนบไฟล์โมเดล 3D (.glb / .usdz) — ถ้ามี</label>
+                <input id="new-glb" type="file" accept=".glb,.usdz" class="w-full text-xs text-stone-500 file:mr-3 file:rounded-lg file:border-0 file:bg-stone-100 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-stone-700 hover:file:bg-stone-200" />
+              </div>
+              <button type="submit" class="w-full rounded-xl bg-stone-900 py-2.5 text-sm font-medium text-white hover:bg-stone-800 transition">
+                + เพิ่มสินค้าเข้าสู่หน้าร้านค้า
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Products Management Table -->
+        <div class="rounded-2xl border border-stone-200 bg-white shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-stone-200">
+            <h2 class="font-display text-base font-semibold text-stone-900">ตารางจัดการรายการสินค้า</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-stone-50 text-xs text-stone-500 uppercase">
+                <tr>
+                  <th class="px-6 py-3 font-medium">สินค้า</th>
+                  <th class="px-6 py-3 font-medium">หมวดหมู่</th>
+                  <th class="px-6 py-3 font-medium">ขนาด (W×D×H)</th>
+                  <th class="px-6 py-3 font-medium">ราคา</th>
+                  <th class="px-6 py-3 font-medium">AR Try-On</th>
+                  <th class="px-6 py-3 font-medium">สถานะ AR</th>
+                  <th class="px-6 py-3 font-medium text-right">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="admin-table-body" class="divide-y divide-stone-100">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: PRODUCT DETAIL & 3D VIEWER ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-2 sm:p-4 backdrop-blur-sm">
+    <div class="relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl lg:flex-row animate-fade">
+      <!-- Close Button -->
+      <button onclick="closeProductDetail()" class="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-stone-600 shadow-sm hover:bg-stone-100 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Left: 3D Interactive Canvas -->
+      <div class="relative flex-1 bg-stone-100 min-h-[320px] sm:min-h-[420px] lg:min-h-[540px] flex flex-col">
+        <!-- Top Overlay Badges -->
+        <div class="absolute top-3 left-3 right-14 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+          <span id="modal-dim-pill" class="rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-stone-700 shadow-sm backdrop-blur">
+            สเกลจริง 1:1
+          </span>
+          <button onclick="toggleDimensions()" class="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-stone-800 shadow-sm hover:bg-white transition">
+            <i data-lucide="ruler" class="w-3.5 h-3.5"></i>
+            <span id="dim-toggle-label">ซ่อนขนาด</span>
+          </button>
+        </div>
+
+        <!-- Three.js Mount -->
+        <div id="three-container" class="relative w-full h-full flex-1 cursor-grab active:cursor-grabbing overflow-hidden"></div>
+
+        <!-- Dimension Overlay Labels -->
+        <div id="dim-overlay" class="pointer-events-none absolute inset-0 z-10 flex items-end justify-center pb-14">
+          <div class="flex flex-wrap items-center gap-2 rounded-xl bg-stone-900/80 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur">
+            <span>กว้าง: <b id="dim-w">0</b> cm</span>
+            <span class="opacity-40">|</span>
+            <span>ลึก: <b id="dim-d">0</b> cm</span>
+            <span class="opacity-40">|</span>
+            <span>สูง: <b id="dim-h">0</b> cm</span>
+          </div>
+        </div>
+
+        <!-- Bottom Controls Bar -->
+        <div class="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2 pointer-events-none">
+          <span class="rounded-full bg-white/85 px-3 py-1 text-[11px] text-stone-600 shadow-sm backdrop-blur">
+            ลากหมุน 360° • เลื่อนลูกกลิ้งเพื่อซูม
+          </span>
+          <div class="flex items-center gap-1.5 pointer-events-auto">
+            <button onclick="zoom3D(-0.8)" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-stone-700 shadow-sm hover:bg-white" title="ซูมเข้า">
+              <i data-lucide="zoom-in" class="w-4 h-4"></i>
+            </button>
+            <button onclick="zoom3D(0.8)" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-stone-700 shadow-sm hover:bg-white" title="ซูมออก">
+              <i data-lucide="zoom-out" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Product Info & Controls -->
+      <div class="w-full lg:w-[390px] flex flex-col justify-between p-5 sm:p-6 overflow-y-auto max-h-[50vh] lg:max-h-[94vh] bg-white">
+        <div class="space-y-5">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="modal-category" class="text-xs font-medium text-wood-500 uppercase tracking-wider">หมวดหมู่</span>
+              <span id="modal-glb-badge" class="hidden rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700 border border-emerald-200">แนบไฟล์ .glb แล้ว</span>
+            </div>
+            <h2 id="modal-title" class="font-display text-2xl font-semibold text-stone-900 mt-1">ชื่อสินค้า</h2>
+            <div id="modal-price" class="text-2xl font-semibold text-stone-900 mt-2">฿0</div>
+          </div>
+
+          <p id="modal-desc" class="text-sm text-stone-600 leading-relaxed">รายละเอียดสินค้า</p>
+
+          <!-- Real-time Variant Switcher -->
+          <div>
+            <div class="text-xs font-medium text-stone-500 mb-2">
+              สี / วัสดุ: <span id="modal-variant-name" class="text-stone-900 font-semibold">-</span>
+            </div>
+            <div id="modal-variants" class="flex flex-wrap gap-2">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Action Buttons: AR & QR -->
+          <div class="space-y-2.5 pt-2">
+            <button onclick="openARSimulator()" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-stone-900 px-4 py-3 text-sm font-medium text-white hover:bg-stone-800 transition shadow-sm">
+              <i data-lucide="scan" class="w-4 h-4"></i>
+              ทดลองวางในห้องของคุณ (View in your room)
+            </button>
+            <button onclick="openQRPopup()" class="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-4 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-100 transition">
+              <i data-lucide="qr-code" class="w-4 h-4"></i>
+              ส่งเข้ามือถือด้วย QR Code
+            </button>
+          </div>
+        </div>
+
+        <!-- Quantity & Add to Cart -->
+        <div class="pt-5 mt-5 border-t border-stone-100 flex items-center gap-3">
+          <div class="flex items-center rounded-xl border border-stone-200 bg-stone-50">
+            <button onclick="adjustModalQty(-1)" class="px-3 py-2.5 text-stone-600 hover:text-stone-900">-</button>
+            <span id="modal-qty" class="w-8 text-center text-sm font-semibold">1</span>
+            <button onclick="adjustModalQty(1)" class="px-3 py-2.5 text-stone-600 hover:text-stone-900">+</button>
+          </div>
+          <button onclick="addCurrentToCart()" class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-wood-700 px-4 py-2.5 text-sm font-medium text-white hover:bg-wood-500 transition shadow-sm">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            เพิ่มลงตะกร้า
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AR ROOM PREVIEW SIMULATOR ==================== -->
+  <div id="ar-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-2 sm:p-4">
+    <div class="relative flex h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-stone-900 shadow-2xl">
+      <!-- Top AR Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-stone-900/95 px-4 py-3 text-white border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <i data-lucide="scan" class="w-4 h-4 text-emerald-400"></i>
+          <span class="text-sm font-medium">AR Room Preview Simulator</span>
+          <span id="ar-scale-badge" class="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-stone-200">สเกล 1:1</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="setARBackground('living')" class="ar-bg-btn rounded-lg bg-white/15 px-2.5 py-1 text-xs hover:bg-white/25">ห้องนั่งเล่น</button>
+          <button onclick="setARBackground('bedroom')" class="ar-bg-btn rounded-lg bg-white/10 px-2.5 py-1 text-xs hover:bg-white/25">ห้องนอน</button>
+          <button onclick="setARBackground('office')" class="ar-bg-btn rounded-lg bg-white/10 px-2.5 py-1 text-xs hover:bg-white/25">ห้องทำงาน</button>
+          <button onclick="startARCamera()" class="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-medium hover:bg-emerald-500">
+            <i data-lucide="camera" class="w-3.5 h-3.5"></i> เปิดกล้องจริง
+          </button>
+          <button onclick="closeARSimulator()" class="ml-1 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 hover:bg-white/20">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- AR Stage -->
+      <div id="ar-stage" class="relative flex-1 overflow-hidden room-living select-none">
+        <video id="ar-video" autoplay playsinline muted class="hidden absolute inset-0 h-full w-full object-cover"></video>
+
+        <!-- Floor Grid Hint -->
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-black/20 to-transparent flex items-end justify-center pb-4">
+          <span class="rounded-full bg-black/50 px-3 py-1 text-[11px] text-white/90 backdrop-blur">
+            ลากเฟอร์นิเจอร์เพื่อจัดวาง • ใช้แถบด้านล่างปรับขนาด
+          </span>
+        </div>
+
+        <!-- Draggable AR Furniture Item -->
+        <div id="ar-item" class="absolute cursor-move" style="left: 50%; top: 58%; transform: translate(-50%, -50%) scale(1);">
+          <div class="relative flex flex-col items-center">
+            <div id="ar-svg-container" class="drop-shadow-2xl"></div>
+            <div id="ar-item-label" class="mt-1 rounded-full bg-stone-900/80 px-2.5 py-0.5 text-[10px] font-medium text-white whitespace-nowrap backdrop-blur">
+              ขนาด 1:1
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom AR Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-stone-900 px-4 py-3 text-white border-t border-white/10">
+        <div class="flex items-center gap-3 flex-1 min-w-[200px]">
+          <span class="text-xs text-stone-300 whitespace-nowrap">ปรับขนาดในมุมมอง:</span>
+          <input id="ar-scale-slider" type="range" min="0.5" max="1.8" step="0.05" value="1" oninput="updateARScale(this.value)" class="flex-1 accent-wood-500" />
+          <span id="ar-scale-val" class="text-xs font-mono w-10 text-right">100%</span>
+        </div>
+        <button onclick="addCurrentToCart(); closeARSimulator();" class="rounded-xl bg-wood-500 px-4 py-2 text-xs sm:text-sm font-medium text-white hover:bg-wood-700 transition">
+          ถูกใจชิ้นนี้ • เพิ่มลงตะกร้าเลย
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: QR CODE POPUP ==================== -->
+  <div id="qr-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-6 text-center shadow-2xl animate-fade">
+      <div class="flex justify-end">
+        <button onclick="closeQRPopup()" class="rounded-full p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <h3 class="font-display text-lg font-semibold text-stone-900">สแกนเพื่อเปิด AR บนมือถือ</h3>
+      <p id="qr-subtitle" class="mt-1 text-xs text-stone-500"></p>
+      <div id="qr-container" class="mx-auto my-5 flex w-fit items-center justify-center rounded-2xl border border-stone-200 bg-white p-4 shadow-sm"></div>
+      <p class="text-[11px] text-stone-400">เปิดกล้องมือถือ (iOS / Android) แล้วสแกนเพื่อดูสินค้าและสีที่คุณเลือกค้างไว้ได้ทันที</p>
+    </div>
+  </div>
+
+  <!-- ==================== DRAWER: SHOPPING CART ==================== -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 flex h-full w-full max-w-md translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300">
+    <div class="flex items-center justify-between border-b border-stone-200 px-5 py-4">
+      <h2 class="font-display text-lg font-semibold text-stone-900 flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        ตะกร้าสินค้า
+      </h2>
+      <button onclick="toggleCart(false)" class="rounded-full p-1.5 text-stone-500 hover:bg-stone-100">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Rendered by JS -->
+    </div>
+
+    <div class="border-t border-stone-200 bg-stone-50 p-5 space-y-4">
+      <div class="flex items-center justify-between text-base font-semibold text-stone-900">
+        <span>ยอดรวมทั้งหมด</span>
+        <span id="cart-total">฿0</span>
+      </div>
+      <button onclick="handleCheckout()" class="w-full rounded-xl bg-stone-900 py-3 text-sm font-medium text-white hover:bg-stone-800 transition shadow-sm">
+        ดำเนินการสั่งซื้อ (Checkout)
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== MODAL: ORDER CONFIRMATION ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-6 text-center shadow-2xl animate-fade">
+      <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+      </div>
+      <h3 class="font-display text-xl font-semibold text-stone-900">สั่งซื้อเรียบร้อยแล้ว!</h3>
+      <p id="checkout-summary" class="mt-2 text-sm text-stone-600"></p>
+      <p class="mt-1 text-xs text-stone-400">นี่คือระบบจำลองการสั่งซื้อ ยอดขายถูกบันทึกในหน้า Admin เรียบร้อยแล้ว</p>
+      <button onclick="document.getElementById('checkout-modal').classList.add('hidden'); document.getElementById('checkout-modal').classList.remove('flex');" class="mt-5 w-full rounded-xl bg-stone-900 py-2.5 text-sm font-medium text-white hover:bg-stone-800">
+        ตกลง
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-stone-200 bg-white py-6 text-center text-xs text-stone-400">
+    © 2026 NORDIC HOME AR — ร้านเฟอร์นิเจอร์ออนไลน์พร้อมระบบทดลองวาง WebAR ครบวงจร
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // ---------- INITIAL DATA (6 Ready-to-use Nordic Furniture Products) ----------
+    let products = [
+      {
+        id: 'p1',
+        name: 'โซฟาผ้าลินิน Oslo 3 ที่นั่ง',
+        type: 'sofa',
+        category: 'โซฟา',
+        description: 'โซฟาผ้าลินินเกรดพรีเมียมสไตล์นอร์ดิก เบาะนุ่มรองรับสรีระ ขาไม้โอ๊คแท้แข็งแรง เหมาะกับห้องนั่งเล่นสมัยใหม่',
+        dims: { w: 215, d: 92, h: 82 },
+        arEnabled: true,
+        arTryOnCount: 128,
+        glbName: null,
+        variants: [
+          { id: 'v1a', name: 'สีเบจโอ๊ต (Oat Beige)', hex: '#E3D7C5', price: 24900 },
+          { id: 'v1b', name: 'สีเทาควันบุหรี่ (Smoke Grey)', hex: '#7A7D82', price: 24900 },
+          { id: 'v1c', name: 'สีเขียวเสจ (Sage Green)', hex: '#8A9A86', price: 25900 },
+        ]
+      },
+      {
+        id: 'p2',
+        name: 'เก้าอี้อาร์มแชร์ Bergen Lounge',
+        type: 'chair',
+        category: 'เก้าอี้',
+        description: 'เก้าอี้พักผ่อนพนักพิงโค้งโอบรับแผ่นหลัง หุ้มผ้าทอเนื้อละเอียด โครงสร้างไม้แท้ขัดเรียบสไตล์มินิมอล',
+        dims: { w: 72, d: 78, h: 84 },
+        arEnabled: true,
+        arTryOnCount: 94,
+        glbName: null,
+        variants: [
+          { id: 'v2a', name: 'สีครีมวอร์มไวท์', hex: '#EDE8E0', price: 7900 },
+          { id: 'v2b', name: 'สีน้ำตาลคาราเมล', hex: '#A47148', price: 8500 },
+          { id: 'v2c', name: 'สีดำชาร์โคล', hex: '#3B3B3D', price: 7900 },
+        ]
+      },
+      {
+        id: 'p3',
+        name: 'โต๊ะอาหารไม้โอ๊ค Fjord 6 ที่นั่ง',
+        type: 'table',
+        category: 'โต๊ะ',
+        description: 'โต๊ะอาหารท็อปไม้โอ๊คเคลือบด้านกันน้ำ ลายไม้ธรรมชาติสวยงาม ขาโต๊ะทรงเรียวให้ความรู้สึกโปร่งสบาย',
+        dims: { w: 180, d: 90, h: 75 },
+        arEnabled: true,
+        arTryOnCount: 76,
+        glbName: null,
+        variants: [
+          { id: 'v3a', name: 'สีไม้โอ๊คธรรมชาติ', hex: '#C8A986', price: 16900 },
+          { id: 'v3b', name: 'สีวอลนัทเข้ม', hex: '#6B4C35', price: 18900 },
+        ]
+      },
+      {
+        id: 'p4',
+        name: 'ตู้ข้างเตียง / ตู้ลิ้นชัก Malmo',
+        type: 'cabinet',
+        category: 'ตู้',
+        description: 'ตู้เก็บของ 3 ลิ้นชักระบบ Soft-Close ดีไซน์หน้าบานเรียบหรูไร้รอยต่อ เพิ่มพื้นที่จัดเก็บให้บ้านดูเป็นระเบียบ',
+        dims: { w: 80, d: 45, h: 85 },
+        arEnabled: true,
+        arTryOnCount: 52,
+        glbName: null,
+        variants: [
+          { id: 'v4a', name: 'สีขาวด้าน / ไม้แอช', hex: '#F0ECE6', price: 6500 },
+          { id: 'v4b', name: 'สีไม้บีชอบอุ่น', hex: '#D4B996', price: 6900 },
+          { id: 'v4c', name: 'สีเทาหิน (Stone Grey)', hex: '#A8A29E', price: 6700 },
+        ]
+      },
+      {
+        id: 'p5',
+        name: 'โคมไฟตั้งพื้น Nordic Arc',
+        type: 'lamp',
+        category: 'โคมไฟ',
+        description: 'โคมไฟตั้งพื้นทรงมินิมอล ให้แสง Warm White นุ่มนวล สร้างบรรยากาศผ่อนคลายมุมอ่านหนังสือหรือข้างโซฟา',
+        dims: { w: 42, d: 42, h: 165 },
+        arEnabled: true,
+        arTryOnCount: 61,
+        glbName: null,
+        variants: [
+          { id: 'v5a', name: 'สีดำด้าน (Matte Black)', hex: '#292524', price: 3290 },
+          { id: 'v5b', name: 'สีทองเหลืองด้าน', hex: '#C29B52', price: 3790 },
+          { id: 'v5c', name: 'สีขาวนวล', hex: '#EFECE6', price: 3290 },
+        ]
+      },
+      {
+        id: 'p6',
+        name: 'โต๊ะกลางห้องนั่งเล่น Stockholm',
+        type: 'table',
+        category: 'โต๊ะ',
+        description: 'โต๊ะกลางทรงสี่เหลี่ยมมนปลอดภัยสำหรับครอบครัว พื้นที่กว้างขวางสำหรับวางหนังสือและของตกแต่ง',
+        dims: { w: 120, d: 60, h: 42 },
+        arEnabled: true,
+        arTryOnCount: 43,
+        glbName: null,
+        variants: [
+          { id: 'v6a', name: 'สีไม้แอชอ่อน', hex: '#DECBB1', price: 4800 },
+          { id: 'v6b', name: 'สีวอลนัท', hex: '#785A3D', price: 5200 },
+        ]
+      }
+    ];
+
+    const categories = ['ทั้งหมด', 'โซฟา', 'เก้าอี้', 'โต๊ะ', 'ตู้', 'โคมไฟ'];
+    let activeCategory = 'ทั้งหมด';
+    let cart = [];
+    let totalSimulatedSales = 0;
+    let totalOrders = 0;
+
+    // Modal state
+    let currentProduct = null;
+    let currentVariant = null;
+    let modalQty = 1;
+    let showDimensions = true;
+
+    // Three.js state
+    let scene, camera, renderer, furnitureGroup, primaryMaterials = [];
+    let isDragging3D = false, prevPointer = { x: 0, y: 0 };
+    let targetRot = { x: 0.25, y: 0.6 };
+    let currentRot = { x: 0.25, y: 0.6 };
+    let targetZoom = 4.5, currentZoom = 4.5;
+    let animFrameId = null;
+
+    // AR Chart instance
+    let arChart = null;
+    let arStream = null;
+
+    // ---------- HELPERS ----------
+    function formatTHB(n) {
+      return '฿' + Number(n).toLocaleString('th-TH');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    // Generate clean inline SVG thumbnail for each furniture type
+    function getFurnitureSVG(type, colorHex, width = 140, height = 110) {
+      const wood = '#8C6A4A';
+      if (type === 'sofa') {
+        return `<svg viewBox="0 0 180 110" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+          <rect x="26" y="84" width="8" height="16" rx="2" fill="${wood}"/>
+          <rect x="146" y="84" width="8" height="16" rx="2" fill="${wood}"/>
+          <rect x="22" y="28" width="136" height="44" rx="10" fill="${colorHex}" stroke="rgba(0,0,0,0.08)" stroke-width="2"/>
+          <rect x="14" y="46" width="18" height="40" rx="6" fill="${colorHex}" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
+          <rect x="148" y="46" width="18" height="40" rx="6" fill="${colorHex}" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
+          <rect x="30" y="56" width="58" height="24" rx="5" fill="${colorHex}" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
+          <rect x="92" y="56" width="58" height="24" rx="5" fill="${colorHex}" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
+          <rect x="22" y="76" width="136" height="12" rx="3" fill="${colorHex}" stroke="rgba(0,0,0,0.15)" stroke-width="2"/>
+        </svg>`;
+      }
+      if (type === 'chair') {
+        return `<svg viewBox="0 0 140 120" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+          <line x1="42" y1="80" x2="34" y2="108" stroke="${wood}" stroke-width="6" stroke-linecap="round"/>
+          <line x1="98" y1="80" x2="106" y2="108" stroke="${wood}" stroke-width="6" stroke-linecap="round"/>
+          <rect x="38" y="22" width="64" height="42" rx="12" fill="${colorHex}" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
+          <rect x="30" y="56" width="80" height="22" rx="7" fill="${colorHex}" stroke="rgba(0,0,0,0.15)" stroke-width="2"/>
+        </svg>`;
+      }
+      if (type === 'table') {
+        return `<svg viewBox="0 0 180 110" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+          <line x1="36" y1="54" x2="28" y2="98" stroke="${wood}" stroke-width="7" stroke-linecap="round"/>
+          <line x1="144" y1="54" x2="152" y2="98" stroke="${wood}" stroke-width="7" stroke-linecap="round"/>
+          <line x1="56" y1="54" x2="52" y2="92" stroke="${wood}" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+          <line x1="124" y1="54" x2="128" y2="92" stroke="${wood}" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+          <polygon points="18,46 162,46 150,30 30,30" fill="${colorHex}" stroke="rgba(0,0,0,0.1)" stroke-width="2"/>
+          <rect x="18" y="46" width="144" height="10" rx="2" fill="${colorHex}" stroke="rgba(0,0,0,0.16)" stroke-width="2"/>
+        </svg>`;
+      }
+      if (type === 'cabinet') {
+        return `<svg viewBox="0 0 140 120" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+          <rect x="36" y="92" width="7" height="16" rx="2" fill="${wood}"/>
+          <rect x="97" y="92" width="7" height="16" rx="2" fill="${wood}"/>
+          <rect x="28" y="20" width="84" height="74" rx="4" fill="${colorHex}" stroke="rgba(0,0,0,0.15)" stroke-width="2"/>
+          <line x1="28" y1="44" x2="112" y2="44" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
+          <line x1="28" y1="68" x2="112" y2="68" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
+          <rect x="62" y="30" width="16" height="4" rx="2" fill="${wood}"/>
+          <rect x="62" y="54" width="16" height="4" rx="2" fill="${wood}"/>
+          <rect x="62" y="79" width="16" height="4" rx="2" fill="${wood}"/>
+        </svg>`;
+      }
+      // lamp
+      return `<svg viewBox="0 0 120 130" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="60" cy="112" rx="24" ry="6" fill="${colorHex}" stroke="rgba(0,0,0,0.15)" stroke-width="2"/>
+        <rect x="57" y="42" width="6" height="70" fill="${colorHex}"/>
+        <polygon points="38,44 82,44 74,18 46,18" fill="#FDE68A" stroke="${colorHex}" stroke-width="2"/>
+      </svg>`;
+    }
+
+    // ---------- VIEW SWITCHING ----------
+    function switchView(view) {
+      const store = document.getElementById('view-storefront');
+      const admin = document.getElementById('view-admin');
+      const navS = document.getElementById('nav-storefront');
+      const navA = document.getElementById('nav-admin');
+
+      if (view === 'admin') {
+        store.classList.add('hidden');
+        admin.classList.remove('hidden');
+        navA.className = 'rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition bg-white text-stone-900 shadow-sm';
+        navS.className = 'rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition text-stone-600 hover:text-stone-900';
+        renderAdmin();
+      } else {
+        admin.classList.add('hidden');
+        store.classList.remove('hidden');
+        navS.className = 'rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition bg-white text-stone-900 shadow-sm';
+        navA.className = 'rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition text-stone-600 hover:text-stone-900';
+        renderCatalog();
+      }
+      lucide.createIcons();
+    }
+
+    // ---------- STOREFRONT RENDERING ----------
+    function renderCategoryFilters() {
+      const el = document.getElementById('category-filters');
+      el.innerHTML = categories.map(cat => {
+        const active = cat === activeCategory;
+        return `<button onclick="setCategory('${cat}')" class="rounded-full px-4 py-1.5 text-sm font-medium transition ${
+          active ? 'bg-stone-900 text-white shadow-sm' : 'bg-white border border-stone-200 text-stone-600 hover:border-stone-400'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryFilters();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const priceFilter = document.getElementById('price-filter').value;
+      const grid = document.getElementById('product-grid');
+
+      const filtered = products.filter(p => {
+        if (activeCategory !== 'ทั้งหมด' && p.category !== activeCategory) return false;
+        const price = p.variants[0].price;
+        if (priceFilter === 'under5000' && price >= 5000) return false;
+        if (priceFilter === '5000to15000' && (price < 5000 || price > 15000)) return false;
+        if (priceFilter === 'over15000' && price <= 15000) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-stone-300 bg-white py-16 text-center text-stone-500">ไม่พบสินค้าในหมวดหมู่และช่วงราคาที่เลือก</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const def = p.variants[0];
+        return `
+          <div class="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md hover:border-stone-300">
+            <div onclick="openProductDetail('${p.id}')" class="relative flex h-56 cursor-pointer items-center justify-center bg-gradient-to-b from-stone-50 to-stone-100/80 p-6">
+              ${p.arEnabled ? `<span class="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-medium text-stone-800 shadow-sm border border-stone-200/80">
+                <i data-lucide="scan" class="w-3 h-3 text-wood-500"></i> รองรับ AR
+              </span>` : ''}
+              <div class="transition-transform duration-300 group-hover:scale-105">
+                ${getFurnitureSVG(p.type, def.hex, 180, 140)}
+              </div>
+              <span class="absolute bottom-3 right-3 rounded-full bg-stone-900/5 px-2.5 py-0.5 text-[10px] font-medium text-stone-500">
+                ${p.dims.w}×${p.dims.d}×${p.dims.h} cm
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-medium text-wood-500">${p.category}</span>
+                  <div class="flex items-center gap-1">
+                    ${p.variants.map(v => `<span class="h-3 w-3 rounded-full border border-black/15" style="background:${v.hex}" title="${v.name}"></span>`).join('')}
+                  </div>
+                </div>
+                <h3 onclick="openProductDetail('${p.id}')" class="mt-1.5 font-display text-base font-semibold text-stone-900 cursor-pointer hover:text-wood-700 transition">${p.name}</h3>
+              </div>
+              <div class="mt-4 flex items-center justify-between gap-2 pt-3 border-t border-stone-100">
+                <div class="font-display text-lg font-semibold text-stone-900">${formatTHB(def.price)}</div>
+                <button onclick="openProductDetail('${p.id}')" class="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-stone-800 transition">
+                  <i data-lucide="box" class="w-3.5 h-3.5"></i>
+                  ดู 3D / AR
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // ---------- THREE.JS PROCEDURAL 3D VIEWER ----------
+    function initThreeJS() {
+      const container = document.getElementById('three-container');
+      container.innerHTML = '';
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xf5f5f4);
+
+      const width = container.clientWidth || 500;
+      const height = container.clientHeight || 420;
+
+      camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
+
+      // Lights
+      const ambient = new THREE.AmbientLight(0xffffff, 0.72);
+      scene.add(ambient);
+
+      const dirLight = new THREE.DirectionalLight(0xfffaf0, 0.85);
+      dirLight.position.set(4, 7, 5);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      scene.add(dirLight);
+
+      const fillLight = new THREE.DirectionalLight(0xe5e7eb, 0.35);
+      fillLight.position.set(-4, 3, -3);
+      scene.add(fillLight);
+
+      // Floor plane + subtle grid
+      const floorGeo = new THREE.PlaneGeometry(20, 20);
+      const floorMat = new THREE.ShadowMaterial({ opacity: 0.16 });
+      const floor = new THREE.Mesh(floorGeo, floorMat);
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      const grid = new THREE.GridHelper(6, 12, 0xd6d3d1, 0xe7e5e4);
+      grid.position.y = 0.001;
+      scene.add(grid);
+
+      // Pointer drag & zoom
+      const dom = renderer.domElement;
+      dom.addEventListener('pointerdown', (e) => {
+        isDragging3D = true;
+        prevPointer = { x: e.clientX, y: e.clientY };
+        dom.setPointerCapture(e.pointerId);
+      });
+      dom.addEventListener('pointermove', (e) => {
+        if (!isDragging3D) return;
+        const dx = e.clientX - prevPointer.x;
+        const dy = e.clientY - prevPointer.y;
+        targetRot.y += dx * 0.008;
+        targetRot.x = Math.max(0.05, Math.min(1.25, targetRot.x + dy * 0.006));
+        prevPointer = { x: e.clientX, y: e.clientY };
+      });
+      dom.addEventListener('pointerup', () => { isDragging3D = false; });
+      dom.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoom3D(e.deltaY * 0.003);
+      }, { passive: false });
+
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      const animate = () => {
+        animFrameId = requestAnimationFrame(animate);
+        currentRot.x += (targetRot.x - currentRot.x) * 0.12;
+        currentRot.y += (targetRot.y - currentRot.y) * 0.12;
+        currentZoom += (targetZoom - currentZoom) * 0.12;
+
+        camera.position.x = currentZoom * Math.sin(currentRot.y) * Math.cos(currentRot.x);
+        camera.position.y = currentZoom * Math.sin(currentRot.x) + 0.5;
+        camera.position.z = currentZoom * Math.cos(currentRot.y) * Math.cos(currentRot.x);
+        camera.lookAt(0, 0.5, 0);
+
+        renderer.render(scene, camera);
+      };
+      animate();
+    }
+
+    function zoom3D(delta) {
+      targetZoom = Math.max(2.2, Math.min(8.5, targetZoom + delta));
+    }
+
+    function buildProceduralFurniture(type, colorHex) {
+      if (furnitureGroup) scene.remove(furnitureGroup);
+      furnitureGroup = new THREE.Group();
+      primaryMaterials = [];
+
+      const mainMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.72, metalness: 0.05 });
+      primaryMaterials.push(mainMat);
+      const woodMat = new THREE.MeshStandardMaterial({ color: 0x8c6a4a, roughness: 0.65, metalness: 0.05 });
+
+      const addBox = (w, h, d, x, y, z, mat) => {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        furnitureGroup.add(mesh);
+        return mesh;
+      };
+
+      if (type === 'sofa') {
+        // Base & cushions
+        addBox(2.3, 0.22, 0.9, 0, 0.26, 0, mainMat);
+        addBox(2.3, 0.55, 0.2, 0, 0.64, -0.35, mainMat);
+        addBox(0.22, 0.45, 0.9, -1.04, 0.52, 0, mainMat);
+        addBox(0.22, 0.45, 0.9, 1.04, 0.52, 0, mainMat);
+        addBox(0.92, 0.14, 0.72, -0.47, 0.42, 0.06, mainMat);
+        addBox(0.92, 0.14, 0.72, 0.47, 0.42, 0.06, mainMat);
+        // Legs
+        [[-1.0, -0.35], [1.0, -0.35], [-1.0, 0.35], [1.0, 0.35]].forEach(([lx, lz]) => {
+          addBox(0.08, 0.16, 0.08, lx, 0.08, lz, woodMat);
+        });
+      } else if (type === 'chair') {
+        addBox(0.8, 0.16, 0.75, 0, 0.42, 0, mainMat);
+        addBox(0.8, 0.58, 0.14, 0, 0.72, -0.32, mainMat);
+        addBox(0.1, 0.25, 0.68, -0.38, 0.58, 0, woodMat);
+        addBox(0.1, 0.25, 0.68, 0.38, 0.58, 0, woodMat);
+        [[-0.32, -0.28], [0.32, -0.28], [-0.32, 0.28], [0.32, 0.28]].forEach(([lx, lz]) => {
+          addBox(0.07, 0.36, 0.07, lx, 0.18, lz, woodMat);
+        });
+      } else if (type === 'table') {
+        addBox(2.0, 0.09, 1.0, 0, 0.76, 0, mainMat);
+        [[-0.85, -0.38], [0.85, -0.38], [-0.85, 0.38], [0.85, 0.38]].forEach(([lx, lz]) => {
+          addBox(0.09, 0.74, 0.09, lx, 0.37, lz, woodMat);
+        });
+      } else if (type === 'cabinet') {
+        addBox(1.1, 0.9, 0.55, 0, 0.62, 0, mainMat);
+        // Drawer handles
+        [0.42, 0.65, 0.88].forEach(hy => {
+          addBox(0.28, 0.03, 0.04, 0, hy, 0.29, woodMat);
+        });
+        [[-0.45, -0.2], [0.45, -0.2], [-0.45, 0.2], [0.45, 0.2]].forEach(([lx, lz]) => {
+          addBox(0.07, 0.18, 0.07, lx, 0.09, lz, woodMat);
+        });
+      } else {
+        // Lamp
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.28, 0.06, 24), mainMat);
+        base.position.y = 0.03;
+        base.castShadow = true;
+        furnitureGroup.add(base);
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.45, 16), mainMat);
+        pole.position.y = 0.75;
+        pole.castShadow = true;
+        furnitureGroup.add(pole);
+        const shadeMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xf59e0b, emissiveIntensity: 0.25, roughness: 0.6 });
+        const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.3, 0.34, 24, 1, false), shadeMat);
+        shade.position.y = 1.48;
+        shade.castShadow = true;
+        furnitureGroup.add(shade);
+      }
+
+      scene.add(furnitureGroup);
+    }
+
+    // ---------- PRODUCT DETAIL MODAL ----------
+    function openProductDetail(productId) {
+      currentProduct = products.find(p => p.id === productId);
+      if (!currentProduct) return;
+      currentVariant = currentProduct.variants[0];
+      modalQty = 1;
+
+      document.getElementById('modal-category').textContent = currentProduct.category;
+      document.getElementById('modal-title').textContent = currentProduct.name;
+      document.getElementById('modal-desc').textContent = currentProduct.description;
+      document.getElementById('modal-price').textContent = formatTHB(currentVariant.price);
+      document.getElementById('modal-variant-name').textContent = currentVariant.name;
+      document.getElementById('modal-qty').textContent = modalQty;
+
+      document.getElementById('dim-w').textContent = currentProduct.dims.w;
+      document.getElementById('dim-d').textContent = currentProduct.dims.d;
+      document.getElementById('dim-h').textContent = currentProduct.dims.h;
+      document.getElementById('modal-dim-pill').textContent =
+        `สเกลจริง 1:1 • ${currentProduct.dims.w} × ${currentProduct.dims.d} × ${currentProduct.dims.h} cm`;
+
+      const glbBadge = document.getElementById('modal-glb-badge');
+      if (currentProduct.glbName) {
+        glbBadge.textContent = `แนบไฟล์ ${currentProduct.glbName} แล้ว`;
+        glbBadge.classList.remove('hidden');
+      } else {
+        glbBadge.classList.add('hidden');
+      }
+
+      renderModalVariants();
+
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      setTimeout(() => {
+        initThreeJS();
+        targetRot = { x: 0.28, y: 0.55 };
+        targetZoom = currentProduct.type === 'sofa' ? 4.3 : 3.8;
+        buildProceduralFurniture(currentProduct.type, currentVariant.hex);
+      }, 40);
+
+      lucide.createIcons();
+    }
+
+    function renderModalVariants() {
+      const container = document.getElementById('modal-variants');
+      container.innerHTML = currentProduct.variants.map(v => {
+        const active = v.id === currentVariant.id;
+        return `<button onclick="selectVariant('${v.id}')" class="flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+          active ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-200 bg-white text-stone-700 hover:border-stone-400'
+        }">
+          <span class="h-3.5 w-3.5 rounded-full border border-black/15" style="background:${v.hex}"></span>
+          ${v.name}
+        </button>`;
+      }).join('');
+    }
+
+    function selectVariant(variantId) {
+      currentVariant = currentProduct.variants.find(v => v.id === variantId);
+      if (!currentVariant) return;
+      document.getElementById('modal-price').textContent = formatTHB(currentVariant.price);
+      document.getElementById('modal-variant-name').textContent = currentVariant.name;
+      renderModalVariants();
+
+      // Real-time Three.js color update
+      primaryMaterials.forEach(mat => mat.color.set(currentVariant.hex));
+    }
+
+    function toggleDimensions() {
+      showDimensions = !showDimensions;
+      document.getElementById('dim-overlay').classList.toggle('hidden', !showDimensions);
+      document.getElementById('dim-toggle-label').textContent = showDimensions ? 'ซ่อนขนาด' : 'แสดงขนาด';
+    }
+
+    function adjustModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById('modal-qty').textContent = modalQty;
+    }
+
+    function closeProductDetail() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+    }
+
+    // ---------- AR ROOM PREVIEW SIMULATOR ----------
+    function openARSimulator() {
+      if (!currentProduct) return;
+      // Increment AR Try-On Analytics Count
+      currentProduct.arTryOnCount += 1;
+      renderAdminKPIs();
+
+      document.getElementById('ar-svg-container').innerHTML = getFurnitureSVG(currentProduct.type, currentVariant.hex, 230, 170);
+      document.getElementById('ar-item-label').textContent =
+        `${currentProduct.name} • ${currentProduct.dims.w}×${currentProduct.dims.d}×${currentProduct.dims.h} cm`;
+      document.getElementById('ar-scale-badge').textContent = `สเกลจริง 1:1 (${currentVariant.name})`;
+      document.getElementById('ar-scale-slider').value = 1;
+      updateARScale(1);
+
+      const modal = document.getElementById('ar-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function setARBackground(room) {
+      stopARCamera();
+      const stage = document.getElementById('ar-stage');
+      stage.classList.remove('room-living', 'room-bedroom', 'room-office');
+      stage.classList.add(`room-${room}`);
+    }
+
+    async function startARCamera() {
+      const video = document.getElementById('ar-video');
+      try {
+        arStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        video.srcObject = arStream;
+        video.classList.remove('hidden');
+        showToast('เปิดกล้อง AR สำเร็จ');
+      } catch (err) {
+        showToast('ไม่สามารถเข้าถึงกล้องได้ — ใช้ภาพห้องตัวอย่างแทน');
+      }
+    }
+
+    function stopARCamera() {
+      if (arStream) {
+        arStream.getTracks().forEach(t => t.stop());
+        arStream = null;
+      }
+      document.getElementById('ar-video').classList.add('hidden');
+    }
+
+    function updateARScale(val) {
+      const item = document.getElementById('ar-item');
+      item.style.transform = `translate(-50%, -50%) scale(${val})`;
+      document.getElementById('ar-scale-val').textContent = `${Math.round(val * 100)}%`;
+    }
+
+    function closeARSimulator() {
+      stopARCamera();
+      const modal = document.getElementById('ar-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Drag AR Furniture Item
+    (function setupARDrag() {
+      const item = document.getElementById('ar-item');
+      const stage = document.getElementById('ar-stage');
+      let dragging = false;
+
+      item.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        item.setPointerCapture(e.pointerId);
+      });
+      item.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const rect = stage.getBoundingClientRect();
+        const x = Math.max(5, Math.min(95, ((e.clientX - rect.left) / rect.width) * 100));
+        const y = Math.max(20, Math.min(90, ((e.clientY - rect.top) / rect.height) * 100));
+        item.style.left = `${x}%`;
+        item.style.top = `${y}%`;
+      });
+      item.addEventListener('pointerup', () => { dragging = false; });
+    })();
+
+    // ---------- QR CODE POPUP ----------
+    function openQRPopup() {
+      if (!currentProduct || !currentVariant) return;
+      const qrBox = document.getElementById('qr-container');
+      qrBox.innerHTML = '';
+      const url = `${window.location.href.split('#')[0]}#product=${currentProduct.id}&variant=${currentVariant.id}`;
+      new QRCode(qrBox, { text: url, width: 170, height: 170, colorDark: '#1c1917', colorLight: '#ffffff' });
+      document.getElementById('qr-subtitle').textContent = `${currentProduct.name} — ${currentVariant.name}`;
+      const modal = document.getElementById('qr-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeQRPopup() {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ---------- SHOPPING CART ----------
+    function addCurrentToCart() {
+      if (!currentProduct || !currentVariant) return;
+      const key = `${currentProduct.id}_${currentVariant.id}`;
+      const existing = cart.find(i => i.key === key);
+      if (existing) {
+        existing.qty += modalQty;
+      } else {
+        cart.push({
+          key,
+          productId: currentProduct.id,
+          name: currentProduct.name,
+          type: currentProduct.type,
+          variantName: currentVariant.name,
+          hex: currentVariant.hex,
+          price: currentVariant.price,
+          qty: modalQty
+        });
+      }
+      renderCart();
+      showToast(`เพิ่ม "${currentProduct.name}" ลงตะกร้าแล้ว`);
+      closeProductDetail();
+      toggleCart(true);
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      if (open) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function updateCartQty(key, delta) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+      renderCart();
+    }
+
+    function renderCart() {
+      const badge = document.getElementById('cart-badge');
+      const totalCount = cart.reduce((s, i) => s + i.qty, 0);
+      badge.textContent = totalCount;
+
+      const list = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+
+      if (!cart.length) {
+        list.innerHTML = `<div class="py-16 text-center text-sm text-stone-400">ยังไม่มีสินค้าในตะกร้า</div>`;
+        totalEl.textContent = '฿0';
+        return;
+      }
+
+      const sum = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      totalEl.textContent = formatTHB(sum);
+
+      list.innerHTML = cart.map(item => `
+        <div class="flex gap-3 rounded-xl border border-stone-200 p-3 bg-white">
+          <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-stone-100">
+            ${getFurnitureSVG(item.type, item.hex, 56, 48)}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="truncate text-sm font-semibold text-stone-900">${item.name}</div>
+            <div class="flex items-center gap-1.5 text-xs text-stone-500 mt-0.5">
+              <span class="h-2.5 w-2.5 rounded-full border border-black/15" style="background:${item.hex}"></span>
+              <span class="truncate">${item.variantName}</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-sm font-semibold text-stone-900">${formatTHB(item.price * item.qty)}</span>
+              <div class="flex items-center gap-1.5 rounded-lg border border-stone-200 px-1">
+                <button onclick="updateCartQty('${item.key}', -1)" class="px-1.5 py-0.5 text-xs text-stone-600">-</button>
+                <span class="text-xs font-medium">${item.qty}</span>
+                <button onclick="updateCartQty('${item.key}', 1)" class="px-1.5 py-0.5 text-xs text-stone-600">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleCheckout() {
+      if (!cart.length) {
+        showToast('กรุณาเพิ่มสินค้าลงตะกร้าก่อนสั่งซื้อ');
+        return;
+      }
+      const sum = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      totalSimulatedSales += sum;
+      totalOrders += 1;
+      cart = [];
+      renderCart();
+      toggleCart(false);
+
+      document.getElementById('checkout-summary').textContent = `จำนวน ${count} ชิ้น รวมยอดชำระ ${formatTHB(sum)}`;
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderAdminKPIs();
+    }
+
+    // ---------- MERCHANT ADMIN PANEL ----------
+    function renderAdminKPIs() {
+      const arSum = products.reduce((s, p) => s + p.arTryOnCount, 0);
+      document.getElementById('kpi-products').textContent = products.length;
+      document.getElementById('kpi-ar-count').textContent = arSum.toLocaleString('th-TH');
+      document.getElementById('kpi-sales').textContent = formatTHB(totalSimulatedSales);
+      document.getElementById('kpi-orders').textContent = `${totalOrders} คำสั่งซื้อ`;
+    }
+
+    function renderAdmin() {
+      renderAdminKPIs();
+      const tbody = document.getElementById('admin-table-body');
+      tbody.innerHTML = products.map(p => `
+        <tr class="hover:bg-stone-50">
+          <td class="px-6 py-3 font-medium text-stone-900">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-lg bg-stone-100 flex items-center justify-center shrink-0">
+                ${getFurnitureSVG(p.type, p.variants[0].hex, 36, 30)}
+              </div>
+              <div>
+                <div>${p.name}</div>
+                ${p.glbName ? `<div class="text-[10px] text-emerald-600">ไฟล์: ${p.glbName}</div>` : ''}
+              </div>
+            </div>
+          </td>
+          <td class="px-6 py-3 text-stone-600">${p.category}</td>
+          <td class="px-6 py-3 text-stone-600 text-xs">${p.dims.w} × ${p.dims.d} × ${p.dims.h} cm</td>
+          <td class="px-6 py-3 font-medium">${formatTHB(p.variants[0].price)}</td>
+          <td class="px-6 py-3 font-semibold text-wood-700">${p.arTryOnCount}</td>
+          <td class="px-6 py-3">
+            <button onclick="toggleProductAR('${p.id}')" class="rounded-full px-2.5 py-1 text-xs font-medium ${p.arEnabled ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-stone-100 text-stone-500'}">
+              ${p.arEnabled ? 'เปิดใช้งาน AR' : 'ปิด AR'}
+            </button>
+          </td>
+          <td class="px-6 py-3 text-right">
+            <button onclick="deleteProduct('${p.id}')" class="rounded-lg p-1.5 text-stone-400 hover:bg-red-50 hover:text-red-600 transition" title="ลบสินค้า">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Render Bar Chart
+      const ctx = document.getElementById('arAnalyticsChart').getContext('2d');
+      if (arChart) arChart.destroy();
+      arChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: products.map(p => p.name.length > 14 ? p.name.slice(0, 14) + '…' : p.name),
+          datasets: [{
+            label: 'จำนวนการกดทดลองวาง AR (ครั้ง)',
+            data: products.map(p => p.arTryOnCount),
+            backgroundColor: '#A47E58',
+            borderRadius: 8,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 20 } }
+          }
+        }
+      });
+
+      lucide.createIcons();
+    }
+
+    function toggleProductAR(id) {
+      const p = products.find(x => x.id === id);
+      if (p) {
+        p.arEnabled = !p.arEnabled;
+        renderAdmin();
+        showToast('อัปเดตสถานะ AR เรียบร้อย');
+      }
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(x => x.id !== id);
+      renderAdmin();
+      showToast('ลบสินค้าเรียบร้อย');
+    }
+
+    function handleAddProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-name').value.trim();
+      const category = document.getElementById('new-category').value;
+      const price = Number(document.getElementById('new-price').value);
+      const w = Number(document.getElementById('new-w').value);
+      const d = Number(document.getElementById('new-d').value);
+      const h = Number(document.getElementById('new-h').value);
+      const colorName = document.getElementById('new-color-name').value.trim();
+      const colorHex = document.getElementById('new-color-hex').value;
+      const fileInput = document.getElementById('new-glb');
+      const glbName = fileInput.files[0] ? fileInput.files[0].name : null;
+
+      const typeMap = { 'โซฟา': 'sofa', 'เก้าอี้': 'chair', 'โต๊ะ': 'table', 'ตู้': 'cabinet', 'โคมไฟ': 'lamp' };
+
+      products.unshift({
+        id: 'p' + Date.now(),
+        name,
+        type: typeMap[category] || 'sofa',
+        category,
+        description: `เฟอร์นิเจอร์ ${category} คุณภาพสูง ออกแบบสไตล์ Modern Minimal รองรับการดู 3D และทดลองวาง AR`,
+        dims: { w, d, h },
+        arEnabled: true,
+        arTryOnCount: 1,
+        glbName,
+        variants: [
+          { id: 'v' + Date.now(), name: colorName, hex: colorHex, price }
+        ]
+      });
+
+      e.target.reset();
+      renderAdmin();
+      showToast(`เพิ่ม "${name}" เข้าสู่หน้าร้านค้าเรียบร้อย`);
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener('resize', () => {
+      if (renderer && camera) {
+        const container = document.getElementById('three-container');
+        if (container && container.clientWidth > 0) {
+          camera.aspect = container.clientWidth / container.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+      }
+    });
+
+    window.onload = () => {
+      renderCategoryFilters();
+      renderCatalog();
+      renderCart();
+      lucide.createIcons();
+    };
+  </script>
+</body>
+</html>
