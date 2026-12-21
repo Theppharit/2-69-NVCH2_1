@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ดูวิดีโอ – พากันไป</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-page="watch">
+  <main class="main">
+    <div class="watch">
+      <section id="primary"></section>
+      <aside class="related" id="related"></aside>
+    </div>
+  </main>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("v") || 1;
+    const v = getVideo(id) || VIDEOS[0];
+    const c = getChannel(v.ch);
+    document.title = v.title + " – พากันไป";
+    const S = rsdee.store;
+    S.set("history", [v.id, ...S.get("history", []).filter(x => x !== v.id)].slice(0, 12));
+
+    const saved = new Set(S.get("saved", []));
+    const liked = new Set(S.get("liked", []));
+    const subs = new Set(S.get("subs", []));
+    const key = "comments_" + v.id;
+
+    document.getElementById("primary").innerHTML = `
+      <div class="player" style="background:${bgFor(v.h)}">${v.emoji}
+        <button class="play-btn" id="play" aria-label="เล่น">▶</button>
+        <div class="progress"><i id="bar"></i></div>
+      </div>
+      <h1>${v.title}</h1>
+      <div class="actions">
+        <div class="ch-ava" style="background:${c.color}">${c.emoji}</div>
+        <div><strong>${c.name}</strong><br><small>ผู้ติดตาม ${c.subs}</small></div>
+        <button class="sub-btn" id="sub"></button>
+        <span style="flex:1"></span>
+        <button class="pill" id="like"></button>
+        <button class="pill" id="save"></button>
+      </div>
+      <div class="desc"><strong>ดู ${fmtViews(v.views)} ครั้ง • ${v.ago}</strong><br>
+        หมวด: ${v.cat} • ความยาว ${v.dur}<br>${c.about} — วิดีโอนี้เป็นเนื้อหาตัวอย่างสำหรับเว็บสมมติ</div>
+      <section class="comments"><h3>ความคิดเห็น</h3>
+        <form class="comment-form" id="cform"><div class="avatar">ก</div>
+          <input id="ctext" placeholder="เพิ่มความคิดเห็น…" autocomplete="off"><button class="pill" type="submit">ส่ง</button></form>
+        <div id="clist"></div></section>`;
+
+    function paint() {
+      document.getElementById("sub").textContent = subs.has(c.id) ? "ติดตามแล้ว ✓" : "ติดตาม";
+      document.getElementById("sub").classList.toggle("on", subs.has(c.id));
+      const l = document.getElementById("like"); l.textContent = (liked.has(v.id) ? "❤️" : "🤍") + " ถูกใจ"; l.classList.toggle("on", liked.has(v.id));
+      const s = document.getElementById("save"); s.textContent = saved.has(v.id) ? "🔖 บันทึกแล้ว" : "🔖 บันทึก"; s.classList.toggle("on", saved.has(v.id));
+    }
+    const flip = (set, val, k, msg) => { set.has(val) ? set.delete(val) : set.add(val); S.set(k, [...set]); toast(msg(set.has(val))); paint(); };
+    document.getElementById("sub").onclick = () => flip(subs, c.id, "subs", on => on ? "ติดตามช่องแล้ว" : "เลิกติดตามแล้ว");
+    document.getElementById("like").onclick = () => flip(liked, v.id, "liked", on => on ? "ถูกใจวิดีโอนี้" : "ยกเลิกถูกใจ");
+    document.getElementById("save").onclick = () => flip(saved, v.id, "saved", on => on ? "บันทึกไว้ในคลังแล้ว" : "นำออกจากคลังแล้ว");
+    paint();
+
+    // เครื่องเล่นจำลอง
+    let timer = null, pct = 0;
+    const play = document.getElementById("play"), bar = document.getElementById("bar");
+    play.onclick = () => {
+      if (timer) { clearInterval(timer); timer = null; play.textContent = "▶"; return; }
+      play.textContent = "⏸";
+      timer = setInterval(() => { pct = (pct + 0.5) % 100; bar.style.width = pct + "%"; }, 100);
+    };
+
+    // ความคิดเห็น (เก็บในเครื่อง)
+    const cl = document.getElementById("clist");
+    const drawC = () => {
+      const arr = S.get(key, [{ n: "ผู้ชมใจดี", t: "ไปตามนี้แล้วสวยมากค่ะ ขอบคุณที่แนะนำ!" }]);
+      cl.innerHTML = arr.map(x => `<div class="comment"><div class="avatar">${x.n[0]}</div><div><small>@${x.n}</small><br>${x.t.replace(/</g, "&lt;")}</div></div>`).join("");
+    };
+    document.getElementById("cform").onsubmit = e => {
+      e.preventDefault();
+      const t = document.getElementById("ctext").value.trim(); if (!t) return;
+      S.set(key, [{ n: "คุณ", t }, ...S.get(key, [{ n: "ผู้ชมใจดี", t: "ไปตามนี้แล้วสวยมากค่ะ ขอบคุณที่แนะนำ!" }])]);
+      document.getElementById("ctext").value = ""; drawC();
+    };
+    drawC();
+
+    document.getElementById("related").innerHTML = VIDEOS.filter(x => x.id !== v.id).slice(0, 8).map(cardHTML).join("");
+  </script>
+</body>
+</html>
