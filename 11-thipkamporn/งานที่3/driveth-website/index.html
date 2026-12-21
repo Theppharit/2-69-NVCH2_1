@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriveTH - สมัครเป็นพาร์ทเนอร์คนขับรถยนต์ รับรายได้ดี ยืดหยุ่นได้</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-badge">D</span>
+        <span class="logo-text">Drive<span>TH</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#benefits">สิทธิประโยชน์</a>
+        <a href="#calculator">คำนวณรายได้</a>
+        <a href="#requirements">คุณสมบัติ & เอกสาร</a>
+        <a href="#steps">ขั้นตอนสมัคร</a>
+        <a href="#faq">คำถามที่พบบ่อย</a>
+      </nav>
+      <a href="#register" class="btn btn-primary btn-sm">สมัครเลย</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="register">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="pill">เปิดรับสมัครพาร์ทเนอร์คนขับรถยนต์ทั่วประเทศ</span>
+        <h1>เปลี่ยนรถของคุณ<br />ให้เป็น<span>รายได้</span>ที่กำหนดเองได้</h1>
+        <p class="hero-subtitle">
+          ขับกับ DriveTH เลือกเวลาทำงานได้อิสระ รับเงินโอนเข้าบัญชีทุกสัปดาห์ พร้อมประกันอุบัติเหตุคุ้มครองทุกเที่ยวขับขี่
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>35,000+</strong>
+            <span>บาท/เดือน (เฉลี่ยขับเต็มเวลา)</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>ยืดหยุ่นเวลาทำงาน</span>
+          </div>
+          <div class="stat">
+            <strong>77</strong>
+            <span>จังหวัดที่เปิดให้บริการ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-form-card">
+        <h2>ลงทะเบียนด่วน</h2>
+        <p class="form-desc">กรอกข้อมูลเบื้องต้น เจ้าหน้าที่จะติดต่อกลับภายใน 24 ชม.</p>
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="fullName">ชื่อ - นามสกุล</label>
+            <input type="text" id="fullName" placeholder="เช่น สมชาย ใจดี" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">เบอร์โทรศัพท์มือถือ</label>
+            <input type="tel" id="phone" placeholder="เช่น 0812345678" pattern="[0-9]{9,10}" required />
+          </div>
+          <div class="form-group">
+            <label for="city">จังหวัดที่ต้องการขับ</label>
+            <select id="city" required>
+              <option value="">-- เลือกจังหวัด --</option>
+              <option value="bkk">กรุงเทพมหานครและปริมณฑล</option>
+              <option value="cnx">เชียงใหม่</option>
+              <option value="nma">นครราชสีมา</option>
+              <option value="pkt">ภูเก็ต</option>
+              <option value="pty">ชลบุรี / พัทยา</option>
+              <option value="kkn">ขอนแก่น</option>
+              <option value="other">จังหวัดอื่น ๆ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="carType">ประเภทของรถยนต์</label>
+            <select id="carType" required>
+              <option value="eco">รถยนต์ 4 ประตู (Eco / Sedan)</option>
+              <option value="suv">รถ SUV / 7 ที่นั่ง (MPV)</option>
+              <option value="ev">รถยนต์ไฟฟ้า (EV)</option>
+              <option value="rent">สนใจเช่ารถขับ</option>
+            </select>
+          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" id="consent" required />
+            <span>ยินยอมให้ DriveTH ติดต่อกลับและประมวลผลข้อมูลส่วนบุคคล</span>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">ส่งข้อมูลสมัคร</button>
+        </form>
+        <div id="formSuccess" class="form-success hidden">
+          <div class="success-icon">✓</div>
+          <h3>ลงทะเบียนสำเร็จ!</h3>
+          <p>เลขที่ใบสมัครของคุณคือ <strong id="appRef">DTH-000000</strong></p>
+          <p class="small">เจ้าหน้าที่จะติดต่อกลับไปที่เบอร์ <span id="confirmPhone"></span> ภายใน 24 ชั่วโมง</p>
+          <button type="button" class="btn btn-outline btn-sm" id="resetFormBtn">ลงทะเบียนเพิ่ม</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="section" id="benefits">
+    <div class="container">
+      <div class="section-header">
+        <h2>ทำไมต้องขับกับ DriveTH?</h2>
+        <p>สิทธิประโยชน์ครบครันเพื่อช่วยให้พาร์ทเนอร์คนขับมีรายได้มั่นคงและปลอดภัย</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">💰</div>
+          <h3>รายได้ดี & โบนัสพิเศษ</h3>
+          <p>รับค่าโดยสารโปร่งใส พร้อมอินเซนทีฟชั่วโมงเร่งด่วน โบนัสรายสัปดาห์ และโปรโมชันพิเศษต่อเนื่อง</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⏰</div>
+          <h3>เลือกเวลาทำงานได้เอง</h3>
+          <p>ไม่มีกะบังคับ อยากเปิดแอปฯ รับงานตอนไหนก็ทำได้ เหมาะทั้งทำเป็นอาชีพหลักและรายได้เสริม</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3>ประกันคุ้มครองทุกเที่ยว</h3>
+          <p>มั่นใจทุกการเดินทางด้วยประกันอุบัติเหตุส่วนบุคคลและประกันความรับผิดต่อบุคคลภายนอก</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛠️</div>
+          <h3>สิทธิพิเศษ & ส่วนลด</h3>
+          <p>ส่วนลดค่าน้ำมัน ค่าชาร์จ EV เช็กระยะเปลี่ยนยาง และส่วนลดร้านอาหาร/บริการพันธมิตรทั่วไทย</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Earnings Calculator -->
+  <section class="section section-alt" id="calculator">
+    <div class="container">
+      <div class="section-header">
+        <h2>คำนวณรายได้โดยประมาณ</h2>
+        <p>ลองปรับตัวเลือกด้านล่างเพื่อประเมินรายได้ต่อสัปดาห์และต่อเดือนของคุณ</p>
+      </div>
+      <div class="calc-box">
+        <div class="calc-controls">
+          <div class="form-group">
+            <label for="calcCity">พื้นที่ให้บริการ</label>
+            <select id="calcCity">
+              <option value="1.2">กรุงเทพมหานครและปริมณฑล</option>
+              <option value="1.15">ภูเก็ต / พัทยา</option>
+              <option value="1.0" selected>เชียงใหม่ / นครราชสีมา / ขอนแก่น</option>
+              <option value="0.9">จังหวัดอื่น ๆ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="calcCar">ประเภทรถยนต์</label>
+            <select id="calcCar">
+              <option value="180">Eco Car / Sedan (เริ่มต้น)</option>
+              <option value="230">SUV / 7 ที่นั่ง (MPV)</option>
+              <option value="210">รถยนต์ไฟฟ้า (EV)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="calcHours">จำนวนชั่วโมงขับต่อวัน: <strong id="hoursVal">6</strong> ชม.</label>
+            <input type="range" id="calcHours" min="1" max="12" value="6" />
+          </div>
+          <div class="form-group">
+            <label for="calcDays">จำนวนวันขับต่อสัปดาห์: <strong id="daysVal">5</strong> วัน</label>
+            <input type="range" id="calcDays" min="1" max="7" value="5" />
+          </div>
+        </div>
+        <div class="calc-result">
+          <span class="result-label">ประมาณการรายได้ต่อสัปดาห์</span>
+          <div class="result-amount" id="weeklyEarnings">฿5,400</div>
+          <div class="result-divider"></div>
+          <span class="result-label">ประมาณการรายได้ต่อเดือน</span>
+          <div class="result-subamount" id="monthlyEarnings">฿21,600</div>
+          <p class="result-note">*ตัวเลขเป็นการประมาณการเบื้องต้น ยังไม่รวมโบนัสและทิปจากผู้โดยสาร</p>
+          <a href="#register" class="btn btn-primary btn-block">สมัครเลยเพื่อเริ่มรับรายได้</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Requirements & Checklist -->
+  <section class="section" id="requirements">
+    <div class="container">
+      <div class="section-header">
+        <h2>คุณสมบัติ & เช็กลิสต์เตรียมเอกสาร</h2>
+        <p>กดติ๊กรายการที่คุณเตรียมพร้อมแล้วเพื่อดูความคืบหน้า</p>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="driver">คุณสมบัติผู้สมัคร</button>
+        <button class="tab-btn" data-tab="car">คุณสมบัติรถยนต์</button>
+        <button class="tab-btn" data-tab="docs">เอกสารที่ใช้สมัคร</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>ความพร้อมของเอกสาร</span>
+          <span id="progressText">0 / 10 รายการ (0%)</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="tab-content active" id="tab-driver">
+        <ul class="checklist">
+          <li><label><input type="checkbox" class="chk-item" /> สัญชาติไทย อายุ 18 ปีบริบูรณ์ขึ้นไป (ไม่เกิน 70 ปี)</label></li>
+          <li><label><input type="checkbox" class="chk-item" /> มีใบอนุญาตขับขี่รถยนต์ส่วนบุคคลที่ยังไม่หมดอายุ (ไม่น้อยกว่า 1 ปี)</label></li>
+          <li><label><input type="checkbox" class="chk-item" /> ไม่มีประวัติอาชญากรรมร้ายแรง (ผ่านการตรวจสอบประวัติ)</label></li>
+          <li><label><input type="checkbox" class="chk-item" /> มีสมาร์ทโฟนที่รองรับอินเทอร์เน็ตและ GPS</label></li>
+        </ul>
+      </div>
+
+      <div class="tab-content" id="tab-car">
+        <ul class="checklist">
+          <li><label><input type="checkbox" class="chk-item" /> รถยนต์ 4 ประตู หรือรถ SUV/MPV สภาพดี</label></li>
+          <li><label><input type="checkbox" class="chk-item" /> อายุรถไม่เกิน 9-10 ปี (ขึ้นอยู่กับประเภทรถและพื้นที่)</label></li>
+          <li><label><input type="checkbox" class="chk-item" /> มี พ.ร.บ. และภาษีรถยนต์ที่ยังไม่หมดอายุ</label></li>
+        </ul>
+      </div>
+
+      <div class="tab-content" id="tab-docs">
+        <ul class="checklist">
+          <li><label><input type="checkbox" class="chk-item" /> บัตรประจำตัวประชาชน (ตัวจริง)</label></li>
+          <li><label><input type="checkbox" class="chk-item" /> ใบอนุญาตขับขี่รถยนต์ (ตัวจริง)</label></li>
+          <li><label><input type="checkbox" class="chk-item" /> เล่มทะเบียนรถยนต์ (หน้าเจ้าของรถและหน้ารายการเสียภาษี)</label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="section section-alt" id="steps">
+    <div class="container">
+      <div class="section-header">
+        <h2>ขั้นตอนการสมัคร 4 ขั้นตอนง่าย ๆ</h2>
+        <p>สมัครออนไลน์ได้ทุกที่ รออนุมัติไว พร้อมออกวิ่งรับงานได้ทันที</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>ลงทะเบียนออนไลน์</h3>
+          <p>กรอกชื่อ เบอร์โทร และข้อมูลรถผ่านแบบฟอร์มด้านบน</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>อัปโหลดเอกสาร</h3>
+          <p>ถ่ายรูปเอกสารสำคัญส่งผ่านแอปพลิเคชัน DriveTH Driver</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>อบรมออนไลน์</h3>
+          <p>เรียนรู้การใช้งานแอปฯ และมาตรฐานการบริการผ่านวิดีโอสั้น ๆ</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>เปิดระบบรับงาน</h3>
+          <p>เมื่อบัญชีได้รับการอนุมัติ สามารถกดรับงานและสร้างรายได้ได้ทันที</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>คำถามที่พบบ่อย (FAQ)</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">ไม่มีรถยนต์ส่วนตัว สามารถสมัครขับได้ไหม? <span>+</span></button>
+          <div class="faq-a">ได้ครับ เรามีโครงการเช่ารถยนต์กับพาร์ทเนอร์บริษัทรถเช่า สามารถเลือกตัวเลือก "สนใจเช่ารถขับ" ในแบบฟอร์มลงทะเบียนได้เลย</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">ต้องใช้เวลานานแค่ไหนในการอนุมัติบัญชี? <span>+</span></button>
+          <div class="faq-a">โดยปกติจะใช้เวลาตรวจสอบเอกสารและประวัติประมาณ 1–3 วันทำการ (ไม่รวมวันหยุดนักขัตฤกษ์)</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">ได้รับเงินค่าโดยสารอย่างไร? <span>+</span></button>
+          <div class="faq-a">ผู้โดยสารที่จ่ายเงินสดคุณจะได้รับเงินทันที ส่วนยอดที่จ่ายผ่านบัตรหรือวอลเล็ตจะเข้ากระเป๋าเงินในแอปฯ และโอนเข้าบัญชีธนาคารของคุณได้ทุกวัน</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">ขับเป็นอาชีพเสริมเฉพาะวันหยุดได้หรือไม่? <span>+</span></button>
+          <div class="faq-a">ได้แน่นอนครับ DriveTH ไม่มีการบังคับชั่วโมงการทำงาน คุณสามารถเปิดแอปฯ รับงานเฉพาะช่วงเวลาที่สะดวกได้</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo footer-logo">
+          <span class="logo-badge">D</span>
+          <span class="logo-text">Drive<span>TH</span></span>
+        </div>
+        <p>© 2026 DriveTH. เว็บไซต์ตัวอย่างสำหรับการสมัครพาร์ทเนอร์คนขับรถยนต์</p>
+      </div>
+      <div class="footer-links">
+        <a href="#benefits">สิทธิประโยชน์</a>
+        <a href="#calculator">คำนวณรายได้</a>
+        <a href="#requirements">คุณสมบัติ</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

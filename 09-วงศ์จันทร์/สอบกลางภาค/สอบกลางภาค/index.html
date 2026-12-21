@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenPoint — แพลตฟอร์มรับซื้อและแลกขยะรีไซเคิลเป็นแต้ม</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- คอมโพเนนต์ที่ 1: Navbar -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">GreenPoint <span class="brand-badge">Recycle</span></a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="เปิดเมนูนำทาง">☰</button>
+      <nav id="mainNav">
+        <a href="#home">หน้าหลัก</a>
+        <a href="#rates">อัตราแลกแต้ม</a>
+        <a href="#pickup">นัดรับขยะ</a>
+        <a href="#footer">ติดต่อเรา</a>
+        <a href="#pickup" class="btn">แลกแต้มเลย</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- คอมโพเนนต์ที่ 2: Hero Section -->
+    <section class="hero">
+      <div>
+        <span class="hero-tag">เปลี่ยนขยะในบ้านให้มีมูลค่า</span>
+        <h1>ขายขยะรีไซเคิลและแลกเป็นแต้ม รับถึงหน้าบ้านในคลิกเดียว</h1>
+        <p>เช็กราคารับซื้อชัดเจน เรียกรถเข้ารับขยะถึงหอพักหรือบ้านพัก เลือกรับเป็นเงินสดหรือสะสมแต้มแลกส่วนลดร้านค้าพาร์ตเนอร์ได้ทันที</p>
+        <div class="hero-actions">
+          <a href="#pickup" class="btn">นัดรับขยะทันที</a>
+          <a href="#rates" class="btn btn-outline">ดูอัตราแลกแต้ม</a>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=80" alt="การคัดแยกขยะรีไซเคิลเพื่อสิ่งแวดล้อม" />
+    </section>
+
+    <!-- คอมโพเนนต์ที่ 3: Service / Rate / Impact Section -->
+    <section class="section" id="rates">
+      <h2 class="section-title">ประเภทขยะที่รับซื้อและผลกระทบสิ่งแวดล้อม</h2>
+      <p class="section-sub">คัดแยกขยะสะอาดตามประเภทเพื่อรับแต้มพิเศษเพิ่ม +10% ทันที</p>
+
+      <div class="impact-box">
+        <div class="impact-item">
+          <strong>12,480 กก.</strong>
+          <span>ปริมาณขยะรีไซเคิลที่เก็บกลับเข้าระบบแล้ว</span>
+        </div>
+        <div class="impact-item">
+          <strong>18,720 กก. CO₂e</strong>
+          <span>ช่วยลดการปล่อยก๊าซเรือนกระจกสะสม</span>
+        </div>
+        <div class="impact-item">
+          <strong>340+ ครัวเรือน</strong>
+          <span>สมาชิกที่ร่วมแยกขยะในชุมชนและหอพัก</span>
+        </div>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div>
+            <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=800&q=80" alt="ขวดพลาสติกใส PET" />
+            <div class="card-body">
+              <div class="card-title">ขวดพลาสติกใส (PET)</div>
+              <p class="card-desc">เทน้ำออก แกะฉลากและบีบแบนเพื่อประหยัดพื้นที่จัดเก็บ</p>
+              <div class="card-eco">ลดขยะพลาสติกตกค้างและลดคาร์บอน 1.5 กก./กก.</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="rate">120 แต้ม / กก. (หรือ 12 บาท)</span>
+            <button type="button" class="btn choose-waste" data-waste="ขวดพลาสติกใส (PET)">นัดรับ</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <img src="https://images.unsplash.com/photo-1595278069441-2cf29f8005a4?auto=format&fit=crop&w=800&q=80" alt="กระป๋องอะลูมิเนียม" />
+            <div class="card-body">
+              <div class="card-title">กระป๋องอะลูมิเนียม</div>
+              <p class="card-desc">กระป๋องน้ำอัดลมและเครื่องดื่ม ล้างสะอาดและทำให้แห้ง</p>
+              <div class="card-eco">ประหยัดพลังงานผลิตใหม่ได้ถึง 95%</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="rate">350 แต้ม / กก. (หรือ 35 บาท)</span>
+            <button type="button" class="btn choose-waste" data-waste="กระป๋องอะลูมิเนียม">นัดรับ</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <img src="https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=800&q=80" alt="กล่องกระดาษลัง" />
+            <div class="card-body">
+              <div class="card-title">กล่องกระดาษลัง / กระดาษขาว</div>
+              <p class="card-desc">แกะเทปกาวออก พับให้แบนและมัดรวมกันไม่ให้เปียกชื้น</p>
+              <div class="card-eco">1 ตันช่วยรักษาต้นไม้ได้ประมาณ 17 ต้น</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="rate">50 แต้ม / กก. (หรือ 5 บาท)</span>
+            <button type="button" class="btn choose-waste" data-waste="กล่องกระดาษลัง / กระดาษขาว">นัดรับ</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- คอมโพเนนต์ที่ 4: Action Form -->
+    <section class="section" id="pickup">
+      <h2 class="section-title">แบบฟอร์มนัดรับขยะรีไซเคิล / สะสมแต้ม</h2>
+      <p class="section-sub">กรอกข้อมูลด้านล่าง ทีมงานจะยืนยันเวลานัดรับภายใน 30 นาที</p>
+
+      <div class="form-wrapper">
+        <form id="pickupForm" novalidate>
+          <div class="form-group">
+            <label for="customerName">ชื่อ-นามสกุล *</label>
+            <input type="text" id="customerName" placeholder="เช่น ณัฐพล รักษ์โลก" />
+            <div class="error" id="errName"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="customerEmail">อีเมล *</label>
+            <input type="email" id="customerEmail" placeholder="example@email.com" />
+            <div class="error" id="errEmail"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">เบอร์โทรศัพท์ *</label>
+            <input type="tel" id="customerPhone" placeholder="0812345678" />
+            <div class="error" id="errPhone"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="wasteType">ประเภทขยะรีไซเคิลหลัก *</label>
+            <select id="wasteType">
+              <option value="">-- เลือกประเภทขยะ --</option>
+              <option value="ขวดพลาสติกใส (PET)">ขวดพลาสติกใส (PET) — 120 แต้ม/กก.</option>
+              <option value="กระป๋องอะลูมิเนียม">กระป๋องอะลูมิเนียม — 350 แต้ม/กก.</option>
+              <option value="กล่องกระดาษลัง / กระดาษขาว">กล่องกระดาษลัง / กระดาษขาว — 50 แต้ม/กก.</option>
+              <option value="คละหลายประเภท">คละหลายประเภท (ชั่งหน้างาน)</option>
+            </select>
+            <div class="error" id="errWaste"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="pickupDate">วันที่ต้องการให้เข้ารับ *</label>
+            <input type="date" id="pickupDate" />
+            <div class="error" id="errDate"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="addressNote">ที่อยู่ / หอพัก และน้ำหนักโดยประมาณ *</label>
+            <textarea id="addressNote" rows="3" placeholder="เช่น หอพักกรีนวิว ห้อง 304 ประมาณ 5 กิโลกรัม"></textarea>
+            <div class="error" id="errAddress"></div>
+          </div>
+
+          <button type="submit" class="btn">ยืนยันการนัดรับขยะ</button>
+          <div class="success-message" id="successBox"></div>
+        </form>
+
+        <aside class="reward-guide">
+          <h3>ของรางวัลสำหรับแลกแต้ม</h3>
+          <p class="reward-note">10 แต้ม มีมูลค่าเท่ากับ 1 บาท หรือแลกสิทธิพิเศษดังนี้:</p>
+          <ul class="reward-list">
+            <li><span>คูปองส่วนลดกาแฟร้านพาร์ตเนอร์ 20 บาท</span><strong>180 แต้ม</strong></li>
+            <li><span>ถุงผ้าแคนวาส GreenPoint</span><strong>450 แต้ม</strong></li>
+            <li><span>เครดิตเงินคืนเข้าพร้อมเพย์ 50 บาท</span><strong>500 แต้ม</strong></li>
+            <li><span>สมทบทุนปลูกต้นไม้ในชุมชน 1 ต้น</span><strong>300 แต้ม</strong></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- คอมโพเนนต์ที่ 5: Footer -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>GreenPoint</h3>
+        <p class="footer-text">พันธกิจด้านสิ่งแวดล้อม: เปลี่ยนทุกการแยกขยะให้เป็นพลังหมุนเวียน ลดขยะฝังกลบ และสร้างรายได้กลับคืนสู่ชุมชนอย่างยั่งยืน</p>
+      </div>
+      <div>
+        <h4>เมนูสำคัญ</h4>
+        <a href="#home">หน้าหลัก</a>
+        <a href="#rates">อัตราแลกแต้มและผลกระทบ</a>
+        <a href="#pickup">แบบฟอร์มนัดรับขยะ</a>
+      </div>
+      <div>
+        <h4>ติดต่อเรา</h4>
+        <p class="footer-text">โทร: 08-1234-5678</p>
+        <p class="footer-text">อีเมล: contact@greenpoint.example</p>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="social-pill">Facebook</a>
+          <a href="https://line.me" target="_blank" rel="noopener" class="social-pill">LINE OA</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="social-pill">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2569 GreenPoint Recycle Platform. สงวนลิขสิทธิ์
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

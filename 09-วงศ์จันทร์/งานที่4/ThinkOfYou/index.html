@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ThinkOfYou – Share the love</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600&family=Mali:wght@400;600&family=Pacifico&display=swap" rel="stylesheet" />
+<style>
+:root{--pink:#ffd6e0;--pd:#ffb3c6;--cream:#fff6e8;--red:#e8505b;--rd:#c93a47;--ink:#5b2a35;--sh:0 14px 30px rgba(201,58,71,.18)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Fredoka,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 8%,var(--pink),transparent 38%),radial-gradient(circle at 92% 30%,#ffe3ea,transparent 40%),var(--cream);overflow-x:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:16px clamp(14px,4vw,40px)}
+.logo{font:1.5rem Pacifico,cursive;color:var(--red);text-decoration:none;display:flex;gap:8px;align-items:center}
+.lh{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:var(--sh);font-size:1rem}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a,nav button{padding:7px 14px;border-radius:999px;border:0;background:rgba(255,255,255,.7);color:var(--ink);font:500 .95rem Fredoka,sans-serif;text-decoration:none;cursor:pointer}
+nav a:hover,nav button:hover{background:#fff;color:var(--red)}
+nav .me{color:var(--red);font-weight:600}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:8px 16px 40px}
+.view{display:none}.view.on{display:block}
+h1.pg{font:400 clamp(1.8rem,5vw,2.7rem) Pacifico,cursive;color:var(--red);text-align:center;margin:8px 0 4px}
+.sub{text-align:center;margin:0 0 20px}
+.hero{position:relative;text-align:center;padding:clamp(16px,5vw,48px) 0 8px}
+.hero h1{margin:0;line-height:1.05}
+.hero .a{display:block;font:400 clamp(2.6rem,9vw,5.6rem) Pacifico,cursive;color:var(--red);text-shadow:3px 3px 0 #fff,6px 6px 0 var(--pd)}
+.hero .b{display:block;margin-top:8px;font:700 clamp(1.6rem,5vw,2.8rem) Caveat,cursive}
+.dc{position:absolute;color:var(--red);animation:fl 5s ease-in-out infinite;pointer-events:none}
+@keyframes fl{50%{transform:translateY(-12px) rotate(8deg)}}
+.home-card{max-width:760px;margin:28px auto;transform:rotate(-1.5deg);transition:transform .3s}.home-card:hover{transform:none}
+.panel{background:rgba(255,255,255,.88);border-radius:24px;box-shadow:var(--sh);padding:24px}
+.narrow{max-width:440px;margin:0 auto}
+.center{text-align:center}
+label,.fl{display:block;font-weight:500;margin-bottom:14px}
+input,textarea,select{display:block;width:100%;margin-top:6px;padding:10px 14px;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--pink);border-radius:14px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--red)}
+input[type=range]{padding:0;accent-color:var(--red)}
+.bad{border-color:var(--rd)!important;background:#fff0f1}
+.btn{font:600 1rem Fredoka,sans-serif;padding:11px 22px;border-radius:999px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{transform:translateY(-2px)}.btn.p{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--rd)}.btn.s{padding:7px 14px;font-size:.9rem}
+.btn.big{font-size:1.25rem;padding:15px 38px;box-shadow:0 6px 0 var(--rd),0 14px 24px rgba(201,58,71,.3)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.acts.center{justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--pd);cursor:pointer}.sw.on{box-shadow:0 0 0 3px var(--red)}
+.st{font-size:1.4rem;width:44px;height:44px;border-radius:14px;border:2px solid var(--pink);background:#fff;cursor:pointer}
+.msg{min-height:1.4em;margin:0 0 10px;font-weight:500}.msg.err{color:var(--rd)}.msg.ok{color:#2e7d4f}
+.alt{text-align:center;margin:14px 0 0}.alt a{color:var(--red)}
+small{font-weight:400;opacity:.7}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;align-items:start}
+.sticky{position:sticky;top:12px;text-align:center}
+.pctl{background:var(--cream);border-radius:16px;padding:12px;margin-top:10px}.pctl[hidden]{display:none}
+.info{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}.info dt{font-weight:600}.info dd{margin:0;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.item{background:rgba(255,255,255,.88);border-radius:24px;box-shadow:var(--sh);padding:14px}.item p{margin:10px 0 0;font-size:.95rem}
+.search{max-width:420px;margin:0 auto 22px}
+.big-card{max-width:820px;margin:0 auto}
+footer{text-align:center;padding:20px 12px 28px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;z-index:50;max-width:90vw;text-align:center}
+/* postcard (scales with container) */
+.pc-wrap{container-type:inline-size;width:100%}
+.pc{position:relative;display:grid;grid-template-columns:1.6fr 1fr;gap:4cqw;aspect-ratio:3/2;padding:5cqw;background:var(--bg);border:1.2cqw solid #e8505b;border-radius:2cqw;overflow:hidden;color:var(--ink);box-shadow:var(--sh);text-align:left;touch-action:pan-y}
+.pc[data-theme=airmail]{border-image:repeating-linear-gradient(135deg,#e8505b 0 14px,#fff 14px 24px,#5b8fd6 24px 38px,#fff 38px 48px) 12;border-radius:0}
+.pc[data-theme=dotted]{border-color:#c08a6b;border-style:dashed}
+.pc[data-theme=hearts]{border-color:#ff8fa8}
+.pc[data-theme=hearts]::after{content:"♥  ♥  ♥  ♥  ♥";position:absolute;bottom:.5cqw;left:0;right:0;text-align:center;color:#ff8fa8;font-size:3cqw;letter-spacing:2cqw}
+.pc-main{min-width:0;overflow:hidden}
+.pc-title{margin:0 0 2cqw;font-size:5cqw;font-weight:600;line-height:1.15}
+.pc-msg{margin:0;font-size:calc(3.4cqw*var(--fs,1));line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.pc-msg.ph{opacity:.4}
+.pc-side{border-left:.4cqw dashed rgba(91,42,53,.3);padding-left:3cqw;display:flex;flex-direction:column;justify-content:flex-end;gap:3cqw;min-width:0}
+.pc-stamp{align-self:flex-end;margin-bottom:auto;width:11cqw;height:13.5cqw;display:grid;place-items:center;background:var(--pink);color:var(--red);font-size:5cqw;border:.6cqw solid #fff;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.15);transform:rotate(4deg)}
+.pc-line{margin:0;font-size:3.4cqw;border-bottom:.3cqw solid var(--pd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-sticker{position:absolute;transform:translate(-50%,-50%);font-size:6cqw;line-height:1;user-select:none;z-index:3}
+.pc-sticker.rm{cursor:pointer}.pc-sticker.rm:hover{filter:drop-shadow(0 0 4px var(--red))}
+.pc-photo{position:absolute;z-index:2;background:#fff;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.25)}
+.pc-photo img{display:block;width:100%;height:auto;pointer-events:none}
+.fr-none{background:none;box-shadow:none}.fr-white{padding:.8cqw}.fr-polaroid{padding:.8cqw .8cqw 3.4cqw}
+.pc-photo.ed{cursor:grab;touch-action:none}.pc-photo.sel{outline:.5cqw dashed var(--red);outline-offset:.4cqw}
+.font-Mali{font-family:Mali,cursive}.font-Caveat{font-family:Caveat,Mali,cursive}.font-Caveat .pc-msg{font-size:calc(4.2cqw*var(--fs,1))}
+.font-Pacifico{font-family:Pacifico,Mali,cursive}.font-Pacifico .pc-title{font-size:4.2cqw}.font-Fredoka{font-family:Fredoka,Mali,sans-serif}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.sticky{position:static;order:-1}}
+@media(max-width:480px){.row{grid-template-columns:1fr}.acts .btn{flex:1 1 100%;text-align:center}.grid{grid-template-columns:1fr}.dc{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#/"><span class="lh">♥</span>ThinkOfYou</a><nav id="nav"></nav></header>
+<main>
+<section class="view" id="v-home">
+  <div class="hero"><span class="dc" style="left:6%;top:30%;font-size:2.2rem">♥</span><span class="dc" style="right:8%;top:12%;font-size:3rem;color:var(--pd)">♥</span><span class="dc" style="right:18%;top:75%;font-size:1.5rem">✿</span>
+    <h1><span class="a">Share the love</span><span class="b">with someone special</span></h1></div>
+  <div class="home-card"><div id="homeCard"></div></div>
+  <p class="center"><a class="btn p big" href="#/create">Create a postcard</a></p>
+</section>
+
+<section class="view" id="v-register"><h1 class="pg">Join ThinkOfYou</h1><p class="sub">Create an account to keep your postcards.</p>
+  <form class="panel narrow" data-f="register" novalidate>
+    <label>Username<input name="username" maxlength="20" autocomplete="username"></label>
+    <label>Email<input name="email" type="email" autocomplete="email"></label>
+    <label>Password (8+ characters)<input name="password" type="password" autocomplete="new-password"></label>
+    <label>Confirm password<input name="confirm" type="password" autocomplete="new-password"></label>
+    <p class="msg" role="alert"></p><button class="btn p" type="submit">Register</button>
+    <p class="alt">Already a member? <a href="#/login">Log in</a></p></form></section>
+
+<section class="view" id="v-login"><h1 class="pg">Welcome back</h1><p class="sub">Log in to save and see your postcards.</p>
+  <form class="panel narrow" data-f="login" novalidate>
+    <label>Email<input name="email" type="email" autocomplete="email"></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password"></label>
+    <p class="msg" role="alert"></p><button class="btn p" type="submit">Log in</button>
+    <p class="alt"><a href="#/forgot">Forgot password?</a> · <a href="#/register">Register</a></p></form></section>
+
+<section class="view" id="v-forgot"><h1 class="pg">Reset password</h1><p class="sub">We’ll email you a reset link.</p>
+  <form class="panel narrow" data-f="forgot" novalidate>
+    <label>Email<input name="email" type="email" autocomplete="email"></label>
+    <p class="msg" role="alert"></p><button class="btn p" type="submit">Send reset link</button>
+    <p class="alt"><a href="#/login">Back to log in</a></p></form></section>
+
+<section class="view" id="v-reset"><h1 class="pg">Choose a new password</h1><p class="sub"></p>
+  <form class="panel narrow" data-f="reset" novalidate>
+    <label>New password (8+ characters)<input name="password" type="password" autocomplete="new-password"></label>
+    <p class="msg" role="alert"></p><button class="btn p" type="submit">Update password</button></form></section>
+
+<section class="view" id="v-create"><h1 class="pg">Create your postcard</h1><p class="sub">Fill in the details and watch it come to life.</p>
+  <div class="cols">
+    <div class="panel">
+      <label>To<input id="f-to" maxlength="30" placeholder="Who is it for?"></label>
+      <label>From<input id="f-from" maxlength="30" placeholder="Your name"></label>
+      <label>Title<input id="f-title" maxlength="40" placeholder="Thank You for Everything!"></label>
+      <label>Message<textarea id="f-message" rows="4" maxlength="280" placeholder="Write something sweet…"></textarea></label>
+      <div class="fl">Background colour<div class="chips" id="colors"></div></div>
+      <div class="row"><label>Theme<select id="f-theme"></select></label><label>Font<select id="f-font"></select></label></div>
+      <label>Text size <small id="fsv"></small><input id="f-fs" type="range" min="70" max="140" step="5"></label>
+      <div class="fl">Stickers <small>(click one on the card to remove it)</small><div class="chips" id="stickers"></div></div>
+      <div class="fl">Photos <small>(JPG, PNG, WEBP · max 5 MB · up to 8)</small>
+        <input id="f-photo" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        <div class="chips"><button type="button" class="btn s" id="addPhoto">+ Add photos</button></div></div>
+      <div class="pctl" id="pctl" hidden>
+        <label>Size<input id="p-size" type="range" min="10" max="80"></label>
+        <label>Rotate<input id="p-rot" type="range" min="-180" max="180"></label>
+        <label>Frame<select id="p-frame"><option value="white">White border</option><option value="polaroid">Polaroid</option><option value="none">No frame</option></select></label>
+        <input id="f-replace" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <div class="acts" style="margin-top:0"><button type="button" class="btn s" id="p-replace">Replace</button><button type="button" class="btn s" id="p-del">Delete photo</button></div>
+        <small>Drag a photo on the card to move it.</small></div>
+      <div class="acts"><button type="button" class="btn" id="b-prev">Preview</button><button type="button" class="btn" id="b-reset">Reset</button><button type="button" class="btn p" id="b-save">Save Postcard</button><button type="button" class="btn p" id="b-dl">Download PNG</button></div>
+    </div>
+    <div class="panel sticky"><div id="cardEdit"></div><button type="button" class="btn s" id="b-clear" style="margin-top:14px">Clear stickers</button></div>
+  </div></section>
+
+<section class="view" id="v-preview"><h1 class="pg">Your postcard</h1>
+  <div class="panel center narrow" id="pv-empty" hidden><p>No postcard to show yet.</p><a class="btn p" href="#/create">Create one</a></div>
+  <div id="pv-box" hidden><div class="big-card"><div id="cardView"></div></div>
+    <div class="acts center"><a class="btn" id="pv-edit" href="#/create">← Back to edit</a><button class="btn p" id="pv-dl">Download PNG</button><button class="btn p" id="pv-share">Share</button><button class="btn" id="pv-copy">Copy link</button></div></div></section>
+
+<section class="view" id="v-saved"><h1 class="pg">My postcards</h1><p class="sub">Your saved postcards, newest first.</p>
+  <input id="q" class="search" type="search" placeholder="Search postcards…" aria-label="Search postcards"><div class="grid" id="list"></div>
+  <p class="center" style="margin-top:24px"><a class="btn p" href="#/create" id="newCard">Create a new postcard</a></p></section>
+
+<section class="view" id="v-account"><h1 class="pg">My account</h1>
+  <div class="panel narrow"><dl class="info"><dt>Username</dt><dd id="a-name">…</dd><dt>Email</dt><dd id="a-email">…</dd><dt>Joined</dt><dd id="a-join">…</dd><dt>Postcards created</dt><dd id="a-count">…</dd></dl>
+    <div class="acts"><button class="btn" id="a-edit">Edit account</button><button class="btn p" id="a-out">Log out</button></div>
+    <form data-f="account" id="a-form" hidden novalidate style="margin-top:18px">
+      <label>Username<input name="username" maxlength="20"></label>
+      <label>New password (optional)<input name="password" type="password" autocomplete="new-password"></label>
+      <p class="msg" role="alert"></p><button class="btn p" type="submit">Save changes</button></form></div></section>
+</main>
+<footer>Designed &amp; built with <span style="color:var(--red)">♥</span> by <b>Your Name</b></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ============ CONFIG – paste your own values (publishable key only!) ============ */
+const CFG = { url: "https://YOUR-PROJECT-REF.supabase.co", key: "YOUR_SUPABASE_PUBLISHABLE_KEY" };
+/* ================================================================================ */
+const sb = CFG.url.includes("YOUR-") || !window.supabase ? null : supabase.createClient(CFG.url, CFG.key);
+const BUCKET = "postcard-photos";
+const COLORS = ["#fff6e8", "#ffd6e0", "#ffe9b8", "#dff3e4", "#dbeafe"];
+const THEMES = { airmail: "Airmail", dotted: "Kraft dashed", hearts: "Pink hearts" };
+const TCOL = { airmail: "#e8505b", dotted: "#c08a6b", hearts: "#ff8fa8" };
+const FONTS = ["Mali", "Caveat", "Pacifico", "Fredoka"];
+const STICKERS = ["♥", "💌", "🌸", "🌷", "⭐", "🧸", "🎀", "☁️", "🍓", "✨"];
+const FR = { none: { s: 0, t: 0, b: 0 }, white: { s: 9.6, t: 9.6, b: 9.6 }, polaroid: { s: 9.6, t: 9.6, b: 41 } };
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : "i" + Date.now() + Math.random().toString(16).slice(2));
+const clamp = (n) => Math.max(0, Math.min(100, n));
+const base = () => location.href.split("#")[0];
+function el(t, c, x) { const n = document.createElement(t); if (c) n.className = c; if (x !== undefined) n.textContent = x; return n; }
+function toast(m) { $(".toast")?.remove(); const t = el("div", "toast", m); document.body.append(t); setTimeout(() => t.remove(), 3000); }
+
+const blank = () => ({ title: "Thank You for Everything!", from: "", to: "", message: "", bg: COLORS[0], theme: "airmail", font: "Mali", fs: 100, stickers: [], photos: [] });
+let cur = blank(), user = null, sel = null, afterLogin = "#/";
+try { Object.assign(cur, JSON.parse(localStorage.getItem("tou_draft") || "{}"), { photos: [] }); } catch {}
+const saveDraft = () => { try { localStorage.setItem("tou_draft", JSON.stringify({ ...cur, id: undefined, origPaths: undefined, photos: [] })); } catch {} };
+
+/* ---------- postcard rendering ---------- */
+function renderCard(box, d, o = {}) {
+  box.className = "pc-wrap"; box.replaceChildren();
+  const pc = el("div", "pc font-" + d.font);
+  pc.dataset.theme = d.theme; pc.style.setProperty("--bg", d.bg); pc.style.setProperty("--fs", (d.fs || 100) / 100);
+  const m = el("div", "pc-main"); m.append(el("h2", "pc-title", d.title || "Your title"), el("p", "pc-msg" + (d.message ? "" : " ph"), d.message || "Your message will appear here…"));
+  const s = el("div", "pc-side"), to = el("p", "pc-line"), fr = el("p", "pc-line");
+  to.append("to: ", el("b", "", d.to || "…")); fr.append("from: ", el("b", "", d.from || "…"));
+  s.append(el("div", "pc-stamp", "♥"), to, fr); pc.append(m, s);
+  d.photos.forEach((p) => {
+    const w = el("div", "pc-photo fr-" + p.frame + (o.edit ? " ed" : "")); w.dataset.id = p.id;
+    w.style.cssText = `left:${p.x}%;top:${p.y}%;width:${p.w}%;transform:translate(-50%,-50%) rotate(${p.rot}deg)`;
+    const i = el("img"); i.src = p.src; i.alt = ""; i.draggable = false; w.append(i);
+    if (o.edit) drag(w, p, pc);
+    pc.append(w);
+  });
+  d.stickers.forEach((t, i) => {
+    const b = el("span", "pc-sticker", t.e); b.style.left = t.x + "%"; b.style.top = t.y + "%";
+    if (o.edit) { b.classList.add("rm"); b.title = "Click to remove"; b.onclick = () => { cur.stickers.splice(i, 1); paint(); }; }
+    pc.append(b);
+  });
+  if (o.edit) pc.addEventListener("pointerdown", (e) => { if (!e.target.closest(".pc-photo,.pc-sticker")) selectPhoto(null); });
+  box.append(pc);
+}
+function drag(w, p, pc) {
+  w.onpointerdown = (e) => {
+    e.preventDefault(); e.stopPropagation(); selectPhoto(p.id); w.setPointerCapture(e.pointerId);
+    const r = pc.getBoundingClientRect(), sx = e.clientX, sy = e.clientY, ox = p.x, oy = p.y;
+    w.onpointermove = (m) => { p.x = clamp(ox + ((m.clientX - sx) / r.width) * 100); p.y = clamp(oy + ((m.clientY - sy) / r.height) * 100); w.style.left = p.x + "%"; w.style.top = p.y + "%"; };
+    w.onpointerup = () => { w.onpointermove = w.onpointerup = null; };
+  };
+}
+function selectPhoto(id) {
+  sel = id;
+  $$("#cardEdit .pc-photo").forEach((w) => w.classList.toggle("sel", w.dataset.id === id));
+  const p = cur.photos.find((x) => x.id === id);
+  $("#pctl").hidden = !p;
+  if (p) { $("#p-size").value = p.w; $("#p-rot").value = p.rot; $("#p-frame").value = p.frame; }
+}
+function paint() { renderCard($("#cardEdit"), cur, { edit: true }); selectPhoto(cur.photos.some((p) => p.id === sel) ? sel : null); saveDraft(); }
+
+/* ---------- PNG export (canvas) ---------- */
+const loadImg = (src) => new Promise((r) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+function wrapText(x, text, px, py, mw, lh) {
+  const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: "word" }) : null;
+  let y = py;
+  for (const para of text.split("\n")) {
+    let line = "";
+    for (const t of seg ? [...seg.segment(para)].map((s) => s.segment) : [...para]) {
+      if (x.measureText(line + t).width > mw && line.trim()) { x.fillText(line.trim(), px, y); y += lh; line = t; } else line += t;
+    }
+    x.fillText(line.trim(), px, y); y += lh; if (y > 730) break;
+  }
+}
+async function cardBlob(d) {
+  await Promise.all([`60px "${d.font}"`].map((f) => document.fonts.load(f, "Aa ก").catch(() => {})));
+  const imgs = await Promise.all(d.photos.map((p) => loadImg(p.src)));
+  const c = Object.assign(document.createElement("canvas"), { width: 1200, height: 800 }), x = c.getContext("2d"), ff = `"${d.font}","Mali",cursive`;
+  x.fillStyle = d.bg; x.fillRect(0, 0, 1200, 800);
+  x.strokeStyle = TCOL[d.theme] || TCOL.airmail; x.lineWidth = 14; x.setLineDash(d.theme === "dotted" ? [26, 16] : []); x.strokeRect(10, 10, 1180, 780); x.setLineDash([]);
+  x.fillStyle = "#5b2a35"; x.font = `62px ${ff}`; x.fillText(d.title || "", 70, 140, 660);
+  x.font = `${40 * (d.fs || 100) / 100}px ${ff}`; wrapText(x, d.message || "", 70, 240, 660, 58 * (d.fs || 100) / 100);
+  x.strokeStyle = "rgba(91,42,53,.3)"; x.lineWidth = 3; x.setLineDash([10, 10]); x.beginPath(); x.moveTo(790, 70); x.lineTo(790, 730); x.stroke(); x.setLineDash([]);
+  x.fillStyle = "#ffd6e0"; x.fillRect(980, 60, 150, 180); x.fillStyle = "#e8505b"; x.font = "80px serif"; x.textAlign = "center"; x.fillText("♥", 1055, 175); x.textAlign = "left";
+  x.fillStyle = "#5b2a35"; x.font = `42px ${ff}`; x.fillText("to: " + (d.to || ""), 830, 430, 320); x.fillText("from: " + (d.from || ""), 830, 570, 320);
+  x.fillRect(830, 442, 320, 3); x.fillRect(830, 582, 320, 3);
+  d.photos.forEach((p, k) => {
+    const im = imgs[k]; if (!im) return;
+    const pad = FR[p.frame] || FR.none, W = p.w * 12, iw = W - 2 * pad.s, ih = iw * im.naturalHeight / im.naturalWidth, H = ih + pad.t + pad.b;
+    x.save(); x.translate(p.x * 12, p.y * 8); x.rotate(p.rot * Math.PI / 180);
+    if (p.frame !== "none") { x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 14; x.fillStyle = "#fff"; x.fillRect(-W / 2, -H / 2, W, H); x.shadowColor = "transparent"; }
+    x.drawImage(im, -W / 2 + pad.s, -H / 2 + pad.t, iw, ih); x.restore();
+  });
+  x.font = "80px serif"; d.stickers.forEach((s) => x.fillText(s.e, s.x * 12 - 40, s.y * 8 + 28));
+  return new Promise((r) => c.toBlob(r, "image/png"));
+}
+function saveFile(b, n) { const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(b), download: n }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+async function download(d) { try { saveFile(await cardBlob(d), "postcard.png"); toast("Postcard downloaded ♥"); } catch { toast("Couldn’t create the image (a photo may be blocked)"); } }
+async function share(d) {
+  const text = `${d.title}\n\n${d.message}\n\n— ${d.from}`;
+  try {
+    const f = new File([await cardBlob(d)], "postcard.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) return await navigator.share({ files: [f], title: d.title, text });
+    if (navigator.share) return await navigator.share({ title: d.title, text, url: base() });
+  } catch (e) { if (e.name === "AbortError") return; }
+  copyLink(text);
+}
+async function copyLink(text) { try { await navigator.clipboard.writeText((text ? text + "\n" : "") + base()); toast("Link copied ♥"); } catch { toast("Couldn’t copy – please copy the address bar link"); } }
+
+/* ---------- Supabase data ---------- */
+async function hydrate(rows) {
+  const paths = rows.flatMap((r) => (r.photos || []).map((p) => p.path)), map = {};
+  if (paths.length) { const { data } = await sb.storage.from(BUCKET).createSignedUrls(paths, 3600); (data || []).forEach((d) => (map[d.path] = d.signedUrl)); }
+  return rows.map((r) => ({ id: r.id, title: r.title, from: r.sender_name, to: r.receiver_name, message: r.message, bg: r.background_color, theme: r.theme, font: r.font || "Mali", fs: r.font_size || 100, stickers: r.stickers || [], photos: (r.photos || []).map((p) => ({ ...p, id: uid(), src: map[p.path] || "" })), origPaths: (r.photos || []).map((p) => p.path), createdAt: r.created_at, updatedAt: r.updated_at }));
+}
+async function fetchCard(id) {
+  if (!sb) throw new Error("Supabase isn’t configured");
+  const { data, error } = await sb.from("postcards").select("*").eq("id", id).maybeSingle();
+  if (error) throw error; return data ? (await hydrate([data]))[0] : null;
+}
+function validate() {
+  const miss = ["to", "from", "message"].filter((k) => !cur[k].trim());
+  ["to", "from", "message"].forEach((k) => $("#f-" + k).classList.toggle("bad", miss.includes(k)));
+  if (miss.length) { $("#f-" + miss[0]).focus(); toast("Please fill in: " + miss.join(", ")); }
+  return !miss.length;
+}
+async function saveCard() {
+  if (!validate()) return;
+  if (!user) { afterLogin = "#/create"; toast("Please log in to save your postcard (your work is kept)"); location.hash = "#/login"; return; }
+  try {
+    for (const p of cur.photos) if (p.file) {
+      const ext = { "image/png": "png", "image/webp": "webp" }[p.file.type] || "jpg", path = `${user.id}/${uid()}.${ext}`;
+      const { error } = await sb.storage.from(BUCKET).upload(path, p.file, { contentType: p.file.type });
+      if (error) throw error; p.path = path; p.file = null;
+    }
+    const row = { user_id: user.id, title: cur.title, sender_name: cur.from, receiver_name: cur.to, message: cur.message, background_color: cur.bg, theme: cur.theme, font: cur.font, font_size: cur.fs, stickers: cur.stickers, photos: cur.photos.map(({ path, x, y, w, rot, frame }) => ({ path, x, y, w, rot, frame })) };
+    let r = null;
+    if (cur.id) { const q = await sb.from("postcards").update(row).eq("id", cur.id).select("id").maybeSingle(); if (q.error) throw q.error; r = q.data; }
+    if (!r) { const q = await sb.from("postcards").insert(row).select("id").single(); if (q.error) throw q.error; r = q.data; }
+    const gone = (cur.origPaths || []).filter((a) => !cur.photos.some((p) => p.path === a));
+    if (gone.length) await sb.storage.from(BUCKET).remove(gone);
+    cur.id = r.id; cur.origPaths = cur.photos.map((p) => p.path);
+    toast("Postcard saved ♥ (see My postcards)");
+  } catch (e) { toast("Couldn’t save: " + e.message); }
+}
+
+/* ---------- Create view ---------- */
+const FIELDS = ["to", "from", "title", "message", "theme", "font"];
+COLORS.forEach((c) => { const b = el("button", "sw"); b.type = "button"; b.style.background = c; b.dataset.c = c; b.setAttribute("aria-label", "Colour " + c); b.onclick = () => { cur.bg = c; fillForm(); paint(); }; $("#colors").append(b); });
+Object.entries(THEMES).forEach(([k, v]) => $("#f-theme").append(new Option(v, k)));
+FONTS.forEach((f) => $("#f-font").append(new Option(f, f)));
+STICKERS.forEach((e) => { const b = el("button", "st", e); b.type = "button"; b.setAttribute("aria-label", "Add sticker " + e); b.onclick = () => { if (cur.stickers.length >= 12) return toast("That’s plenty of stickers!"); cur.stickers.push({ e, x: 8 + Math.random() * 76, y: 12 + Math.random() * 72 }); paint(); }; $("#stickers").append(b); });
+function fillForm() {
+  FIELDS.forEach((k) => ($("#f-" + k).value = cur[k]));
+  $("#f-fs").value = cur.fs; $("#fsv").textContent = cur.fs + "%";
+  $$(".sw").forEach((s) => s.classList.toggle("on", s.dataset.c === cur.bg));
+}
+FIELDS.forEach((k) => $("#f-" + k).addEventListener("input", (e) => { cur[k] = e.target.value; paint(); }));
+$("#f-fs").oninput = (e) => { cur.fs = +e.target.value; $("#fsv").textContent = cur.fs + "%"; paint(); };
+$("#b-clear").onclick = () => { cur.stickers = []; paint(); };
+function addPhoto(f, target) {
+  if (!/^image\/(jpe?g|png|webp)$/.test(f.type)) return toast("Only JPG, PNG or WEBP images are supported");
+  if (f.size > 5e6) return toast("Each photo must be under 5 MB");
+  if (target) { target.file = f; target.path = null; target.src = URL.createObjectURL(f); return; }
+  if (cur.photos.length >= 8) return toast("Up to 8 photos per postcard");
+  const p = { id: uid(), file: f, path: null, src: URL.createObjectURL(f), x: 30 + Math.random() * 40, y: 30 + Math.random() * 40, w: 28, rot: 0, frame: "white" };
+  cur.photos.push(p); sel = p.id;
+}
+$("#addPhoto").onclick = () => $("#f-photo").click();
+$("#f-photo").onchange = (e) => { [...e.target.files].forEach((f) => addPhoto(f)); e.target.value = ""; paint(); };
+$("#p-replace").onclick = () => $("#f-replace").click();
+$("#f-replace").onchange = (e) => { const p = cur.photos.find((x) => x.id === sel); if (p && e.target.files[0]) addPhoto(e.target.files[0], p); e.target.value = ""; paint(); };
+$("#p-del").onclick = () => { cur.photos = cur.photos.filter((p) => p.id !== sel); sel = null; paint(); };
+[["#p-size", "w", Number], ["#p-rot", "rot", Number], ["#p-frame", "frame", String]].forEach(([s, k, f]) => $(s).oninput = (e) => { const p = cur.photos.find((x) => x.id === sel); if (p) { p[k] = f(e.target.value); paint(); } });
+$("#b-prev").onclick = () => validate() && (location.hash = "#/preview");
+$("#b-reset").onclick = () => { if (!confirm("Clear everything and start over?")) return; cur = blank(); sel = null; fillForm(); paint(); toast("Postcard reset"); };
+$("#b-save").onclick = saveCard;
+$("#b-dl").onclick = () => validate() && download(cur);
+$("#newCard").onclick = () => { cur = blank(); };
+
+async function vCreate(id) {
+  if (id && cur.id !== id) {
+    try { const c = await fetchCard(id); if (c) cur = { ...blank(), ...c }; else toast("Postcard not found"); } catch (e) { toast("Couldn’t load postcard: " + e.message); }
+  }
+  fillForm(); paint();
+}
+
+/* ---------- Other views ---------- */
+async function vPreview(id) {
+  let d = cur;
+  if (id) { try { d = await fetchCard(id); } catch { d = null; } }
+  const ok = d && (d.message || "").trim();
+  $("#pv-empty").hidden = !!ok; $("#pv-box").hidden = !ok;
+  if (!ok) return;
+  renderCard($("#cardView"), d);
+  $("#pv-edit").href = "#/create" + (id ? "/" + id : "");
+  $("#pv-dl").onclick = () => download(d); $("#pv-share").onclick = () => share(d); $("#pv-copy").onclick = () => copyLink();
+}
+async function vSaved() {
+  const list = $("#list"); list.replaceChildren(el("p", "center", "Loading…"));
+  let cards = [];
+  try { const { data, error } = await sb.from("postcards").select("*").order("created_at", { ascending: false }); if (error) throw error; cards = await hydrate(data); }
+  catch (e) { return list.replaceChildren(el("p", "center", "Couldn’t load your postcards: " + e.message)); }
+  const draw = () => {
+    const q = $("#q").value.trim().toLowerCase(), shown = cards.filter((c) => [c.title, c.to, c.from, c.message].join(" ").toLowerCase().includes(q));
+    list.replaceChildren();
+    if (!shown.length) return list.append(el("p", "center", cards.length ? "No postcards match your search." : "No postcards yet. Create one and press “Save Postcard”."));
+    shown.forEach((c) => {
+      const it = el("article", "item"), mini = el("div"), a = el("div", "acts");
+      renderCard(mini, c);
+      const open = el("a", "btn s", "Open"); open.href = "#/preview/" + c.id;
+      const ed = el("a", "btn s", "Edit"); ed.href = "#/create/" + c.id;
+      const dl = el("button", "btn s", "Download"); dl.onclick = () => download(c);
+      const del = el("button", "btn s", "Delete");
+      del.onclick = async () => {
+        if (!confirm("Delete this postcard?")) return;
+        const { error } = await sb.from("postcards").delete().eq("id", c.id);
+        if (error) return toast("Couldn’t delete: " + error.message);
+        if (c.origPaths.length) await sb.storage.from(BUCKET).remove(c.origPaths);
+        if (cur.id === c.id) cur = blank();
+        cards = cards.filter((x) => x.id !== c.id); toast("Postcard deleted"); draw();
+      };
+      a.append(open, ed, dl, del);
+      it.append(mini, el("p", "", `${c.title || "Untitled"} · To ${c.to} · ${new Date(c.updatedAt || c.createdAt).toLocaleDateString()}`), a);
+      list.append(it);
+    });
+  };
+  $("#q").oninput = draw; draw();
+}
+let profile = null;
+async function vAccount() {
+  const r = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle(); profile = r.data;
+  $("#a-name").textContent = (profile && profile.username) || user.user_metadata.username || "–";
+  $("#a-email").textContent = user.email;
+  $("#a-join").textContent = new Date((profile && profile.created_at) || user.created_at).toLocaleDateString();
+  const { count } = await sb.from("postcards").select("id", { count: "exact", head: true }); $("#a-count").textContent = count ?? "–";
+}
+$("#a-edit").onclick = () => { const f = $("#a-form"); f.hidden = !f.hidden; f.elements.username.value = $("#a-name").textContent; };
+$("#a-out").onclick = () => logout();
+async function logout() { if (sb) await sb.auth.signOut(); user = null; renderNav(); location.hash = "#/"; }
+
+/* ---------- Auth forms ---------- */
+const H = {
+  async register(f, say) {
+    const n = f.username.trim(), e = f.email.trim();
+    if (n.length < 3 || n.length > 20) return say("Username must be 3–20 characters.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return say("Please enter a valid email.");
+    if (f.password.length < 8) return say("Password must be at least 8 characters.");
+    if (f.password !== f.confirm) return say("Passwords do not match.");
+    const { data, error } = await sb.auth.signUp({ email: e, password: f.password, options: { data: { username: n }, emailRedirectTo: base() } });
+    if (error) return say(error.message);
+    if (data.user && data.user.identities && !data.user.identities.length) return say("This email is already registered. Try logging in.");
+    if (data.session) { user = data.user; renderNav(); location.hash = afterLogin; return; }
+    say("Almost done! Check your email for the confirmation link, then log in.", 1);
+  },
+  async login(f, say) {
+    const { data, error } = await sb.auth.signInWithPassword({ email: f.email.trim(), password: f.password });
+    if (error) return say(/confirm/i.test(error.message) ? "Please confirm your email first (check your inbox)." : "Incorrect email or password.");
+    user = data.user; renderNav(); location.hash = afterLogin;
+  },
+  async forgot(f, say) {
+    const { error } = await sb.auth.resetPasswordForEmail(f.email.trim(), { redirectTo: base() });
+    say(error ? error.message : "If that email is registered, a reset link is on its way.", !error);
+  },
+  async reset(f, say) {
+    if (f.password.length < 8) return say("Password must be at least 8 characters.");
+    const { error } = await sb.auth.updateUser({ password: f.password });
+    if (error) return say(error.message);
+    say("Password updated ♥", 1); setTimeout(() => (location.hash = "#/"), 1200);
+  },
+  async account(f, say) {
+    const n = f.username.trim();
+    if (n.length < 3 || n.length > 20) return say("Username must be 3–20 characters.");
+    if (f.password && f.password.length < 8) return say("Password must be at least 8 characters.");
+    const a = await sb.auth.updateUser({ data: { username: n }, ...(f.password ? { password: f.password } : {}) });
+    const p = await sb.from("profiles").update({ username: n }).eq("id", user.id);
+    if (a.error || p.error) return say((a.error || p.error).message);
+    if (a.data.user) user = a.data.user;
+    renderNav(); say("Account updated ♥", 1); vAccount();
+  }
+};
+$$("form[data-f]").forEach((form) => form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const m = form.querySelector(".msg"), say = (t, ok) => { m.textContent = t; m.className = "msg " + (ok ? "ok" : "err"); };
+  if (!sb) return say("Supabase isn’t configured yet – see README.txt.");
+  const btn = form.querySelector("[type=submit]"); btn.disabled = true; say("Please wait…", 1);
+  try { await H[form.dataset.f](Object.fromEntries(new FormData(form)), say); } catch (err) { say(err.message); }
+  btn.disabled = false;
+}));
+
+/* ---------- Router + nav ---------- */
+const GUARD = { saved: 1, account: 1 };
+function renderNav() {
+  const n = $("#nav"), a = (t, h, c) => Object.assign(el("a", c, t), { href: h });
+  n.replaceChildren(a("Home", "#/"), a("Create", "#/create"));
+  if (user) { const out = el("button", "", "Log out"); out.onclick = logout; n.append(a("My postcards", "#/saved"), a(user.user_metadata.username || user.email, "#/account", "me"), out); }
+  else n.append(a("Log in", "#/login"), a("Register", "#/register"));
+}
+async function route() {
+  const [name = "", arg] = (location.hash.startsWith("#/") ? location.hash.slice(2) : "").split("/");
+  let v = name || "home"; if (!$("#v-" + v)) v = "home";
+  if (GUARD[v] && !user) { afterLogin = "#/" + v; location.hash = "#/login"; return; }
+  $$(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + v));
+  window.scrollTo(0, 0);
+  if (v === "home") renderCard($("#homeCard"), { ...blank(), message: "Thank you for being you ♥", to: "you", from: "me", stickers: [{ e: "🌸", x: 70, y: 22 }, { e: "💌", x: 88, y: 78 }] });
+  if (v === "create") vCreate(arg); if (v === "preview") vPreview(arg); if (v === "saved") vSaved(); if (v === "account") vAccount();
+  if (v === "reset") $("#v-reset .sub").textContent = user ? "" : "Open the reset link from your email first.";
+}
+window.addEventListener("hashchange", route);
+(async () => {
+  if (sb) {
+    sb.auth.onAuthStateChange((ev, s) => { user = s ? s.user : null; renderNav(); if (ev === "PASSWORD_RECOVERY") location.hash = "#/reset"; });
+    const { data } = await sb.auth.getSession(); user = data.session ? data.session.user : null;
+  }
+  renderNav(); route();
+})();
+</script>
+</body>
+</html>
