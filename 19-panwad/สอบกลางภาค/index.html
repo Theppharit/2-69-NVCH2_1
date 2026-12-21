@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Green Life ร้านค้าออนไลน์สินค้ารักษ์โลก ใช้ซ้ำได้ ลดการใช้พลาสติก">
+  <title>Green Life | ช้อปง่าย ใส่ใจโลก</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="เมนูหลัก">
+      <a class="brand" href="#home" aria-label="Green Life หน้าแรก"><span class="brand-mark">🌿</span> Green<span>Life</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">หน้าแรก</a>
+        <a href="#products">สินค้า</a>
+        <a href="#impact">รักษ์โลก</a>
+        <a href="#about">เกี่ยวกับเรา</a>
+        <a href="#contact">ติดต่อเรา</a>
+        <a class="nav-cta" href="#order">สั่งซื้อเลย</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-shape shape-one"></div><div class="hero-shape shape-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">SMALL CHOICES, BIG IMPACT</p>
+          <h1>เปลี่ยนโลกให้น่าอยู่<br><span>เริ่มต้นได้ที่ตัวคุณ</span></h1>
+          <p class="hero-description">เลือกใช้สินค้ารักษ์โลกในทุกวัน ลดพลาสติก ลดขยะ และดูแลโลกไปพร้อมกับเรา</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#products">เลือกซื้อสินค้า <span>→</span></a>
+            <a class="text-link" href="#impact">รู้จักภารกิจของเรา</a>
+          </div>
+          <div class="hero-note"><span class="note-icon">♻</span><span>ใช้ซ้ำได้ • ลดขยะ • ใส่ใจสิ่งแวดล้อม</span></div>
+        </div>
+        <div class="hero-art" aria-label="ภาพประกอบสินค้ารักษ์โลก">
+          <div class="art-circle"></div>
+          <div class="plant plant-left">🌱</div>
+          <div class="product-illustration">
+            <div class="bottle-cap"></div><div class="bottle"><span>GREEN<br>LIFE</span></div>
+            <div class="leaf-badge">♻</div>
+          </div>
+          <div class="cloth-bag">GREEN<br><b>SHOP</b><span>🌿</span></div>
+          <div class="floating-leaf leaf-a">🍃</div><div class="floating-leaf leaf-b">🌿</div>
+          <div class="art-caption">LIVE GREEN, LOVE EARTH</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container trust-items">
+        <div><span>🌎</span> ใส่ใจโลกทุกวัน</div><div><span>♻️</span> ใช้ซ้ำได้ ลดขยะ</div><div><span>💚</span> เลือกสิ่งดีให้ตัวเอง</div>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">OUR ECO PRODUCTS</p>
+          <h2>สินค้ารักษ์โลก <span>น่าใช้ทุกวัน</span></h2>
+          <p>ไอเทมเรียบง่ายที่ช่วยให้การดูแลโลกเป็นเรื่องใกล้ตัว</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-image bag-bg"><span class="product-emoji">👜</span><span class="product-tag">ขายดี</span></div>
+            <div class="product-info"><p class="product-type">REUSABLE BAG</p><h3>ถุงผ้ารักษ์โลก</h3><p>พกพาสะดวก ใช้แทนถุงพลาสติกได้ในทุกวัน</p><div class="product-bottom"><strong>฿59</strong><button class="small-button add-product" data-product="ถุงผ้ารักษ์โลก">เลือกสินค้า</button></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-image bottle-bg"><span class="product-emoji">🥤</span><span class="product-tag tag-new">ใช้ซ้ำได้</span></div>
+            <div class="product-info"><p class="product-type">REUSABLE BOTTLE</p><h3>แก้วน้ำสแตนเลส</h3><p>พกเครื่องดื่มแก้วโปรด ลดแก้วใช้ครั้งเดียว</p><div class="product-bottom"><strong>฿129</strong><button class="small-button add-product" data-product="แก้วน้ำสแตนเลส">เลือกสินค้า</button></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-image brush-bg"><span class="product-emoji">🪥</span><span class="product-tag">เป็นมิตรต่อโลก</span></div>
+            <div class="product-info"><p class="product-type">BAMBOO TOOTHBRUSH</p><h3>แปรงสีฟันไม้ไผ่</h3><p>ด้ามไม้ไผ่ ทางเลือกใหม่แทนด้ามพลาสติก</p><div class="product-bottom"><strong>฿39</strong><button class="small-button add-product" data-product="แปรงสีฟันไม้ไผ่">เลือกสินค้า</button></div></div>
+          </article>
+        </div>
+        <p class="product-disclaimer">* ราคาและรายการสินค้าเป็นตัวอย่างสำหรับโครงงาน สามารถปรับเปลี่ยนได้</p>
+      </div>
+    </section>
+
+    <section class="impact-section" id="impact">
+      <div class="container impact-grid">
+        <div class="impact-copy"><p class="eyebrow">OUR GREEN MISSION</p><h2>ทุกการเลือกซื้อ<br><span>คืออีกหนึ่งก้าวของโลก</span></h2><p>เราเชื่อว่าการเปลี่ยนแปลงเริ่มจากสิ่งเล็ก ๆ การเลือกสินค้าที่ใช้ซ้ำได้ช่วยลดการพึ่งพาสินค้าแบบใช้ครั้งเดียว</p><a class="button button-light" href="#about">เรียนรู้เพิ่มเติม</a></div>
+        <div class="impact-stats">
+          <div class="stat-card"><span class="stat-icon">♻️</span><strong>3</strong><b>ทางเลือกใช้ซ้ำ</b><small>สินค้าในร้านที่ช่วยลดการใช้ของแบบครั้งเดียว</small></div>
+          <div class="stat-card"><span class="stat-icon">🌱</span><strong>1 โลก</strong><b>ที่เราช่วยกันดูแล</b><small>เริ่มต้นได้จากพฤติกรรมเล็ก ๆ ในทุกวัน</small></div>
+          <p class="stat-note">ตัวเลขนี้สื่อถึงจำนวนประเภทสินค้าตัวอย่าง ไม่ใช่สถิติผลลัพธ์การลดขยะจริง</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual"><div class="about-blob">🌳</div><div class="about-stamp">LOVE<br>OUR<br>PLANET</div></div>
+        <div><p class="eyebrow">ABOUT GREEN LIFE</p><h2>เริ่มจากสิ่งเล็ก ๆ<br>เพื่อวันพรุ่งนี้ที่ดีกว่า</h2><p>Green Life คือร้านค้าสินค้ารักษ์โลกออนไลน์ ที่คัดสรรสินค้าใช้ซ้ำได้และทางเลือกที่ช่วยลดการใช้พลาสติก เราต้องการให้ทุกคนเข้าถึงการใช้ชีวิตที่ใส่ใจสิ่งแวดล้อมได้ง่ายขึ้น</p><div class="about-points"><div>✓ สินค้าใช้งานได้จริง</div><div>✓ เลือกซื้อได้สะดวก</div><div>✓ สนับสนุนการใช้ซ้ำ</div></div></div>
+      </div>
+    </section>
+
+    <section class="section order-section" id="order">
+      <div class="container order-grid">
+        <div class="order-intro"><p class="eyebrow">LET'S SHOP GREEN</p><h2>เริ่มช้อปอย่าง<br><span>ใส่ใจโลก</span></h2><p>กรอกข้อมูลเพื่อส่งคำสั่งซื้อ ทีมงานจะติดต่อกลับเพื่อยืนยันรายละเอียด</p><div class="order-help">💚 ขอบคุณที่ร่วมเป็นส่วนหนึ่งในการดูแลโลก</div></div>
+        <form class="order-form" id="orderForm" novalidate>
+          <h3>แบบฟอร์มสั่งซื้อสินค้า</h3>
+          <p class="form-subtitle">กรุณากรอกข้อมูลให้ครบถ้วน</p>
+          <div class="form-row">
+            <label for="fullName">ชื่อ-นามสกุล <span>*</span></label>
+            <input id="fullName" name="fullName" type="text" placeholder="กรอกชื่อ-นามสกุล" required minlength="2">
+            <small class="error-message"></small>
+          </div>
+          <div class="form-row two-col">
+            <div><label for="phone">เบอร์โทรศัพท์ <span>*</span></label><input id="phone" name="phone" type="tel" placeholder="08XXXXXXXX" required pattern="[0-9]{9,10}" maxlength="10"><small class="error-message"></small></div>
+            <div><label for="email">อีเมล <span>*</span></label><input id="email" name="email" type="email" placeholder="name@email.com" required><small class="error-message"></small></div>
+          </div>
+          <div class="form-row">
+            <label for="product">เลือกสินค้า <span>*</span></label>
+            <select id="product" name="product" required>
+              <option value="">-- เลือกสินค้า --</option>
+              <option value="ถุงผ้ารักษ์โลก">ถุงผ้ารักษ์โลก - 59 บาท</option>
+              <option value="แก้วน้ำสแตนเลส">แก้วน้ำสแตนเลส - 129 บาท</option>
+              <option value="แปรงสีฟันไม้ไผ่">แปรงสีฟันไม้ไผ่ - 39 บาท</option>
+            </select><small class="error-message"></small>
+          </div>
+          <div class="form-row">
+            <label for="address">ที่อยู่จัดส่ง <span>*</span></label>
+            <textarea id="address" name="address" rows="3" placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์" required minlength="8"></textarea><small class="error-message"></small>
+          </div>
+          <button class="button button-primary submit-button" type="submit">ส่งคำสั่งซื้อ <span>→</span></button>
+          <p class="privacy-note">* นี่คือแบบฟอร์มสาธิตสำหรับงานสอบ ยังไม่มีการชำระเงินจริงหรือส่งข้อมูลไปยังร้านค้า</p>
+          <div class="success-message" id="successMessage" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="brand brand-footer" href="#home"><span class="brand-mark">🌿</span> Green<span>Life</span></a><p>ช้อปง่าย ใส่ใจโลก<br>เริ่มต้นเปลี่ยนแปลงได้ทุกวัน</p></div>
+      <div><h4>เมนูสำคัญ</h4><a href="#home">หน้าแรก</a><a href="#products">สินค้า</a><a href="#impact">ภารกิจรักษ์โลก</a><a href="#about">เกี่ยวกับเรา</a></div>
+      <div><h4>ติดต่อเรา</h4><p>อีเมล: greenlife@example.com</p><p>โทร: 080-000-0000</p><p>เวลาทำการ: จันทร์–ศุกร์ 09.00–17.00 น.</p></div>
+      <div><h4>ติดตามเรา</h4><div class="social-links"><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://line.me/" target="_blank" rel="noopener" aria-label="LINE">L</a></div><p class="footer-mission">🌎 ร่วมกันลดขยะ เพื่อโลกที่น่าอยู่</p></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Green Life. สงวนลิขสิทธิ์.</span><span>Made with 💚 for a greener world</span></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

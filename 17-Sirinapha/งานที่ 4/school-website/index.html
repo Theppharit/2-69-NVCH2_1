@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน้าแรก | โรงเรียนบ้านใบบัว</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">โรงเรียนบ้านใบบัว</a>
+  <button id="menu" aria-expanded="false">เมนู</button>
+  <nav id="nav"><a href="index.html" aria-current="page">หน้าแรก</a><a href="about.html">เกี่ยวกับเรา</a><a href="courses.html">หลักสูตร</a><a href="news.html">ข่าวสาร</a><a href="contact.html">ติดต่อเรา</a></nav>
+</header>
+<main>
+<section class="hero">
+  <h1>วันนี้อยากรู้เรื่องอะไร</h1>
+  <p>ค้นหาหลักสูตรและข่าวของโรงเรียน</p>
+  <input id="search" type="search" placeholder="เช่น รับสมัคร, มัธยม" aria-label="ค้นหา">
+  <div class="chips"><a href="courses.html">📚 หลักสูตร</a><a href="news.html">📣 ข่าวสาร</a><a href="contact.html">✏️ สมัครเรียน</a></div>
+</section>
+<section><h2>หลักสูตรของเรา</h2>
+<div class="grid">
+  <article class="card" data-item><div class="thumb pink">🔤</div><h3>ปฐมวัย</h3><p>เรียนรู้ผ่านการเล่น ดนตรี และนิทาน</p></article>
+  <article class="card" data-item><div class="thumb mint">🔬</div><h3>ประถมศึกษา</h3><p>พื้นฐานแน่น พร้อมกิจกรรมทดลองจริง</p></article>
+  <article class="card" data-item><div class="thumb sun">💻</div><h3>มัธยมต้น</h3><p>โครงงาน เทคโนโลยี และภาษาต่างประเทศ</p></article>
+</div></section>
+<section><h2>ข่าวล่าสุด</h2>
+<div class="grid">
+  <article class="card" data-item><div class="thumb sun">📝</div><h3>เปิดรับสมัครนักเรียน</h3><p>ปีการศึกษา 2570 สมัครได้ที่ห้องธุรการ</p></article>
+  <article class="card" data-item><div class="thumb mint">🏃</div><h3>กีฬาสีประจำปี</h3><p>ขอเชิญผู้ปกครองร่วมเชียร์ที่สนามโรงเรียน</p></article>
+  <article class="card" data-item><div class="thumb pink">🌱</div><h3>แปลงผักของเรา</h3><p>นักเรียนเก็บผลผลิตรุ่นแรกเข้าโครงการอาหารกลางวัน</p></article>
+</div></section>
+<p id="empty" hidden>ไม่พบรายการ ลองใช้คำอื่นดูนะคะ</p>
+</main>
+<footer>© 2569 โรงเรียนบ้านใบบัว (ชื่อสมมติ) โทร. 0-0000-0000</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

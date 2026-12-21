@@ -1,0 +1,44 @@
+/* สีหลัก: แก้ตรงนี้ที่เดียว */
+:root{--green:#0f4c45;--pink:#e4577a;--sun:#ffc845;--mint:#cfeee4;--ink:#17302c}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.7 Sarabun,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,.logo{font-family:Mitr,sans-serif;font-weight:500;line-height:1.4}
+a{color:inherit;text-decoration:none}
+
+/* เมนู */
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 5%}
+.logo{font-size:1.3rem;color:var(--green)}
+nav{display:flex;gap:22px}
+nav a[aria-current]{border-bottom:3px solid var(--pink)}
+#menu{display:none}
+
+/* แบนเนอร์ */
+.hero{margin:0 3%;padding:56px 5%;border-radius:24px;background:var(--green);color:#fff;text-align:center}
+.hero h1{margin:0;font-size:clamp(1.8rem,5vw,3rem)}
+#search{width:min(560px,100%);padding:14px 22px;border:0;border-radius:40px;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.chips a{background:var(--sun);color:var(--ink);padding:8px 18px;border-radius:30px}
+
+/* เนื้อหาและการ์ด */
+section{padding:24px 5%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.card h3{margin:12px 0 0}
+.card p{margin:0}
+.thumb{display:grid;place-items:center;aspect-ratio:16/9;border-radius:16px;font-size:3.5rem}
+.pink{background:#fbd5de}.mint{background:var(--mint)}.sun{background:#ffe9ad}
+[hidden]{display:none!important}
+#empty{text-align:center}
+
+/* ฟอร์มและท้ายเว็บ */
+form{max-width:520px;margin:auto;display:grid;gap:14px}
+input,textarea{display:block;width:100%;padding:10px;border:1px solid #9ab;border-radius:8px;font:inherit}
+button{padding:10px 20px;border:0;border-radius:8px;background:var(--pink);color:#fff;font:inherit;cursor:pointer}
+footer{padding:32px 5%;margin-top:32px;background:var(--mint);text-align:center}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+/* มือถือ */
+@media(max-width:700px){
+  #menu{display:block}
+  nav{display:none;width:100%;flex-direction:column;gap:8px}
+  nav.open{display:flex}
+}
